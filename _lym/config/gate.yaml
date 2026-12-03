@@ -32,3 +32,4 @@ build:
     timeout_min: 15
 farm:
     enabled: true
+    packages: [libicu78]
