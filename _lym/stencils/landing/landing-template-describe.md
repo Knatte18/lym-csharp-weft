@@ -1,10 +1,13 @@
-<!-- This is the landing Describe session's entire instruction set. It is shipped as an embedded
-     default in the top-level stencils package (stencils/stencils.go), seeded to
-     the Bolt checkout's `_lym/stencils/landing/`, and read from there at call time by internal/seatengine,
-     which fills it from the lead's value map that landingshed's DescribeTable builds, then hands it to shuttle as the describing agent's whole
-     prompt. Every marker below is a top-level {{.X}} substitution; stencil.FillWith requires every
-     marker non-empty, parent_directive (rendered by internal/parentdirective) and edit_directive (rendered unconditionally by internal/editdirective) included, and there are no {{if}}/{{range}} conditionals anywhere in this file.
-lym-stencil: sha256=b6091be504b1e7e70695de2cf490c45645b33401e7eadf264b5835bd99b57d08 build=58a85abf84fdc42b17b224e854ea7f4baef53f76 time=2026-11-03T17:52:02Z -->
+<!-- This is the landing Describe session's entire instruction set.
+     It is shipped as an embedded default in the top-level stencils package (stencils/stencils.go),
+     seeded to the Bolt checkout's `_lym/stencils/landing/`.
+     internal/seatengine reads it from there at call time.
+     It fills the template from the lead's value map, which landingshed's DescribeTable builds.
+     It then hands the result to shuttle as the describing agent's whole prompt.
+     Every marker below is a top-level {{.X}} substitution, and stencil.FillWith requires each to be non-empty.
+     internal/parentdirective renders parent_directive, and internal/editdirective renders edit_directive unconditionally.
+     There are no {{if}}/{{range}} conditionals in this file.
+lym-stencil: sha256=2749def4b89ed34c9bb6b7c0ff25329a0ea048e8784c5ce8516d4bb1fd9e443e build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
 
 # Change description — write the one description this task lands under
 
@@ -31,6 +34,7 @@ Read only these sources, and use read-only git for the diff:
   A manual-check item from an older generation still counts when the live change does not make it obsolete.
   When a record carries an `## Integration suite failed` section, carry that failure into your description as an item for the reviewer to check.
   When a record carries an `## Integration suite triage` section, carry it into your description as an item for the reviewer to check too, naming the flaky and pre-existing identities it lists.
+  Name each verify command failure the section lists by its first run's log, as a failure of the verify step rather than a flaky test.
   When a record carries an `## Integration suite fix` section, carry it into your description as an item for the reviewer to check, naming the fix commits and the identities they cleared.
 
 ## The regression check
@@ -50,10 +54,30 @@ Write exactly one file, `{{.description_path}}`, in the format of the final-summ
    - what changes for the user or the code, and why;
    - one `Closes #N` line per issue the task resolves;
    - the design decisions a reviewer needs to know;
-   - anything to check or run by hand that was not run.
+   - anything to check or run by hand that was not run;
+   - last, the `## Merge danger` section the spec defines, its door and blast radius called from the diff as it stands now.
 
 Never describe the pipeline's process: no batches, cards, forks, the Master, verify gates, glyph deviations or review rounds.
 Naming a module is fine when the change touches it.
+
+The reader knows this repository and nothing of the tooling that wrote the change.
+Name nothing of that tooling that the repository itself does not hold: not LoomYard or lym, the board or a board entry, the task, the Sketch or the decision record, the parent or an orch, the scoper, a gate, a tier or a perch.
+Never point at the scope by its numbering, as "item 3 of the task" does, and never report what the parent recorded or ruled: state the requirement or the decision itself.
+`lym loom validate-description` names each line that matches one of the hub's forbidden terms; rewrite such a line in the repository's own words.
+
+A claim that a result agrees with a reference, or that the change improves one, carries before and after figures from the current code, taken from the commits or the regression check.
+Leave out a claim that has none.
+
+{{template "seat-directive-assistant-chair"}}
+
+## Your reviewer
+
+Your one assistant reviews your description once you have ended your turn on a text that passes the check: it looks for the tooling's terms, for claims the diff does not bear out, and for deliverables the scope says the description states.
+You never wait for it yourself.
+Once your description passes `lym loom validate-description` and you end your turn, lym holds the turn end until the reviewer's end marker appears or the review's time runs out.
+When the reviewer reports findings, they reach you once, as a message naming a file that holds its report.
+Weigh each finding against the diff and the decision record, fix the description where a finding holds, run `lym loom validate-description` again, and end your turn.
+When its end marker reads anything other than `done`, or its report approves, your description stands as you wrote it.
 
 ## Rules
 

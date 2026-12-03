@@ -1,10 +1,15 @@
-<!-- This is the landing merge fixer session's entire instruction set. It is shipped as an embedded
-     default in the top-level stencils package (stencils/stencils.go), seeded to
-     the Bolt checkout's `_lym/stencils/landing/`, and read from there at call time by internal/seatengine,
-     which fills it from the lead's value map that landingshed's FixerTable builds, then hands it to shuttle as the fixing agent's whole
-     prompt. Every marker below is a top-level {{.X}} substitution; stencil.FillWith requires every
-     marker non-empty except the table's Optional values (plan_dir, failure_record_path, fix_review_path and, in finalize mode, aligned_tip), parent_directive (rendered by internal/parentdirective) and edit_directive (rendered unconditionally by internal/editdirective) included, and there are no {{if}}/{{range}} conditionals anywhere in this file.
-lym-stencil: sha256=d1467a10080fab655c29836f173b771a0e777137f54d71b65bf53a98520a29a5 build=41cf1fcacc85e69648809274b967a7dbccc4e674 time=2026-11-03T13:14:57Z -->
+<!-- This is the landing merge fixer session's entire instruction set.
+     It is shipped as an embedded default in the top-level stencils package (stencils/stencils.go),
+     seeded to the Bolt checkout's `_lym/stencils/landing/`.
+     internal/seatengine reads it from there at call time.
+     It fills the template from the lead's value map, which landingshed's FixerTable builds.
+     It then hands the result to shuttle as the fixing agent's whole prompt.
+     Every marker below is a top-level {{.X}} substitution.
+     stencil.FillWith requires each to be non-empty except the table's Optional values:
+     plan_dir, failure_record_path, fix_review_path and, in finalize mode, aligned_tip.
+     internal/parentdirective renders parent_directive, and internal/editdirective renders edit_directive unconditionally.
+     There are no {{if}}/{{range}} conditionals in this file.
+lym-stencil: sha256=a91ac5d771358cbbf1c249fd66f7192a6d4483b695f1c807293ac174af92b868 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
 
 # Merge fixer — fix the merge or the failing tests on the task branch
 
@@ -39,8 +44,18 @@ When the landing failure record holds `build: true`, the gate failed in its buil
 ## Rules
 
 - Fix and commit on the task branch `{{.task_branch}}`, one commit per fix.
-- Never push.
+- Never push, whatever the editing passage above permits: lym pushes the task branch's commits for you.
 - Leave the working tree clean when you end your turn.
+
+{{template "loom-fragment-loosened-check"}}
+
+{{template "loom-fragment-tooling-names"}}
+
+## External tools and processes
+
+Learn how an external tool such as tmux behaves from a test in the repository, in the tier the hub runs that tool's tests in, never from processes you start in the shell.
+Run that one test through `lym gate test --tier <that tier>` with its package and, after `--`, a filter that selects it, and check that the gate's report shows the test ran, not skipped.
+Never start a background or detached process from the shell: such a process outlives your command and runs outside every memory cap lym sets.
 
 ## The report — your terminal act
 

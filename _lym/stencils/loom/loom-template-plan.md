@@ -15,11 +15,13 @@
      parent_directive is an optional marker, rendered by internal/parentdirective.
      twill_directive is an optional marker, rendered by internal/twilldirective through internal/loomengine;
      it sits on the line that would otherwise be blank, so an empty value leaves the blank line and the prompt's bytes unchanged.
+     ahead_snapshots is an optional marker on such a line too.
+     internal/loomengine's PlanTable fills it from loom-fragment-plan-ahead while the run plans ahead of unlanded dependencies.
      edit_directive is a required marker, rendered unconditionally by internal/editdirective.
      self_check is a required marker, the body of Step 5, filled by internal/loomengine's PlanTable.
      It carries the fragment that has the writer run the validator or, when the row's gate has a cold fixer, the one that has it run none.
-     subagent_model is a required marker, filled from loom.yaml's subagent_model.
-lym-stencil: sha256=cb5fed560389727630773ce19c1cf04d5c18a7c0ec69922fdf6fa2175db15f1a build=e9895522a011fa6a53b58c2a4fc124e423a121ec time=2026-11-07T15:15:36Z -->
+     The subagent_model marker is declared by the Claude engine block the stencil includes, and filled from loom.subagent_model.
+lym-stencil: sha256=bb8901eab13713acbf00deb20dd9f7e27991e49a1bf1f8768e1e6b2fb4494379 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
 
 # Plan — read the decision record, write a plan-format flat-card plan
 
@@ -39,7 +41,7 @@ If the file is missing or empty, STOP and report that rather than inventing scop
 Then read `{{.relevant_path}}` if it exists.
 It lists the files and members the Discussion read and found relevant, as a head start for Step 2: it never adds scope, and `{{.specs_dir}}/loom/loom-discussion-spec.md` defines its format.
 A missing list is not an error; explore as Step 2 says.
-
+{{.ahead_snapshots}}
 An entry between `<!-- lym:carry-over … -->` marker lines in `## Open risks` lists review findings the closing round's fixer fixed or disputed, unseen by a fresh reviewer; the entry's fixer report says which.
 Check each one against the code while you explore, and never plan an entry as scope.
 
@@ -53,6 +55,14 @@ Ask your parent to record the drop with `lym loom decision add` as an `Added aft
 With no parent recorded, stop and report the step instead of planning on or without it.
 The route admits a drop of an own-entry step only: no other decided step is dropped through it.
 
+A task session's write to a hub-wide config module, one `lym config --help` lists as hub-wide, is refused.
+No card makes such a write: a decision that asks the run for one goes to your parent,
+to record that the hub orch or the operator applies it from the prime worktree.
+
+When the record sets an aggregate goal, such as a net cut of test lines, check it against the tests the record and your cards keep before you write the cards.
+A goal those tests make unreachable goes to your parent, naming the reachable figure, to record a changed goal;
+plan on the changed goal once the record carries it.
+
 No card changes this task's own board entry's body or scope, because the run's board lock refuses such a change.
 The landing's status write, a `run_settings` write, a card that writes another board entry and a card that changes the board module's code stay allowed.
 A follow-up a card files goes on the board as a note, never as a task, and no card promotes a note: only the operator decides what becomes a task, and the board refuses a run's agent that creates or promotes one.
@@ -61,8 +71,8 @@ A follow-up a card files goes on the board as a note, never as a task, and no ca
 
 Before planning, start from the code the relevant list names, then read the other relevant parts of the codebase: check recent commits, and follow existing patterns and any PATTERN entries in this prompt rather than inventing new ones.
 
-Hand a batch of independent lookups, such as where a symbol is used or which files follow a pattern, to fresh subagents through the Agent tool, each with `subagent_type: "general-purpose"` and `model: "{{.subagent_model}}"`, all launched together in one message.
-Give each Agent call the `effort` that the subagent passage of your system prompt names.
+List the lookups the plan needs, such as where a symbol is used or which files follow a pattern.
+{{template "engine-subagent-lookups"}}
 A fresh subagent sees none of this session, so each prompt carries its whole question and asks for a short answer naming files and members.
 Keep in this session the reading the plan's design needs: the decision record, the relevant list and the code your cards change.
 
@@ -91,7 +101,7 @@ Write `{{.overview_path}}` only after every `NN-<card-slug>.md` card file alread
 
 {{.self_check}}
 
-## Never use `AskUserQuestion`
+## Never use {{template "engine-question-tool"}}
 
-Never call the `AskUserQuestion` tool at any point in this session — this session is autonomous, no operator is present.
+Never call the {{template "engine-question-tool"}} tool at any point in this session — this session is autonomous, no operator is present.
 Make best-judgment calls and never block on a dialog.

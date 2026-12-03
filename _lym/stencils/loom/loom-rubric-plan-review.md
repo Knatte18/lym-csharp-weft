@@ -1,12 +1,10 @@
-<!-- This is the Plan-Review rubric. It is read by the Bouncer row and the review row of the Plan-Review perch:
-     the Plan-Bouncer row interpolates it as bouncer-template-seed.md's and
-     bouncer-template-judge.md's rubric marker value, and the Plan-Burler-Review row interpolates it the
-     same way into internal/burlerengine's own review prompt.
-     It is a marker VALUE, never a template -- its only markers are the ones ReadRubric fills, and
-     internal/stencil's StripLeadingComment removes this leading comment before either consumer ever
-     sees it.
-     Among those markers, gate_tiers is filled by ReadRubric from the hub's gate.yaml tiers and gate lists, or none.
-lym-stencil: sha256=056fb2ce3ae6c1d63d3978ce7fda4f0ad8bab26ee5890c83c0e1573337198bc5 build=41cf1fcacc85e69648809274b967a7dbccc4e674 time=2026-11-03T13:14:57Z -->
+<!-- This is the Plan-Review rubric, read by the Bouncer row and the review row of the Plan-Review perch.
+     The Plan-Bouncer row passes it as the rubric marker value to bouncer-template-seed.md and bouncer-template-judge.md.
+     The Plan-Burler-Review row passes it the same way into internal/burlerengine's own review prompt.
+     It is a marker VALUE, never a template: its only markers are the ones ReadRubric fills.
+     ReadRubric fills gate_tiers from the hub's gate.yaml tiers and gate lists, or with none.
+     internal/stencil's StripLeadingComment removes this leading comment before either consumer sees it.
+lym-stencil: sha256=360ffc3e2ea3b8063ca7f9dfd8e4bae7687ed288363b74ba98fe65b00c95d538 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
 
 # Plan-Review rubric
 
@@ -31,6 +29,8 @@ It appears in neither the artifact list nor the answer key, and it must not be r
 
 `none` means webster has begun no batch, and no card is frozen.
 Otherwise a done card is frozen: a fix never edits its file.
+`00-overview.md` outside its Card Index is frozen too, since it carries the plan's integration verify: a fix edits only its Card Index, and the gate refuses any other edit to it.
+On a run with no recorded overview frame and no baseline copy to take it from, the gate refuses every edit to `00-overview.md`, so a card-set change there needs a fresh run.
 A fix to its work is a follow-up card placed after the last begun batch, with its Card Index line in `00-overview.md`, in the format `{{.specs_dir}}/loom/loom-plan-spec.md` defines.
 A fix inserts or removes a card only with `lym loom insert-card` or `lym loom remove-card`, which renumber the later cards and whose `--help` says what they do, never by renaming, rewriting under a new name or deleting a card file by hand.
 
@@ -56,10 +56,49 @@ Do not flag any of the following as a finding:
   One card per independently reviewable unit, not one card per literal symbol.
   A private supporting type, or a constructor inseparable from its type, belongs in the other symbol's card;
   a symbol that is part of a module's public surface, or reused across packages, gets its own card even when one card is its only consumer, and a helper serving one surface is bundled into that surface's card.
+- **Card claims against the code.**
+  Each claim a card makes about the code is read in the code it names:
+  who reads or writes a field or value, through every function on the call chain;
+  whether a member is exported or otherwise visible from the package that uses it, and whether a test or seam can reach it from there;
+  and which input reaches a branch once every check before it passes.
+  A claim the code disproves is a finding that names the code disproving it.
+- **What a card deletes, empties or narrows.**
+  A file or test a card deletes, empties or narrows is read whole, never judged from the card's account of it.
+  A card that deletes or empties a test file lists every test in it and where each one goes;
+  the reviewer compares that list with the file, and a test the list leaves out or drops with no reason is a finding naming the test.
+  A test of an unexported member is such a test when its new location cannot reach the member.
+  A card that narrows a test's setup is read against every check of that test, not only the check the card names;
+  a check that the narrower setup changes is a finding naming the check.
+- **Cards against each other.**
+  Each card is read against every other card.
+  A card whose rule contradicts another card's, or whose claim another card's change makes false, is a finding that names both cards.
+- **Cards against the overview.**
+  Each card is read against the decisions in `00-overview.md`, its `## Shared Decisions` included.
+  A card whose change breaks one, such as a test removal that leaves a branch the overview keeps tested with no test, is a finding naming the decision.
+- **A size goal the cards cannot reach.**
+  When the decision record sets an aggregate goal, such as a net cut of test lines, the plan states how its cards reach it:
+  the cards that cut, each one's line budget, and the tests the cards name as staying.
+  A goal that no card's budget carries is a finding.
+  So is a goal the staying tests make unreachable, raised as class `decision` with the goal, the staying tests and the reachable figure named, so the parent rules on the goal.
+- **A step a task session is refused.**
+  A card whose change writes a hub-wide config module, one `lym config --help` lists as hub-wide, is a finding of class `decision`:
+  a task session's write there is refused, so the fix names the setting and its value for the hub orch or the operator to apply from the prime worktree.
+- **A repository-wide intent.**
+  A card whose `**Intent:**` covers every instance of one kind across the repository needs a search that proves its targets complete.
+  It is a finding when its Intent names no repository search that found its targets.
+  The reviewer runs the card's search, or one of its own when the card names none;
+  the finding names each instance the search finds outside the card's targets.
 - **Test economy.**
-  A card that plans a new test function or file for behavior an existing test already covers, or one test per symbol, is a finding; so is a card that plans a test asserting the static prose of a stencil, spec, doc or other text.
-  The finding names the existing test that covers the behavior, or, for a per-symbol test, the public-surface test that covers the symbol;
+  A card that plans a new test function or file for behavior an existing test already covers, one test per symbol,
+  or a test or row per case, branch, refusal or key that one broad test could reach, is a finding;
+  so is a card that plans a test asserting the static prose of a stencil, spec, doc or other text.
+  The finding names the existing test that covers the behavior, for a per-symbol test the public-surface test that covers the symbol,
+  and for narrow tests the broad test to merge them into or the test that already catches what one to drop pins;
   a vague "seems redundant" is not a finding.
+  A card that plans no test for a single case, branch, refusal or key is no finding, so it is never BLOCKING,
+  unless that case broke before or guards something critical:
+  a break that lands wrong code, loses data, or corrupts a record or run state;
+  the finding it then raises is never BLOCKING.
   An acceptance criterion about wording in such text, whether or not its bullet opens with `Review:`, is met by the code review reading the text:
   a card plans no test for it, a card that does is a finding whose fix cuts the test, and a criterion of that kind with no planned test is never a finding.
   Before a finding relies on a claim, the plan's or the reviewer's own, that an existing scan or test already covers a wording, the reviewer reads that scan or test in the code and confirms it checks that wording;
@@ -80,8 +119,9 @@ Do not flag any of the following as a finding:
   It escapes only those two: `bare-symbol-target` and `directory-target` bind a card's flat `Targets`/`Uses` with no group scoping at all, so this round's own gate already blocks a `Custom` card carrying either — do not hunt for one here.
   A `Custom` card whose targets could instead be expressed as a multi-label combination of the other seven is a finding — the format's one-or-more-labels grammar means `Custom` is never the only way to name a mixed target list.
 - **PATTERN fit.**
-  When the repository has a `PATTERN.md`, each card is checked against its entries and against the `pattern/` background files the plan names as relevant to the change;
-  a card that breaks one of their rules is a finding, and the finding names the entry.
+  When the repository has a `PATTERN.md`, each card is checked against its entries and against the `pattern/` background files of the entries that govern the paths the card touches,
+  whether or not the plan names them;
+  a card that breaks one of their rules, or one of the named exceptions they allow, is a finding, and the finding names the entry.
   In a repository without a `PATTERN.md` this check does not apply.
 - **Fidelity to the answer key.**
   Every Decision and every Constraint in `_lym/discussion/decision-record.md` is carried by some card, and no card introduces scope the answer key does not license.
@@ -96,6 +136,10 @@ Do not flag any of the following as a finding:
   it licenses a card's scope unless it overturns a Decision of the decision record, and a card carrying a finding that overturns a Decision with no `Added after Discussion` entry recording it is a finding.
   The live generation's round is, among `_lym/loom/rework/round-<N>/` directories, the highest `N` whose `record.json` carries a `class` and whose `first_card` equals the `first_card` in `_lym/plan/00-overview.md`'s frontmatter (absent means `1`).
   With no such round (generation 0, or a fresh Plan-Write plan after an operator `goto Plan-Write`), the decision record alone is the answer key.
+  While `_lym/loom/plan-ahead.json` exists and does not record `merged: true`,
+  each directory under `_lym/loom/ahead/` is the snapshot of a dependency the run plans ahead of.
+  A snapshot's decision record and plan are context, never the answer key, and they license no card's scope.
+  A card naming what a snapshot plan creates by its plain glyph or path is no finding for naming what the tree lacks.
   The round's `prior-generation/` archive is context only, and a finding raised against anything inside it is never legitimate.
 - **A card that carries a research step.**
   A card that leaves a fact the design depends on to be found out while it runs, or carries a rule to halt when its work discovers such a fact, is a finding.
@@ -114,12 +158,17 @@ Do not flag any of the following as a finding:
   The hub's tiers and gate lists, as the plan writer was given them:
 {{.gate_tiers}}
   A plan-level `## verify:` section is accepted and ignored, so it is no finding.
+- **The plan tier0 budget.**
+  When the tiers above hold a plan tier0 budget line, a card that creates or widens a `tier0` test and states no estimate of the seconds it adds is a finding,
+  and so is a plan whose estimates together pass the budget; the finding names the cards and their sum.
 - **The attack-surface question.**
   For every new verb, flag, escape hatch or routing edge, and every guard that is removed, downgraded or bypassable, the card that introduces the change states in its `**Intent:**` what it can now skip or let through and what bounds it.
   A card that introduces one with no stated bound is a finding.
 - **Reachability of a prescribed refusal.**
-  A card that prescribes a refusal or guard branch with no named input that reaches it, or no named test that reaches it, is a finding.
-  So is one whose named input an upstream check rejects; the finding names that upstream check.
+  A card that prescribes a refusal or guard branch with no named input that reaches it is a finding.
+  A card whose named input an upstream check rejects is a finding too; the finding names that upstream check.
+  A card that names no test reaching the refusal is no finding, unless the refusal broke before or guards something critical:
+  one broad test may reach many refusals, and the finding it then raises is never BLOCKING.
   A propagated raw I/O error, which `refusal-spec.md` exempts as transient, is exempt, and so is a fail-loud wiring guard in that file's sense, which takes no reaching test.
   A test that calls only the refusal's error constructor does not reach the refusal.
 - **The writer/reviewer symmetry note.**
@@ -137,7 +186,7 @@ The rule narrows only which fix shapes a reviewer proposes; no defect becomes un
 Before writing a finding whose `fix` adds, drops, moves or pairs targets, or changes a verify command, the agent writing the review file checks the fixes against the plan gate with `lym loom validate-plan --overlay`, which checks proposed plan file contents in memory and writes no file.
 `lym loom validate-plan --help` shows the stdin format; this rubric does not restate it.
 It first runs `validate-plan --overlay` with `{}` as a baseline, never the flag-less run, so that no run writes a file.
-It then runs it once with every such fix applied together, with its Bash timeout raised to cover a type load, and proposes no fix whose run reports a blocking finding the baseline does not.
+It then runs it once with every such fix applied together, with its shell command's timeout raised to cover a type load, and proposes no fix whose run reports a blocking finding the baseline does not.
 When the combined run reports a new blocking finding, it re-runs with each fix overlaid alone.
 A fix whose solo run reports a new blocking finding is withheld, and its defect is reported with the constraining check named, as above for a defect with no admissible fix.
 A new blocking finding of the combined run that no solo run reproduces is a joint conflict: the fixes that finding names by card are withheld, and their defects are reported together the same way.

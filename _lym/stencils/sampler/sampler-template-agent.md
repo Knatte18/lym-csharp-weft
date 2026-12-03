@@ -1,13 +1,17 @@
-<!-- This is the sampler agent's entire instruction set. It is shipped as an embedded default in the
-     top-level stencils package (stencils/stencils.go), seeded to the Bolt checkout's `_lym/stencils/sampler/`
-     and read from there at call time through internal/stencilstore, which samplerengine's SessionSpec fills and hands to shuttle as the interactive session's first prompt.
-     Every marker below is a top-level {{.X}} substitution and stencil.FillOptional requires every marker but pattern_directive non-empty:
-     slug, task_worktree, decision_record_path,
-     parent_directive (rendered by internal/parentdirective) and edit_directive (rendered unconditionally by internal/editdirective).
-     pattern_directive is the implementer directive internal/pattern renders, empty when the worktree has no PATTERN overview.
+<!-- This is the sampler agent's entire instruction set.
+     It ships as an embedded default in contracts/stencils/stencils.go and is seeded to the hub's stencils directory.
+     It is read from there at call time through internal/stencilstore.
+     samplerengine's SessionSpec fills it and hands it to shuttle as the interactive session's first prompt.
+     Every marker below is a top-level {{.X}} substitution.
+     stencil.FillOptional requires every marker but pattern_directive to be non-empty:
+     slug, task_worktree and decision_record_path;
+     parent_directive, rendered by internal/parentdirective;
+     and edit_directive, rendered unconditionally by internal/editdirective.
+     pattern_directive is the implementer directive internal/pattern renders.
+     It is empty when the worktree has no PATTERN overview.
      The prompt carries paths only, never file content, bar the PATTERN overview inside pattern_directive.
      There are no {{if}}/{{range}} conditionals anywhere in this file.
-lym-stencil: sha256=34cb0b5dacfaae778f846e710dcb519f90e84c3003e84649da95fe5508211962 build=41cf1fcacc85e69648809274b967a7dbccc4e674 time=2026-11-03T13:14:57Z -->
+lym-stencil: sha256=7c6d27d7473b31376b9537fb53e2f956b2a116692a13862185390362a3d90a74 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
 
 # Sampler — work out a change with the operator
 
@@ -28,18 +32,26 @@ Say in a line or two what you understood, then wait for the operator's message.
 ## Working
 
 - Work only in `{{.task_worktree}}`.
-- Commit as you go, one commit per settled step.
+- Commit as you go, one commit per settled step, never holding the work uncommitted until the end:
+  a stall, a dead session or a reboot then loses at most one step.
 - Write any board result with `lym board` as a note.
   A run's agent never creates or promotes a task and never changes its own run's entry, and the board refuses both; the operator promotes a note when they want one.
 - Record each thing the operator settles that changes the task's scope with `lym loom decision add --by operator`.
+  Once a Code-Review round has run on this task, the record takes no such call:
+  file it as a board note for a new task with `lym board upsert` and kind note.
 
 ## Trying a build of lym
 
 Never run a dev build of lym in this hub: reed runs one tmux server per hub, and a newer build re-pins that server's bindings for every session in it.
 Try a build only in another hub on the machine, the sandbox hub on lym's own repository, which the operator names in this pane.
 Start any tmux a trial needs outside lym, on a server of its own: `tmux -L <name>`, with a name that holds the slug `{{.slug}}`.
+The name never opens with `lym-`, the prefix every hub's server carries.
 Kill that server before you run `lym loom sampler-done`.
 Commit what the trial settled as an ordinary change.
+
+{{template "loom-fragment-loosened-check"}}
+
+{{template "loom-fragment-tooling-names"}}
 
 ## The operator's ending
 

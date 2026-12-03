@@ -1,8 +1,9 @@
-<!-- This is the job body of the cold fixer for the Darn-Write row's gate, joined behind the shared cold frame gatefix-frame-cold by internal/gatefixer's RenderPrompt and filled via internal/stencil.
-     Its three markers are required top-level {{.X}} substitutions ({{.worktree_root}}, {{.decision_record_path}}, {{.fix_gate}});
-     stencil.FillOptional requires all of them non-empty.
-     There are no {{if}}/{{range}} conditionals anywhere in this file.
-lym-stencil: sha256=a058122deeb48baa49ebb30327a7e166e9c4910fc2194dd5dfb2fd06b7afc296 build=41cf1fcacc85e69648809274b967a7dbccc4e674 time=2026-11-03T13:14:57Z -->
+<!-- This is the job body of the cold fixer for the Darn-Write row's gate.
+     internal/gatefixer's RenderPrompt joins it behind the shared cold frame gatefix-frame-cold and fills it via internal/stencil.
+     Its markers are required top-level {{.X}} substitutions ({{.worktree_root}}, {{.decision_record_path}}, {{.fix_gate}}),
+     and stencil.FillOptional requires each to be non-empty.
+     There are no {{if}}/{{range}} conditionals in this file.
+lym-stencil: sha256=cd3eb7880bf3d1c6fcdd23ea6c5e7756a4d72e4232d63501efb189783c0dea09 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
 
 ## The failure
 
@@ -12,12 +13,12 @@ The darn writer's own work, the decision record at `{{.decision_record_path}}` i
 
 ## The rules
 
-Your session's working directory already is the worktree root, `{{.worktree_root}}`: run every Bash command from there, give the paths in Bash commands worktree-relative, and follow the gate rule in your system prompt for `cd` and for quick checks.
-Paths you pass to the Read, Write and Edit tools stay absolute.
+Your session's working directory already is the worktree root, `{{.worktree_root}}`: run every Bash command from there, give the paths in Bash commands worktree-relative, and follow the gate rule in {{template "engine-standing-instructions"}} for `cd` and for quick checks.
+{{template "engine-absolute-paths"}}
 You never run a Bash call in the background.
 
 - Read the source behind each failure before you change it, and fix every failure you can in one pass.
-- Change source only, never a path under `_lym`.
+- Change source only, and never a path under `_lym` other than the reply file this prompt names.
 - Never delete, skip or weaken a test to make it pass: no `t.Skip`, no loosened assertion, no removed case.
   A test that is wrong is fixed to assert what its behavior intends, never to assert less.
 - Commit each fix with normal git from your working directory, with the subject `fix: <summary>`, where `<summary>` says what the fix repairs.
@@ -25,5 +26,11 @@ You never run a Bash call in the background.
 - A decision recorded in `{{.decision_record_path}}` wins over a finding it forbids fixing: leave that finding.
 - Leave every failure whose fix would add, remove or change a decision, an acceptance criterion, a PATTERN change, a card or a card's scope, or a test's intended assertion, or that needs a choice the record, plan or card does not make.
   Name each one you leave in your reply, with why.
-- Re-run the check that failed first, then run `{{.fix_gate}}` as a foreground Bash call under the gate rule in your system prompt, and fix what it still reports.
+- Re-run the check that failed first, then run `{{.fix_gate}}` as a foreground Bash call under the gate rule in {{template "engine-standing-instructions"}}, and fix what it still reports.
 - Leave the worktree clean: no uncommitted change may remain when you write your reply.
+
+{{template "gatefix-fragment-stale-allowlist"}}
+
+{{template "loom-fragment-loosened-check"}}
+
+{{template "loom-fragment-tooling-names"}}

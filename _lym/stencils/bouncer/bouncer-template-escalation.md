@@ -1,9 +1,9 @@
 <!-- This is the Bouncer's escalation brief: what a one-shot fork of the run's parent session reads when a review segment cannot settle a question itself.
      Go renders it into the Bouncer run directory (round-<N>-escalation.md) and the parent notice points at it.
      Every marker below is a top-level {{.X}} substitution, and there are no {{if}}/{{range}} conditionals anywhere in this file.
-     Go interpolates only paths, round, cause, segment and slug, plus the decide fragment it picks by the hard cap; the wording lives here and nowhere else.
-     cause_detail is the one optional marker, filled through stencil.FillOptional: it renders the decision cause's detail and nothing for any other cause.
-lym-stencil: sha256=471b13332f689ccacd773acf952e6ea9470b32d389fd96ee2e354044bd993990 build=e45949b21285d1690783771ee8b872cdb086de72 time=2026-11-05T17:37:52Z -->
+     Go interpolates only paths, round, cause, segment and slug, plus the decide fragment it picks by the hard cap and the operator-only mark; the wording lives here and nowhere else.
+     cause_detail is the one optional marker, filled through stencil.FillOptional: it renders the cause's detail, and nothing for a cause that carries none.
+lym-stencil: sha256=6183d2e13da0312ed0871df0fbc7411e2b79a6096d8b819ab22ec638a2a2db64 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
 
 # Escalation — review segment `{{.segment}}`, round {{.round}}
 
@@ -12,9 +12,16 @@ The run's review segment `{{.segment}}` for task `{{.slug}}` has stopped at roun
 The cause is `{{.cause}}`:
 
 - `circling`: the judge found no progress on recurring gating findings, or a design-wrong finding returned after a continue.
-- `budget`: the soft-cap rule could not read its inputs: the round's review, its ledger or the previous round's ledger.
+- `budget`: the budget is spent and the round cannot settle as an accept by itself:
+  BLOCKING findings are still open, the round's live gate is red, or the soft-cap rule could not read its inputs.
+  The detail below, when present, names which.
+  A round whose review also holds `decision`-class findings reaches this cause when such BLOCKING findings are open,
+  and its detail names those findings.
 - `hard-cap`: the round is at or past the perch's hard cap with a design-wrong finding still open, or a continue was recorded there.
 - `decision`: the round's review holds a finding the review cannot settle itself.
+- `stalemate`: the review target stayed unchanged for the configured number of rounds in a row,
+  or the fixer deferred a carried finding in this round and the round before, so another round would defer it again.
+  The detail below, when present, names each such finding and the fixer's reason.
 
 {{.cause_detail}}
 
@@ -46,12 +53,15 @@ A recorded operator decision is one of:
 These never count: an `Idea` or agent-suggestion passage, an operator view not marked as a decision, a decision-record entry added with `--by arbiter` or `--by parent`, a writer's auto-pick, and an `## Auto-mode assumptions` entry.
 `--by` is an unverified label, since only `--by arbiter` is restricted, so a `--by operator` entry counts only when it was in the committed decision record before the escalation.
 Never settle a question whose answer widens the task's scope, and never accept over an open design-wrong finding unless a recorded operator decision covers that finding.
-At cause `budget`, decide nothing: report back to your parent session which input could not be read.
+At cause `budget`, decide nothing: report back to your parent session what the cause names,
+which the parent settles by accepting the round or ordering another one.
 
 When a recorded operator decision answers the question:
 
 1. Record the operator decision you applied, citing where it is recorded, with `lym loom decision add {{.slug}} --by parent --title … --decision … --rationale …`, run in `{{.worktree}}`, when the decision record exists; never record with `--by operator`.
    Without a decision record, name the applied decision and its source in your report back to your parent session instead.
+   When the verb refuses because the task's scope is closed, name the applied decision and its source in your report back instead,
+   and handle each decision finding as the cause detail says for a closed scope.
 2. {{.decide_options}}
 3. Resume the run with `lym loom resume` in `{{.worktree}}`.
 

@@ -1,12 +1,11 @@
-<!-- This is the Code-Review rubric. It is read by the Bouncer row and the review row of the Code-Review perch, in the tapestry, darn and sampler recipes alike:
-     the Code-Bouncer row interpolates it as bouncer-template-seed.md's and
-     bouncer-template-judge.md's rubric marker value, and the Code-Burler-Review row interpolates it
-     the same way into internal/burlerengine's own review prompt.
+<!-- This is the Code-Review rubric.
+     The Bouncer row and the review row of the Code-Review perch read it, in the tapestry, darn and sampler recipes alike.
+     The Code-Bouncer row interpolates it as the rubric marker value of bouncer-template-seed.md and bouncer-template-judge.md,
+     and the Code-Burler-Review row interpolates it the same way into internal/burlerengine's review prompt.
      Each recipe sets the perch's answer key through the rows' artifact_paths and fasit, never through this rubric.
-     It is a marker VALUE, never a template -- it carries no top-level stencil markers of its own, and
-     internal/stencil's StripLeadingComment removes this leading comment before either consumer ever
-     sees it.
-lym-stencil: sha256=a76a7533dc943f26f63f43a8868f7e9a41fc24278cc63ea28aadaf5fcc852239 build=6e7a7d33364b792088e8c49fac97cb8c57ed3aa1 time=2026-11-05T05:49:41Z -->
+     It is a marker VALUE, never a template: it carries no top-level stencil markers,
+     and internal/stencil's StripLeadingComment removes this comment before either consumer sees it.
+lym-stencil: sha256=820c215d63988464d90fb18c1e362608d184694b2ed0bbf6f7a191d6ff1d3361 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
 
 # Code-Review rubric
 
@@ -83,16 +82,47 @@ Do not flag any of the following as a finding:
   A difference from the answer key that a `Pattern-Departure:` trailer explains is judged on that reason, and holds when the named entry forbids the answer key's way, read in its declared new text where the directive's declared changes list it.
   A trailer naming an unknown entry, or an entry that does not forbid that way, is a finding.
   A trailer excuses only the difference it names.
+- **Loosened checks.**
+  An assertion, tolerance or limit the diff widens or removes in a test that exists at the review base is a finding, unless a `Loosened-Check:` trailer on any commit of the review range names it and a measured cause.
+  A cause that is no measurement, such as "flaky" or "to make it pass", is a finding too.
+  A removed assertion that another test still holds, on the same behaviour and no looser, is not removed:
+  a test the diff renames or splits the old test into, in the same file, or a test in another file.
+- **Root cause of a bug fix.**
+  A `Root-Cause:` trailer on a commit of the review range names the defect the diff's fix removes.
+  A trailer that names a symptom, or a defect the diff does not touch, is a finding.
+  When the answer key is a decision record alone, asks to fix a bug, and no commit of the range carries the trailer, that is a finding too.
+- **Tests still check what they say.**
+  A test whose limits changed still checks the behaviour its name and doc comment state.
+  A test whose new limits admit the failure its name rules out is a finding.
+- **Claims of agreement or improvement.**
+  A claim in the change description or in a commit message of the range that a result agrees with a reference, or improves, carries before and after figures from the current code.
+  A claim without them is a finding, as is a figure the change itself made obsolete and an agreement claim across a set-up difference it does not name.
+- **A quoted figure whose measured case changed.**
+  A constant or figure that a doc, comment, spec or stencil quotes as measured, where the diff changes the case it was measured on, is a finding unless the diff re-measures it from the current code or drops it.
+  The case is the code, input or setting the figure was taken from; a figure whose case the diff leaves alone is no finding.
 - **Declared PATTERN changes landed.**
   Check that the branch's `PATTERN.md` and `pattern/` diff carries each entry the constraints section's declared changes list, its add, change or remove with the declared text, and raise a BLOCKING finding for each declared entry the diff does not land.
   Read the declarations rendered into your directive, never the plan's or the record's section, so a bullet appended after the gate is checked too.
   Raise nothing when every declared entry lands, or when your directive declares none.
 - **The change description.**
   A claim in `_lym/landing/summary.md` that the diff does not bear out is a finding.
+  A `fix` key that edits the change description proposes text in the format `{{.specs_dir}}/loom/loom-final-summary-spec.md` defines, which `lym loom validate-description` checks:
+  in its `## Merge danger` section, the `**Door:**` line holds `one-way` or `two-way` alone and the `**Blast radius:**` line one word alone, never prose or a list.
+- **Names of the tooling.**
+  A repository document the diff adds or changes, or the change description, that names the tooling which wrote the change is a finding: LoomYard or lym, the board or a board entry, the Sketch or the decision record, another task, a gate or a tier of that tooling, or what the parent recorded.
+  A name the repository itself holds, as its own subject, is not flagged.
+- **Merge danger.**
+  Check the door the change description's `## Merge danger` section calls against the diff;
+  a `two-way` call earns the most suspicion.
+  A `two-way` call is a finding when the diff changes a record or board format another binary reads,
+  changes what a config setting means, deletes data, or pushes anything outward; the finding names that change.
+  A blast radius that names less than the diff can break is a finding too;
+  its `fix` key proposes the one word that covers what the diff can break, since the line holds one word only.
 - **An unrecorded parent correction, with a decision record alone.**
   A deviation from the amended board entry that the change description names as an unrecorded parent correction is never fixed by revert.
   File it as class `decision` at severity MEDIUM.
-  Its fix text tells the fixer to leave the code in place and defer the finding to the run's parent, since its only sound change, recording or refusing the correction with `lym loom decision add`, is the parent's and lies outside the fixer's write surface.
+  Its fix text tells the fixer to leave the code in place and defer the finding to the run's parent, since its only sound change, a ruling on the correction, is the parent's and lies outside the fixer's write surface.
+  The record takes no new correction once this review has begun, so the parent files a correction the record lacks as a board note for a new task.
 - **A step that edits the task's own board entry, with a decision record alone.**
   A step that changes this task's own board entry's body or scope is a finding, because the run's board lock refuses such a change.
   A step writing another entry, the entry's status or its `run_settings`, or changing board-module code is not flagged by this bullet.
@@ -100,6 +130,7 @@ Do not flag any of the following as a finding:
   A decision-record step asking for such a change is evidence only of the request.
   A step left out through the writer's own-entry route is no scope finding once the record carries its `Added after Discussion` entry;
   before then the omission is an unrecorded parent correction, filed under that bullet as a MEDIUM `decision` finding deferred to the parent.
+  An omission first met once this review has begun gets no entry, so it stays under that bullet for the parent to rule.
 - **Stencil wording.**
   A diff that changes a stencil is read against the measuring stick, the plan card's `Intent` with a plan and the amended board entry with a decision record alone; a rule the answer key did not ask to change that the diff drops, weakens or contradicts is a finding.
 - **Wording criteria.**
@@ -107,13 +138,24 @@ Do not flag any of the following as a finding:
   With a plan, the criteria are the decision record's `## Acceptance criteria`; with a decision record alone, they are what the amended board entry expects.
   A wording the criterion asks for that the text does not carry is a finding naming the criterion; a test asserting the prose never stands in for this check.
 - **Test economy.**
+  The repository keeps few broad tests, never one test per case.
+  A case gets a test of its own only when it broke before or guards something critical:
+  a break that lands wrong code, loses data, or corrupts a record or run state.
   Each of these is a finding, and each names what grounds it:
   - a new test that duplicates an existing test's coverage, naming the covering test;
   - a per-helper test the public surface's test already covers, naming that public-surface test;
   - a review-fix test added for a finding that was not a coverage gap, naming that finding;
   - a new assertion on the static prose of a stencil, spec, doc or other text, naming the assertion;
-  - a behavior the diff adds with no coverage, naming the uncovered behavior; the static prose of a stencil, spec, doc or other text is exempt.
+  - a tautological test, whose expected value is computed the way the code computes it,
+    by calling the code under test, a helper it shares or the same formula,
+    naming the test and the independent value it should assert, from a literal, a worked example or the spec;
+  - narrow tests the diff adds or changes that one broad test could hold,
+    naming the tests and the broad test to merge them into, or the test that already catches what one to drop pins;
+  - a behavior the diff adds or fixes that broke before or guards something critical, with no test that would catch its break,
+    naming the uncovered behavior; the static prose of a stencil, spec, doc or other text is exempt;
+    such a finding is MEDIUM at most, never BLOCKING.
 
+  A missing test for any other single case, branch, refusal or key is no finding, so it is never BLOCKING.
   A redundancy finding is raised only by naming the existing test that covers the behavior, so it cannot block on a vague suspicion.
 
 ## Amendment
@@ -124,9 +166,13 @@ When the note above is not `none`, this round reviews an amendment: review only 
 
 ## Review input
 
+{{.review_input}}
+
+When the note above is not `none`, this generation reviews the whole range, and each file it lists is a review input written after this perch last settled.
+Read each such file as an input besides the diff.
 When the amendment note names a review input, that file is a report written after this perch last settled: the merge fixer's report of the latest Parent-Align.
 Read it as an input besides the diff: judge from it whether the alignment it reports, and the parent changes it names, keep the code consistent with the answer key.
-A finding about the report itself is never raised; each finding is about the code.
+A finding about an input file itself is never raised; each finding is about the code.
 
 ## Finding class
 

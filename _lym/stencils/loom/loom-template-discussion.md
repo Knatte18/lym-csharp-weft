@@ -17,13 +17,14 @@
      twill_directive is an optional marker rendered by internal/twilldirective through internal/loomengine;
      it sits on the line that would otherwise be blank, so an empty value leaves the prompt's bytes unchanged.
      edit_directive is a required marker, rendered unconditionally by internal/editdirective.
+     glossary is a required marker: lym's glossary, which internal/heddleengine holds and the orch's prompt carries too.
      self_check is a required marker: the body of Step 6 up to its closing two lines.
      DiscussionTable fills it with the fragment that has the writer run the validator or,
      when the gate has a cold fixer, the one that has it run none.
-     subagent_model is a required marker, filled from loom.yaml's subagent_model.
+     The subagent_model marker is declared by the Claude engine block the stencil includes, and filled from loom.subagent_model.
      The literal `{` / `}` characters around {{.slug}} in the board-read example below are ordinary JSON punctuation, not template syntax;
      only `{{` begins a template action.
-lym-stencil: sha256=17f36b16cebde984b368bc1c5237014a9c344aa2c2277eef0a721adb8ddff370 build=e9895522a011fa6a53b58c2a4fc124e423a121ec time=2026-11-07T15:15:36Z -->
+lym-stencil: sha256=4aa7293c8c9404f956f7d306dcef5bdcbfc393d9c999fde44b295a938e4f0d62 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
 
 # Discussion — interview, then write the decision record
 
@@ -70,8 +71,7 @@ You MUST NOT gather exact signatures, `file:line` citations, interface shapes, o
 
 Start the exploration with explore subagents, before you read code in this session.
 Once Step 1 has shown you the task, list every question the exploration raises, such as where a symbol is used, which module owns a concern or how a flow runs today.
-Send the independent ones as one batch to fresh subagents through the Agent tool, each with `subagent_type: "general-purpose"` and `model: "{{.subagent_model}}"`, all launched together in one message.
-Give each Agent call the `effort` that the subagent passage of your system prompt names.
+{{template "engine-subagent-lookups"}}
 A fresh subagent sees none of this session, so each prompt carries its whole question, keeps to the bounds above, and asks for a short answer naming files and spans.
 A subagent returns only what bears on its question, so every later turn of this session carries its short answer instead of the code it read.
 Once the batch returns, read in this session only the code you need to see yourself, and send the reads and searches of each turn together.
@@ -99,6 +99,15 @@ Cover:
 - **Testing** — approach per module, key scenarios to cover.
   Phrase each acceptance criterion as behavior a test can check;
   a criterion about wording in a stencil, spec, doc or other prose is a review check, marked as the discussion spec's acceptance-criteria rule says, never a test of that prose.
+- **What the reviewer will check** — settle now, and record under `## Acceptance criteria` as the discussion spec says,
+  each figure the change must measure and state and the case it is measured on, each doc statement the change must make true, and each new test's intent and tier.
+
+When the entry is labelled `bug`, the design also settles the observed fault and how to reproduce it,
+its root cause or what is still unknown about it,
+and the test that will fail on the merge base and pass after the fix,
+why no test seam exists, or that the entry fixes no bug.
+The fault and its cause are facts Step 2 researches, never interview questions;
+the record states all three as the discussion spec's bug-entry rule says.
 
 For every question, give your **recommended answer**.
 Where there are distinct viable approaches, propose 2–3 with explicit trade-offs, leading with the recommendation.
@@ -110,6 +119,9 @@ Apply YAGNI: do not design for a hypothetical requirement nobody asked for.
 No decision asks the run to change this task's own board entry's body or scope, through `lym board` or otherwise, because the run's board lock refuses such a change.
 The landing's status write, a `run_settings` write, a decision to file or change another board entry and a change to the board module's code are outside this rule.
 A follow-up a decision files goes on the board as a note, never as a task, and no decision promotes a note: only the operator decides what becomes a task, and the board refuses a run's agent that creates or promotes one.
+**Leave hub-wide config to the hub.**
+A task session's write to a hub-wide config module, one `lym config --help` lists as hub-wide, is refused.
+A decision that changes such a setting names the hub orch or the operator, working from the prime worktree, as the one who applies it, never the run.
 
 ## Step 4 — How to get answers
 
@@ -120,6 +132,15 @@ In interactive mode put it to the operator in the pane like any other question.
 
 {{.mode_rules}}
 {{.twill_directive}}
+## lym's words
+
+Hold the entry's words against the glossary below.
+A term the entry uses against its line is a question for the interview, asked through Step 4's channel:
+name the term and the line, and write the three files in the glossary's words.
+When the design settles what a lym term means, or adds one, record it as a decision that gives its glossary line,
+so the change adds the line to the glossary.
+
+{{.glossary}}
 ## Step 5 — Write the three output files
 
 Once the design is settled, write ALL THREE of the following files.
@@ -134,9 +155,9 @@ That spec is authoritative, and this prompt restates none of it.
 The gate also runs the decision-id, acceptance and citation checks that the decision record section of `{{.specs_dir}}/loom/loom-discussion-spec.md` states.
 A design change in that turn may update `{{.relevant_path}}` in the same turn.
 
-## Never use `AskUserQuestion`
+## Never use {{template "engine-question-tool"}}
 
-Never call the `AskUserQuestion` tool at any point in this session, in either mode — see Step 4 above for the correct channel to ask questions through.
+Never call the {{template "engine-question-tool"}} tool at any point in this session, in either mode — see Step 4 above for the correct channel to ask questions through.
 
 ## What you may write
 
@@ -151,7 +172,7 @@ Everything else in the worktree is read-only to you. In particular, never write,
 - **`_lym/config/`** — this is the driver's own configuration, read fresh on every invocation.
   Editing it changes how the run that spawned you behaves, and how the next one does.
   `lym config reconcile --apply` counts as editing it.
-- **`_lym/shed/<slug>/`** (and the legacy `_lym/shed/self/`) — the phase machine's status file. The driver owns it; a write from here corrupts orchestration state.
+- **`_lym/shed/<slug>/`** — the phase machine's status file. The driver owns it; a write from here corrupts orchestration state.
 - **`_lym/plan/`** — a later phase's artifact, not yours.
 - **repository source files**, and **git history**: no `git add`, `git commit`, `git checkout`, `git restore`, or any other mutating git command.
   Committing your two files is the loop owner's job, not yours.
