@@ -17,6 +17,16 @@ tiers:
         filter: "Category=Slow"
         timeout_min: 30
         dir: dotnet
+    tier2:
+        about: "farm trial: fast tests with their own build"
+        command: "dotnet test {targets} {filter} {args}"
+        all_targets: LymCsharp.sln
+        counter: vstest
+        shared_build: false
+        filter: "Category!=Slow"
+        timeout_min: 20
+        dir: dotnet
+        manual: true
 gates:
     webster:
         tiers: [0]
