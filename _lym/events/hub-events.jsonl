@@ -1,2 +1,11 @@
 {"time":"2026-12-03T15:55:08.702287752Z","id":"5bf92407c964e6f3","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.farm.enabled absent → true in the default layer","why":""}
 {"time":"2026-12-03T15:55:15.052710299Z","id":"829432186f6a2f63","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.farm.packages absent → [libicu78] in the default layer","why":""}
+{"time":"2026-12-03T15:56:39.006749594Z","id":"dc6a070f0e80d633","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.about absent → farm trial: fast tests with their own build in the default layer","why":""}
+{"time":"2026-12-03T15:56:39.006749595Z","id":"c341aea5b135372c","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.all_targets absent → LymCsharp.sln in the default layer","why":""}
+{"time":"2026-12-03T15:56:39.006749596Z","id":"25f48178c1a05403","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.command absent → dotnet test {targets} {filter} {args} in the default layer","why":""}
+{"time":"2026-12-03T15:56:39.006749597Z","id":"793f5d5e1332b094","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.counter absent → vstest in the default layer","why":""}
+{"time":"2026-12-03T15:56:39.006749598Z","id":"8504e6ccd438d84c","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.dir absent → dotnet in the default layer","why":""}
+{"time":"2026-12-03T15:56:39.006749599Z","id":"f6e1743ab6f588fd","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.filter absent → Category!=Slow in the default layer","why":""}
+{"time":"2026-12-03T15:56:39.0067496Z","id":"963856437747fb76","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.manual absent → true in the default layer","why":""}
+{"time":"2026-12-03T15:56:39.006749601Z","id":"8a1c6d31370516cb","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.shared_build absent → false in the default layer","why":""}
+{"time":"2026-12-03T15:56:39.006749602Z","id":"aeaf4a64537c9917","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.timeout_min absent → 20 in the default layer","why":""}
