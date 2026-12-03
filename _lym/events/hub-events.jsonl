@@ -1,1 +1,2 @@
 {"time":"2026-12-03T15:55:08.702287752Z","id":"5bf92407c964e6f3","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.farm.enabled absent → true in the default layer","why":""}
+{"time":"2026-12-03T15:55:15.052710299Z","id":"829432186f6a2f63","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.farm.packages absent → [libicu78] in the default layer","why":""}
