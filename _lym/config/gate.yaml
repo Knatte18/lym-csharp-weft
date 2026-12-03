@@ -30,3 +30,5 @@ build:
     command: "dotnet build LymCsharp.sln -m"
     dir: dotnet
     timeout_min: 15
+farm:
+    enabled: true
