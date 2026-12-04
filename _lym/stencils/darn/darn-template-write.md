@@ -16,7 +16,7 @@
      or with darn-fragment-make-change-gated when a cold fixer clears the row's verify gate.
      report_directive holds darn-fragment-report, led by a blank line, when darn.report_dir is set.
      It shares make_change's line, so an empty value leaves the prompt's bytes unchanged.
-lym-stencil: sha256=d9d3f7c3024dfa2dc91331c2a16d1dab13f273ab76accade9d3c4cb4ab4c1f2f build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+lym-stencil: sha256=0ae90a17f50504c35e097ca0d6ea74319f66ef9f08e186e63dd825788f6226f9 build=a13411626278fa2fd3fee84ea85abc602e822ff4 time=2026-12-04T08:34:36Z -->
 
 # Darn — make the change a board entry asks for, in one session
 
@@ -139,6 +139,8 @@ Code-Review reads this line.
 {{template "loom-fragment-loosened-check"}}
 
 {{template "loom-fragment-tooling-names"}}
+
+{{template "loom-fragment-no-record-later"}}
 
 ## What happens after you hand off
 

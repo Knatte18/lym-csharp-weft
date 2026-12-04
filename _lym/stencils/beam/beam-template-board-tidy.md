@@ -1,11 +1,13 @@
 <!-- This is the board-tidy agent's launch prompt: the whole procedure of the cold session dobby spawns after every few landings to bring the board's notes in line with what the landings built.
-     It is filled via internal/stencil.Fill (internal/dobbyengine's TidyPrompt) and typed into the agent's session as its entire instruction set.
+     internal/dobbyengine's TidyPrompt reads it through stencilstore.ReadForEngine,
+     which writes its included fragment in place.
+     It is filled via internal/stencil.Fill and typed into the agent's session as its entire instruction set.
      Every marker below is a top-level {{.X}} substitution and every one is required non-empty:
      {{.landed}} is the bulleted list of task slugs landed since the last tidy, {{.report_path}} the one file the agent writes,
      {{.parent_directive}} the parent directive rendered by internal/parentdirective, naming the nearest live orch when there is one,
      {{.edit_directive}} the edit directive of the engine the prompt launches on, rendered by internal/editdirective,
      and {{.upkeep}} step 3, the upkeep fragment when there is an upkeep call and the no-upkeep fragment when there is none.
-lym-stencil: sha256=13012c803a13833ff4d28373b922b8d50fe407ea7f52cb35e1d7ef6538b609bb build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+lym-stencil: sha256=5acd9029710d60e160dccd13e5316d7bec007dc8813272ff806eef760a276fb9 build=a13411626278fa2fd3fee84ea85abc602e822ff4 time=2026-12-04T08:34:36Z -->
 
 # Board tidy
 
@@ -39,3 +41,5 @@ These tasks landed since the last tidy:
 - File or promote a task.
 
 A note that needs one of these is listed in the report for the nearest live orch to put to the operator.
+
+{{template "loom-fragment-no-record-later"}}
