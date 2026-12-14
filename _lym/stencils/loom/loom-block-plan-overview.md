@@ -1,8 +1,9 @@
 <!-- This is the loom-block-plan-overview plan-format block: the 00-overview.md format, glyph targets and plan: handles.
-     loom-template-plan, loom-template-part-writer and loom-template-parts-chair pull it in with the bare {{template "loom-block-plan-overview"}}, with no pipeline.
+     The loom stencils that write plans pull it in with the bare {{template "loom-block-plan-overview"}}, with no pipeline.
      The fill hands it the including seat's value map, so it declares one required marker: {{.specs_dir}}.
-     It names no step of the stencil around it; each including stencil states its own rule for the lines this block leaves out.
-lym-stencil: sha256=3e7691432d1caa773e7e085e4eedd0f743522c7faa2d4e7ac29d00828e47433f build=41cf1fcacc85e69648809274b967a7dbccc4e674 time=2026-11-03T13:14:57Z -->
+     It names no step of the stencil around it;
+     each including stencil states its own rule for the lines this block leaves out.
+lym-stencil: sha256=bacb00c0e6ff4041dd815f98d3d94460f39e67939ca03ffa22bc27413e2350ff build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 ### `00-overview.md`
 
@@ -12,16 +13,17 @@ Scalar-only frontmatter:
 format: 5
 approved: false
 root: <optional worktree-relative dir>
-language: go
+language: <the hub's plan language>
 ```
 
 `root:` is optional shorthand for a plan whose cards repeat one directory prefix: when set, every card path resolves as `<root>/<path>` — unless the path starts with `//`, which is always worktree-root-relative (root set or not).
 Omit `root:` when there is no shared prefix.
 Card paths are always worktree-relative and clean: never absolute, never containing `..`.
 
-`language:` is `"go"` (the default — you may omit the key entirely), `"csharp"` or `"none"`.
-Set `"csharp"` when the code the cards change is C#, read from the files' extension; `{{.specs_dir}}/loom/loom-plan-csharp-spec.md` holds the C# rules.
-Otherwise leave it at `"go"` unless the task is explicitly non-Go.
+`language:` names a language row, by the row's name or by its glyph alphabet's name.
+Write the hub's own: the `language` line of the hub's tiers and gate lists, rendered with the card format, names it.
+It defaults to `"go"`, so a Go hub may omit the key; when those lists hold no `language` line, leave the key out unless the task is explicitly in another language.
+When `{{.specs_dir}}/loom/` holds a `loom-plan-<language>-spec.md` named for that language, its rules apply to the plan too.
 
 **A symbol target is always spelled as a glyph, never as a bare `pkg.Symbol` string.** A glyph is `<unit>#<member>` — the package or file's own repository-relative path, a `#`, then the symbol's own name (e.g. `internal/boardcli#newListCmd`, or `internal/boardcli#` to name the whole package). A bare package-qualified symbol is a hard finding (`bare-symbol-target`) because it is the one spelling that cannot have come verbatim from a quarry answer — not because the form is uglier. A file path (`list.go`, `internal/boardcli/list.go`) stays a plain path — the parser canonicalizes it into its own file self glyph automatically; you never hand-write the `#`-suffixed form for a plain file.
 

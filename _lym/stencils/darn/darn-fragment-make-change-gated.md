@@ -6,8 +6,9 @@
      internal/darnengine's DarnTable reads it for the writer's engine,
      fills the {{.subagent_model}} marker its Claude engine block declares from loom.subagent_model,
      fills the {{.measure_call}} marker with the measuring call the hub's gate config can run,
+     or blank on a hub that declares no test tier, where item 3 says no run exists,
      then fills the result whole into darn-template-write's make_change marker.
-lym-stencil: sha256=5928bb3b394c526627eb0c434fc0d642903faca81fcc566b54f10d409e77759a build=a13411626278fa2fd3fee84ea85abc602e822ff4 time=2026-12-04T08:34:36Z -->
+lym-stencil: sha256=4d0a4c2bb8de769be94d10aa9189858e977748cd34633236bc6f61679adbd976 build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 1. When the task starts from a reported test failure, run that test once on your base yourself,
    before you diagnose it or make any edit:
@@ -32,8 +33,12 @@ lym-stencil: sha256=5928bb3b394c526627eb0c434fc0d642903faca81fcc566b54f10d409e77
 3. Run no `lym gate test` yourself beyond the run item 1 names.
    There are two more exceptions.
    One is a value the change needs that only a test run shows, such as a golden test's output.
-   The other is a fact the change needs about how an external tool such as tmux behaves:
-   learn it from a test you write in the repository, in the tier the hub runs that tool's tests in.
+   The other is a fact the change needs about how an external tool such as tmux behaves.
+   Never learn how a tool behaves from processes you start in the shell, and never start a background or detached process from it:
+   such a process outlives your command and runs outside every memory cap lym sets.
+   Never run a raw test command for either: a raw run can exit 0 with no output when no test ran, and only the gate's report says so.
+{{- if .measure_call}}
+   Learn such a fact from a test you write in the repository, in the tier the hub runs that tool's tests in.
    For either, run that one test class once through `{{.measure_call}}`,
    with the args by which the tier's runner selects one class.
    The call names one package or project and selects one class, so it never starts a whole tier.
@@ -43,16 +48,23 @@ lym-stencil: sha256=5928bb3b394c526627eb0c434fc0d642903faca81fcc566b54f10d409e77
    with no `--gate`, which holds no test back.
    A `tier3` test is not yours to run unasked here either: first ask your parent for the operator's leave, as item 1 does,
    and without leave make the change without the run.
-   Never learn how a tool behaves from processes you start in the shell, and never start a background or detached process from it:
-   such a process outlives your command and runs outside every memory cap lym sets.
-   Never run a raw test command for it: a raw run can exit 0 with no output when no test ran, and only the gate's report says so.
    When that report says a project ran no test, the property that makes it run is the one its project file's `IsTestProject` condition names.
    When the tier's command holds `{args}`, run the same gate call once more with `-p:<property>=true` among the args after `--`,
    and never the raw command the report's line suggests.
    When that run still runs no test, or the tier's command holds no `{args}`, name the tests to your parent.
+{{- else}}
+   This hub declares no test tier, so no `lym gate test` call runs a test, and the verify gate of your commits runs none either:
+   neither exception has a run, and no test you write or change runs before it lands.
+   Derive such a value or fact from the tool's own files instead, such as its source, schema, documentation or test corpus.
+   In the change description's design decisions, name each value or expectation no test run confirmed and the file it came from.
+{{- end}}
    The measurement calls of an entry whose deliverable is itself gate measurements, such as test times per package,
    fall outside these rules.
-   Before any of them, ask your parent with `lym creel post --parent --expect-reply "<text>"`,
+   When the change alters the code of the verb it measures, such as `lym gate test` itself,
+   plan no after figures in the run: the installed `lym` still runs the old code,
+   and a branch build run against the live hub would become the hub's config writer.
+   Plan the before figures alone, and say so in your post to your parent.
+   Before any measurement call, ask your parent with `lym creel post --parent --expect-reply "<text>"`,
    naming every call you plan and their count, then end your turn to wait.
    A measurement of an older commit never detaches HEAD in your worktree: ask your parent for a checkout of that commit outside it.
    Run only the calls your parent's answer allows, within the limits it sets, one at a time in the foreground.
@@ -64,16 +76,17 @@ lym-stencil: sha256=5928bb3b394c526627eb0c434fc0d642903faca81fcc566b54f10d409e77
    run only the calls an `Added after Discussion` entry of the record allows,
    within its limits, one at a time in the foreground.
    With no such entry, on a task a Code-Review round has run on,
-   a `Decision for <slug>:` board note, `<slug>` being this task's, that says the scope is closed
-   and files the measurements for a new task settles the point:
+   a parent's ruling in the decision record's `## Rulings` section that says the scope is closed
+   and files the measurements for a new task settles the point
+   (an arbiter's ruling there records how one review segment closed and never does):
    run none of them, do not stop, make what the record asks without them,
-   and name the note in the change description's design decisions.
-   With no such entry or note, run none of them and stop.
+   and name the ruling in the change description's design decisions.
+   With no such entry or ruling, run none of them and stop.
    Write the change description, your one output file, as a stop report in the final-summary spec's form,
    naming the measurements the entry asks for and their scope, never as gate or tier calls,
    and as the way forward `lym loom decision add` with an entry naming the calls it allows and their limits,
    then `lym loom resume`, after which the resumed writer runs them under that entry;
-   on a task a Code-Review round has run on, name instead a board note titled `Decision for <slug>: <call>`
+   on a task a Code-Review round has run on, name instead a ruling recorded with `lym loom decision rule`
    that says the scope is closed and files the measurements for a new task, then `lym loom resume`.
    Then create the stop marker Step 3 names, and end your turn with no further commit.
    Once you end your turn, the row's verify gate tests your committed tree, and a cold fixer clears its failures before you hear of them.

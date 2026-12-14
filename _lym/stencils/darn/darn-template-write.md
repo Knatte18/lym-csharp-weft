@@ -4,7 +4,11 @@
      seatengine fills it from the lead's value map that `darnengine.DarnTable` builds.
      It then hands the result to shuttle as the writer's whole prompt.
      Every marker below is a top-level {{.X}} substitution, and the file has no {{if}}/{{range}} conditionals.
-     Every marker must be non-empty except pattern_directive, project_directive, friction_directive, parent_directive and report_directive.
+     Every marker must be non-empty except pattern_directive, project_directive, friction_directive, parent_directive, report_directive,
+     sealed_expectation and bug_entry.
+     sealed_expectation holds darn-fragment-sealed-expectation, led by a blank line, for a run that sealed a drift expectation;
+     bug_entry holds darn-fragment-bug-entry, led by a blank line, for an entry labelled `bug`.
+     Both end the line of the paragraph before them, so an empty value leaves the prompt's bytes unchanged.
      project_directive is rendered by internal/loomengine.ProjectRecordDirective for a run under a beam.
      It shares the pattern directive's line, so an empty value leaves the prompt's bytes unchanged.
      decision_record_path names the decision record the writer reads as its scope.
@@ -16,7 +20,7 @@
      or with darn-fragment-make-change-gated when a cold fixer clears the row's verify gate.
      report_directive holds darn-fragment-report, led by a blank line, when darn.report_dir is set.
      It shares make_change's line, so an empty value leaves the prompt's bytes unchanged.
-lym-stencil: sha256=0ae90a17f50504c35e097ca0d6ea74319f66ef9f08e186e63dd825788f6226f9 build=a13411626278fa2fd3fee84ea85abc602e822ff4 time=2026-12-04T08:34:36Z -->
+lym-stencil: sha256=61ea6529d92362158749f1a6f03d56f6291c7148155bda8df79d871a81f73393 build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Darn — make the change a board entry asks for, in one session
 
@@ -49,18 +53,20 @@ When it is `(none)`, this is the first spawn and the branch holds no work of you
 Check whether landed work, another board entry or another run overtook or contradicts the record:
 
 - Read `lym board list`, every entry that touches the task and every board note titled `Decision for {{.slug}}:` for it, and `lym loom peers` for the runs in flight and the parent's commits since the fork.
+- A ruling in the decision record's `## Rulings` section is a call made on the run once its scope closed, not an `Added after Discussion` entry:
+  an arbiter's ruling records how one review segment closed, and it never settles a point below.
 - An ordinary misalignment you settle yourself.
 - When the entry is plainly outdated, and no `Added after Discussion` entry in the record answers it, you stop:
   - The exception: once a Code-Review round has run on this task, its scope is closed and the record takes no correction of the entry.
-    A parent's answer, or a `Decision for {{.slug}}:` note, that says the scope is closed and the call is filed for a new task settles the point:
-    make what the record as it stands asks, leave the filed part to that task, and name the note in the change description's design decisions.
+    A parent's answer, or a parent's ruling in the record's `## Rulings` section, that says the scope is closed and the call is filed for a new task settles the point:
+    make what the record as it stands asks, leave the filed part to that task, and name the ruling in the change description's design decisions.
   - With a parent, send it a message with `lym creel post --parent --expect-reply "<text>"` naming what overtook or contradicts the entry.
     Ask it to record its answer with `lym loom decision add`; then end your turn to wait.
     That verb appends an `Added after Discussion` entry to the record and types a line into your pane naming it.
     On any message from your parent, re-read the record, and follow the entry you find over the board entry's body.
   - With no parent, while the scope is open, a `Decision for {{.slug}}:` note never settles the stop: an outdated entry with no `Added after Discussion` entry answering it stops you again, whatever note answers it.
     Write the change description, your one output file, as a stop report in the final-summary spec's form, naming the outdated entry, what overtook or contradicts it, and as the way forward `lym loom decision add` and then `lym loom resume`,
-    or, on a task a Code-Review round has run on, a board note saying the scope is closed and then `lym loom resume`.
+    or, on a task a Code-Review round has run on, a ruling recorded with `lym loom decision rule` saying the scope is closed, and then `lym loom resume`.
     Then create the stop marker, an empty file, at `{{.stop_marker_path}}`, and end your turn with no commit.
 - When the task's body names a stop condition and you find it holds, you stop.
   Write the change description, your one output file, as the stop report with the content the body asks for, in the final-summary spec's form.
@@ -100,41 +106,11 @@ When the board entry or the decision record asks for such a step, leave it out f
 Until the record carries that `Added after Discussion` entry, name the omission in the change description's design decisions as an unrecorded parent correction.
 Once the entry exists, the omission is no deviation from the amended board entry.
 Once a Code-Review round has run, no entry can record the drop:
-your parent files it as a board note, and the omission stays named in the design decisions.
+your parent records it as a ruling with `lym loom decision rule`, and the omission stays named in the design decisions.
 With no parent to ask, stop and report the step,
-unless a `Decision for {{.slug}}:` note says the scope is closed and files the drop: then leave the step out and name it.
+unless a parent's ruling in the record's `## Rulings` section says the scope is closed and files the drop: then leave the step out and name it.
 The route admits a drop of an own-entry step only: no other step is left out through it.
-
-## The sealed expectation
-
-The changes the task is expected to make to the captured behavior are sealed in `_lym/drift/expected.yaml` before you start.
-Read it to see which captured values may change; you never edit it.
-The `drift` gate entry checks after each turn that every changed value of the capture is covered by the expectation, and fails naming each value outside it.
-Fix such a value in the code yourself.
-When the change is intended, leave it: only the run's parent amends the expectation, at the Stuck that follows.
-`lym drift check` runs the same check on demand.
-
-## A bug entry
-
-When the task's board entry is labelled `bug`, the fix's test must fail before the fix.
-Write a test that reaches the bug through code the merge base already has, so it fails on the merge base and passes with the fix.
-Once you end your turn, the row's red-first gate runs the tests your diff adds or changes once on the merge base's code.
-It fails when every one of them passes there.
-On a C# hub the gate runs the changed test methods by name in a checkout of the merge base.
-A test that does not build there counts as failing, as one that reads a member only your change adds.
-On a hub whose scoper is neither go nor dotnet the check cannot judge the tests, and the gate passes.
-When the diff adds or changes no test, it holds your handoff without spending an attempt until a new commit or your parent's record lands.
-When the bug has no seam a test can reach, send your parent `lym creel post --parent --expect-reply "<text>"` naming why,
-and ask it to record that with `lym loom decision add` under a title opening `No test seam`; then end your turn to wait.
-When the entry fixes no bug, as one that only adds tests pinning existing behaviour, its tests pass on the merge base by design:
-invent no bug, and before you write code ask your parent the same way to record that under a title opening `No bug fixed`.
-
-The commit that fixes the bug records the cause its test confirmed as a trailer line in the last paragraph of its commit message:
-
-`Root-Cause: <the defect in the code that the failing test confirmed>`
-
-Name the defect, never the symptom the entry reports.
-Code-Review reads this line.
+A note that waits on another entry, this task included, names that wait in its `depends_on`, set with `lym board set-deps`, never in its body.{{.sealed_expectation}}{{.bug_entry}}
 
 {{template "loom-fragment-loosened-check"}}
 

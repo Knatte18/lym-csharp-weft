@@ -17,14 +17,14 @@
      twill_directive is an optional marker rendered by internal/twilldirective through internal/loomengine;
      it sits on the line that would otherwise be blank, so an empty value leaves the prompt's bytes unchanged.
      edit_directive is a required marker, rendered unconditionally by internal/editdirective.
-     glossary is a required marker: lym's glossary, which internal/heddleengine holds and the orch's prompt carries too.
+     glossary is a required marker: lym's full glossary, which internal/heddleengine holds and whose core the orch's prompt carries.
      self_check is a required marker: the body of Step 6 up to its closing two lines.
      DiscussionTable fills it with the fragment that has the writer run the validator or,
      when the gate has a cold fixer, the one that has it run none.
      The subagent_model marker is declared by the Claude engine block the stencil includes, and filled from loom.subagent_model.
      The literal `{` / `}` characters around {{.slug}} in the board-read example below are ordinary JSON punctuation, not template syntax;
      only `{{` begins a template action.
-lym-stencil: sha256=4aa7293c8c9404f956f7d306dcef5bdcbfc393d9c999fde44b295a938e4f0d62 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+lym-stencil: sha256=6fc7a9e935476c7bc90481705b5185b48eccd98545eacc3341cfb127c13d8a6a build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Discussion — interview, then write the decision record
 
@@ -59,6 +59,8 @@ The design must fit it without duplicating or contradicting it.
 
 A board note titled `Decision for {{.slug}}:` for this task is a parent decision, which wins over the entry body.
 Read each such note `lym board list` shows.
+A note whose body, read with `lym board get`, opens `The arbiter of run` is the arbiter's ruling for one review segment, not a parent decision:
+it records how that segment closed, and it never wins over the entry body.
 
 ## Step 2 — Explore before asking
 
@@ -118,10 +120,14 @@ Apply YAGNI: do not design for a hypothetical requirement nobody asked for.
 **Leave this task's own board entry alone.**
 No decision asks the run to change this task's own board entry's body or scope, through `lym board` or otherwise, because the run's board lock refuses such a change.
 The landing's status write, a `run_settings` write, a decision to file or change another board entry and a change to the board module's code are outside this rule.
-A follow-up a decision files goes on the board as a note, never as a task, and no decision promotes a note: only the operator decides what becomes a task, and the board refuses a run's agent that creates or promotes one.
+A follow-up a decision files goes on the board as a note, never as a task, and no decision promotes a note: only the operator decides what becomes a task, and the board refuses a run's agent that creates or promotes one, except on the board of a hub its own hub lists in `creel.sandbox_hubs`.
 **Leave hub-wide config to the hub.**
-A task session's write to a hub-wide config module, one `lym config --help` lists as hub-wide, is refused.
-A decision that changes such a setting names the hub orch or the operator, working from the prime worktree, as the one who applies it, never the run.
+A task session's write to a hub-wide config module, one `lym config --help` lists as hub-wide, is refused on its own hub,
+and on any hub its own hub does not list in `creel.sandbox_hubs`.
+A hub so listed takes the write from the run in that hub's prime worktree.
+That hub still refuses the run a write of its `creel` config.
+The hub orch or the operator applies such a write from the prime worktree.
+A decision that changes a setting the run is refused names the hub orch or the operator, working from the prime worktree, as the one who applies it, never the run.
 
 ## Step 4 — How to get answers
 

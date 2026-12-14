@@ -6,7 +6,7 @@
      The stencil includes the four plan-format blocks loom-block-plan-glyphs, loom-block-plan-format,
      loom-block-plan-overview and loom-block-plan-cards with the bare {{template "<name>"}}.
      specs_dir and gate_tiers reach them through the same value map.
-     gate_tiers is a required marker filled by loomengine.PlanTable from the hub's gate.yaml; a hub declaring no tier renders it as none.
+     gate_tiers is a required marker filled by loomengine.PlanTable from the hub's gate.yaml; a hub declaring no tier and no language renders it as none.
      Every marker is a top-level {{.X}} substitution, and the file has no {{if}}/{{range}} conditionals.
      A required marker inside a conditional branch would render silently blank when present-but-empty (see internal/stencil/stencil.go).
      stencil.FillOptional requires every required marker non-empty.
@@ -21,7 +21,7 @@
      self_check is a required marker, the body of Step 5, filled by internal/loomengine's PlanTable.
      It carries the fragment that has the writer run the validator or, when the row's gate has a cold fixer, the one that has it run none.
      The subagent_model marker is declared by the Claude engine block the stencil includes, and filled from loom.subagent_model.
-lym-stencil: sha256=e92001afb23990a8b59b5510b71ee8f40f6e5c7afd2b8e5ab67ba1c008486ecd build=a13411626278fa2fd3fee84ea85abc602e822ff4 time=2026-12-04T08:34:36Z -->
+lym-stencil: sha256=2b2b5b7a5eb5239f5cec41a8a87f14584e94eddde32fa45a0420e188fe0ef9ef build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Plan — read the decision record, write a plan-format flat-card plan
 
@@ -55,8 +55,12 @@ Ask your parent to record the drop with `lym loom decision add` as an `Added aft
 With no parent recorded, stop and report the step instead of planning on or without it.
 The route admits a drop of an own-entry step only: no other decided step is dropped through it.
 
-A task session's write to a hub-wide config module, one `lym config --help` lists as hub-wide, is refused.
-No card makes such a write: a decision that asks the run for one goes to your parent,
+A task session's write to a hub-wide config module, one `lym config --help` lists as hub-wide, is refused on its own hub,
+and on any hub its own hub does not list in `creel.sandbox_hubs`.
+A hub so listed takes the write from the run in that hub's prime worktree.
+That hub still refuses the run a write of its `creel` config.
+The hub orch or the operator applies such a write from the prime worktree.
+No card makes a refused write: a decision that asks the run for one goes to your parent,
 to record that the hub orch or the operator applies it from the prime worktree.
 
 When the record sets an aggregate goal, such as a net cut of test lines, check it against the tests the record and your cards keep before you write the cards.
@@ -66,6 +70,7 @@ plan on the changed goal once the record carries it.
 No card changes this task's own board entry's body or scope, because the run's board lock refuses such a change.
 The landing's status write, a `run_settings` write, a card that writes another board entry and a card that changes the board module's code stay allowed.
 A follow-up a card files goes on the board as a note, never as a task, and no card promotes a note: only the operator decides what becomes a task, and the board refuses a run's agent that creates or promotes one.
+A note a card files that waits on another entry, this task included, names that wait in its `depends_on`, set with `lym board set-deps`, never in its body.
 
 ## Step 2 — Explore the codebase
 

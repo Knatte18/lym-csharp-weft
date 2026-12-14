@@ -10,7 +10,7 @@
      and render as nothing when their own tier is inactive.
      parent_directive is also optional, rendered by internal/parentdirective.
      There are no {{if}}/{{range}} conditionals in this file.
-lym-stencil: sha256=6cadf331238f2f890f8b7d5ca15507ee606bf13d4994d2f66341d6cbdb5b4656 build=a13411626278fa2fd3fee84ea85abc602e822ff4 time=2026-12-04T08:34:36Z -->
+lym-stencil: sha256=8316b6ef764d566909aa006901ed83ea9a9f72e58f9a91e122bb68cade6dcb89 build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Cold gate fixer — starting COLD, inheriting nothing
 
@@ -27,7 +27,7 @@ Your time budget is {{.time_budget}}, counted from your start: a fixer still wor
 ## Orient yourself before you touch anything
 
 1. Read the report at `{{.report_path}}` in full.
-2. Read the `pattern/` background files the constraints section above points at, when that section is present, choosing those that touch what you will change.
+2. When the constraints section above is present, check a fix against it as it says.
 3. Read the code behind each failure before you edit it.
 
 ## Comment line findings

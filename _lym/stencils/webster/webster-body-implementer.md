@@ -1,4 +1,4 @@
-<!-- lym-stencil: sha256=2a58585ef34f197a41f6a31784dee78c718effc6af22fd86f8402ffa4604bdb9 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+<!-- lym-stencil: sha256=379373dd896c3bd6196aebdb44f2422161ba1ab4e1588d0bcc916ce257b36318 build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Webster implementer job — read your cards, implement, commit, report
 
@@ -6,7 +6,8 @@
 
 No code reaches you from Master: the plan and the repo's rules you hold stay current for this run, except a rules file a card of this run targets, which you read fresh like code.
 Only your own reads of code, taken in this batch, are current.
-Before you edit anything, read — in THIS turn — every card file this section points you at, plus every file that card's own target list and `Uses:` list name.
+Before you edit anything, read — in THIS turn — every card file this section points you at.
+Read a card's code before that card's first edit, bounded as step 2 says: what the card changes up front, and of what it only uses, the spans its edits need.
 
 ## A parent decision
 
@@ -57,8 +58,15 @@ Make exactly the changes the card describes, in exactly the targets its type lab
 
 {{.rename_tools}}
 
-   Locate them with one `lym quarry resolve <glyph>...` call over the card's target and `Uses:` glyphs: each answer gives the member's `file` and its `start` and `end` lines, so read those spans instead of grepping for them.
-   The card is one change: before its first edit, read in one message every file it needs, a file whole when you need most of it, otherwise every span you need from it, never one file in slices over several turns.
+   Locate them with one `lym quarry resolve <glyph>...` call over the card's target and `Uses:` glyphs: each answer gives the member's `file` and its `start` and `end` lines, so read the spans this step asks for instead of grepping for them.
+   The card is one change: before its first edit, read in one message what it changes:
+   each member target's span, each file target whole,
+   and of a package target the files the card's text says it changes, found by listing the package's directory before that read when the card names none.
+   A `Create` target that does not exist yet needs no read.
+   Of a `Uses:` entry, read in that same message only the spans the card's edits need, never the whole file it lies in, and decide which before the card's first edit.
+   A `Uses:` member is read as its span, and a `Uses:` file or package entry only as the spans the edits need from it.
+   A span missed up front is read in one further message, never as a whole file.
+   Never read one file in slices over several turns.
    A file you have read in this batch stays in your context: read it again only where a change you did not make by hand, such as a rename tool's run, touched it since, never to check an edit of your own, which the edit's own result confirms.
    Put the card's edits that do not depend on each other in one message, and run the card's gate, as step 3 lists it, after the card's last edit rather than after each edit.
    A card that removes or renames a name, such as a symbol, file, config key or string literal, retires the old name: sweep for it before the card's first hand edit, after any rename tool run.
@@ -138,6 +146,7 @@ A failure in those packages is yours to fix under the self-fix bound even when a
 
 A `lym gate test` or `lym gate card-verify` call that exits with code `75`, answering `done: false` with the run's phase and, while the run waits for slots, `slot_free: false` naming the slot holders, is not a failure: the run goes on.
 It costs no self-fix attempt, never makes the report `FAILED`, and you run the same command again in a turn that does nothing else, so the prompt cache stays warm between calls; the next call prints the run's result once it ended.
+A result whose stderr says the tree changed since the run started, is for the earlier tree, so run the same command again for the current one.
 
 The one route to a test run is `lym gate test` with a gate's tier list and a scope form, such as `--tier <n>` with `--card <card id>` or explicit packages, never a raw test command.
 A gate line saying a tier ran no test of a project means the project skipped its own tests, and the gate's pass covers none of them.

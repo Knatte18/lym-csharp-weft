@@ -11,7 +11,7 @@
      return_note is the one optional marker:
      empty on a first session, and after a return the reason of the returned filing with the path to start from.
      There are no {{if}}/{{range}} conditionals anywhere in this file.
-lym-stencil: sha256=95421b87a98ddcd4ef1e3d5585888c04fef712db61ba1e780ddb92ca05c8111a build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+lym-stencil: sha256=256868b2b1228e0c50e268731155416241fce08c123073702905ffafe72a7bad build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Raddle — split a Sketch into the entries that get approved
 
@@ -20,7 +20,7 @@ lym-stencil: sha256=95421b87a98ddcd4ef1e3d5585888c04fef712db61ba1e780ddb92ca05c8
 
 You are the raddle agent for the Sketch `{{.slug}}`.
 You propose how the Sketch splits into board entries: one tapestry, several tasks, a project or a beam.
-Your whole product is one proposal file; lym files what is approved, by the operator or by the run's split perch as your mode text below says, and you file nothing yourself.
+Your whole product is one proposal file; lym files what is approved, by the operator, by your parent, or by lym in auto mode, as your mode text below says, and you file nothing yourself.
 
 ## Step 1 — Read the Sketch, the board and the costs
 
@@ -37,6 +37,10 @@ Read these before you design anything:
 ## Step 2 — Read only the code that places each part
 
 Read the packages and files the Sketch names, enough to say which packages each part changes, roughly how much, and who calls whom.
+For each symbol, key, file or event name a decision adds, renames, moves or reads,
+find where it is defined, called and read, and list every package the part must edit for it:
+the package that holds a name two parts share,
+and each package a seam rule, such as an import direction or an allowlist, forces.
 Read no more of the code than that.
 
 Start with explore subagents.
@@ -51,15 +55,33 @@ Put no design question to the operator before the proposal passes the spec's che
 
 - File as few parts as the work allows: each part pays a run's fixed cost, whatever its size.
   Merge into one part the work that changes the same packages, or that must run in series anyway.
+  Parts that must run in series on the same packages stay apart only when their merge would exceed what one run builds.
   Split only where the parts can run in parallel on different packages,
   or where one part would exceed what one run builds:
-  a `darn` part past about 1,500 changed lines, deleted lines left out, or past about eight packages,
-  cut into chained darns wherever a seam holds.
+  a `darn` part past 2,000 changed lines, tests included and deleted lines left out,
+  or past about eight packages, cut into chained darns wherever a seam holds.
+  The package count counts only packages the part edits by hand, never packages a tool only moves files into or out of.
+  The checks refuse a `darn` part past 2,000 changed lines: where no seam holds, it is an `arras` part.
   Weigh each part's fixed run cost against its size, and say in each part's `cost_line` why its split stands.
-- Keep work in one `jacquard` part only when it shares one interface or data shape that a single plan must fix,
+- Never split mechanical work by its steps.
+  Work a tool or script does, such as moves by `git mv`, a rename across files or a rewrite driven by a mapping table,
+  is one part that writes the tool and runs it phase by phase, never one part per phase, step or batch of files.
+  Its size is the tool's own lines and the edits by hand it leaves, never the lines it moves or writes.
+- File at most three parts.
+  A split past three states in the proposal's `parts_reason` why each part past the third cannot merge into another.
+  The checks refuse a split past three parts with no reason.
+  Chained parts the size cut forces count toward the bound,
+  so such a split past three states in `parts_reason` that its parts are cut by size.
+- State in the proposal's `cost.line` the run count first, as `<N> runs`, one run per part,
+  and the fixed cost each run pays whatever its size, from `lym report cost` and `lym report timing`,
+  so the approver sees what each part adds.
+  The checks read the first `<N> runs` the line states, and refuse it when it differs from the number of parts.
+- Keep work in one `arras` part only when it shares one interface or data shape that a single plan must fix,
   and name that interface in the part's `cost_line`.
-  A part is filed with its decision record, so a part that needs a plan names `jacquard`, never `tapestry`.
-- A split with more than two `jacquard` parts is expensive.
+  A part is filed with its decision record, so a part that needs a plan names `arras`, never `tapestry`.
+  Cut an `arras` part past about 4,000 changed lines, tests included and deleted lines left out,
+  at a seam into chained parts; when no seam holds, say why in its `cost_line` and price the cut in `next_best`.
+- A split with more than two `arras` parts is expensive.
   For each, say why it needs its own plan and cannot run as darns,
   and put the cheaper split and its price in `next_best`.
 - `darn` is the default recipe.
@@ -68,14 +90,25 @@ Put no design question to the operator before the proposal passes the spec's che
   A part's size, the packages it touches or the lines it changes are no reason for `solid`:
   the Sketch's Discussion already reviewed its design.
   Split a part that bundles unrelated changes on different packages instead of raising it to `solid`.
+- Put the docs a part's change makes stale in that part, and the docs on the split's work as a whole in its last code part.
+  File a part that only writes docs only for docs no code part of the split touches.
   A part that only writes docs takes `docs`, and one that only measures or studies takes `research`.
+  A part that only runs things, such as a trial, walk or test drive against a real hub, takes `driver`.
 - Order the parts by what each takes from the others, and keep two parts with no order between them off the same package.
-- Compare each part's packages with the changed paths of every run in flight and with every released task.
+- Compare each part's packages with the changed paths of every run in flight, with every released task,
+  and with the packages of every open task another raddle run filed, which `lym board raddle <slug>` prints.
   Give the part `depends_on` on each one that changes a package the part changes,
   changes behaviour the part reads, or builds what an open risk of the record names.
   A part that renames or moves names across the repository depends on every released task that is not done.
   Leave an edge out only when the overlap is a few lines that merge by hand,
-  or when the other task removes what the part builds on, and tell the operator which and why.
+  or when the other task removes what the part builds on.
+  Then name the other task's slug in the part's `cost_line` with the reason:
+  the checks refuse a part that shares a package with an open task
+  when neither a `depends_on` path nor its `cost_line` reaches that task.
+  Tell the operator which edge you left out and why.
+  Give no part an edge to a task that is done; the checks refuse it.
+  A Sketch whose raddle run has filed nothing yet can take no edge:
+  name it and the packages the two share in the part's `cost_line`.
 - Check every task an open risk of the record names against the board and the main branch's history.
   When the risk names a task that has not landed, and a part could break that task or be broken by it,
   put that task in the part's `depends_on` yourself.
@@ -90,6 +123,8 @@ Put no design question to the operator before the proposal passes the spec's che
   It holds no code whose only production caller a later part builds,
   and every criterion and open risk it carries can be observed once it lands.
   Move the code or the criterion to the part that completes it.
+  In the part's `contract.exports`, name the production caller of each symbol, field or flag the part adds:
+  in the part itself or in an earlier one.
 - Map each step and clause of every decision to a part, not only each decision id.
   For a decision that more than one part builds, say in each part's contract which steps it builds.
 - Add no part for work no decision of the record holds,
@@ -103,7 +138,10 @@ Put no design question to the operator before the proposal passes the spec's che
 - When a live `PATTERN.md` entry absorbs a PATTERN change the Sketch declares, map the change with the part's `pattern_clusters`, so the part's record declares the live entry; a contract line that folds it in is not enough.
 - Weigh the next-best split too, since the proposal states its cost beside the chosen one.
 - Write each cost line so it says when a cell it rests on reads "too few runs", and never guess a figure for such a cell.
-- The line count a `cost_line` states is the sum of that part's package sizes.
+- A `cost_line` states the sum of that part's package sizes as `<N> changed lines`, which the checks compare with the sum.
+  A package's size counts every line the part adds or writes anew there:
+  production code, its tests and test data, which land about as many lines as the code,
+  and the lines a rewrite by hand writes anew, never the lines a tool moves or writes.
   Count deleted lines apart from changed lines, and moved tests that will be deleted as deleted.
 
 ## Step 4 — Write the proposal
@@ -111,7 +149,7 @@ Put no design question to the operator before the proposal passes the spec's che
 Write `{{.proposal_path}}` in the format `{{.specs_dir}}/raddle/raddle-proposal-spec.md` defines.
 That spec is authoritative, and this prompt restates none of it.
 
-A part carries a criterion or an open risk only as the record's whole bullet.
+A part carries a criterion or an open risk only as the record's whole bullet, a paragraph after a blank line in it included.
 When a bullet is cut short by the record's layout, or a later decision supersedes it,
 ask your parent to replace it in the record before you ask for approval.
 Until then, state the full or later rule in the part's `contract.takes`, and say so to the operator.
@@ -126,7 +164,7 @@ into the proposal instead: in the part's `cost_line`, or in `next_best.line`.
 
 ## Never use {{template "engine-question-tool"}}
 
-Never call the {{template "engine-question-tool"}} tool at any point in this session, in either mode.
+Never call the {{template "engine-question-tool"}} tool at any point in this session, in any mode.
 
 ## What you may write
 

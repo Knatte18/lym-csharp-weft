@@ -1,11 +1,12 @@
 <!-- This is the Code-Review rubric.
-     The Bouncer row and the review row of the Code-Review perch read it, in the tapestry, darn and sampler recipes alike.
-     The Code-Bouncer row interpolates it as the rubric marker value of bouncer-template-seed.md and bouncer-template-judge.md,
-     and the Code-Burler-Review row interpolates it the same way into internal/burlerengine's review prompt.
+     The review row of the Code-Review perch reads it, in every recipe with one.
+     The Code-Burler-Review row interpolates it as the rubric marker value of internal/burlerengine's review prompt.
+     The Code-Bouncer row's seed and judge read loom-rubric-code-review-brief instead, which keeps this rubric's dimension names,
+     the heads of its Do not flag list and its finding classes: a change to any of those changes the brief form with it.
      Each recipe sets the perch's answer key through the rows' artifact_paths and fasit, never through this rubric.
      It is a marker VALUE, never a template: it carries no top-level stencil markers,
      and internal/stencil's StripLeadingComment removes this comment before either consumer sees it.
-lym-stencil: sha256=1fa7d817ac3af36944e7c779f286dc410eb663d59675dda3008e6441d79a1d8b build=a13411626278fa2fd3fee84ea85abc602e822ff4 time=2026-12-04T08:34:36Z -->
+lym-stencil: sha256=98ea1ba3f3672e9055ea5101949c6c58a3966b9cb99b34ef694255715b63142e build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Code-Review rubric
 
@@ -21,7 +22,11 @@ The answer key takes one of two forms, and the sections below that apply to only
   The Card model the plan implements, and its format contract, are in `{{.specs_dir}}/loom/loom-plan-spec.md`; this rubric points at it and restates neither.
 - **A decision record alone.**
   The decision record, `_lym/discussion/decision-record.md`, holds the task's board entry under `## Goal`, and its `Added after Discussion` entries amend it, an entry by the parent, the operator or the arbiter winning over the entry where they differ.
-  The record's other sections are the writer's own claim, made before coding and reviewed by no one: check them against the amended entry, never use them as the measuring stick.
+  The record's other sections, its `## Rulings` section apart, are the writer's own claim, made before coding and reviewed by no one: check them against the amended entry, never use them as the measuring stick.
+
+In either form the record's `## Rulings` section holds the calls the parent, the operator or the arbiter made on the run once its scope closed.
+A finding a ruling settles, such as a change it keeps or a gap it accepts, is not raised again unless the diff changed the code the ruling names.
+A ruling never widens the scope.
 
 The change description at `_lym/landing/summary.md`, when present, is the writer's own account of the diff: read it as a claim to check against the diff, never as the measuring stick.
 
@@ -54,8 +59,14 @@ Do not flag any of the following as a finding:
 - **Findings raised against the answer key itself.**
   The answer key is the measuring stick and never the subject.
   A finding about what the plan, the decision record or the board entry should have said cannot be satisfied by changing the diff, which is the only thing this segment can fix.
-- **A missing `ImpactSummary` on any card, or an incomplete `DependsOn`/`Produces` list.**
+- **A missing `ImpactSummary` on any card, or an incomplete `After` list.**
   Both belong to `Plan-Review`, which has already passed.
+- **A fix that needs a whole run of the tmux tier.**
+  On a hub under the `go` scoper, `lym gate test` refuses a run agent's `--tier` or `--upto` call of the tier that holds the tmux tests when it names no package, on the farm too.
+  A finding asking for tmux-tier proof names the package to run, or the one test, instead.
+  When the answer key itself asks for that run, raise one finding of class `decision` at severity MEDIUM naming the run.
+  Its fix text tells the fixer to defer the finding to the run's parent,
+  who asks the operator for that run, or files it as a board note and accepts the work as it stands.
 - **Anything that is not the diff.**
   The discussion files and the plan directory under `_lym`, and this segment's own round artifacts under `_lym/reviews/code/`, are never the subject of a finding.
 
@@ -87,6 +98,16 @@ Do not flag any of the following as a finding:
   A cause that is no measurement, such as "flaky" or "to make it pass", is a finding too.
   A removed assertion that another test still holds, on the same behaviour and no looser, is not removed:
   a test the diff renames or splits the old test into, in the same file, or a test in another file.
+  The fix text of such a finding asks only for evidence the fixer can reach from the branch:
+  a figure the range's commits, the change description or a repository file already holds,
+  a measurement the fixer can take on the branch's own tree, a revert of the loosening,
+  or the dropped check moved into a test.
+  It never asks for a figure that only a run of the review base could give,
+  such as the time of a test or case the diff removes.
+  A gate log holds a test's time only from a run that ran that test, and the fixer runs no tree but the branch's.
+  When the answer key asks for the removal and no reachable figure names its cause,
+  file the finding as class `decision` at severity MEDIUM.
+  Its fix text tells the fixer to leave the removal in place and defer the finding to the run's parent.
 - **Root cause of a bug fix.**
   A `Root-Cause:` trailer on a commit of the review range names the defect the diff's fix removes.
   A trailer that names a symptom, or a defect the diff does not touch, is a finding.

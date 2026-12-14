@@ -1,20 +1,21 @@
 <!-- This is the darn writer's Step 4 list for a run whose verify gate has no cold fixer:
-     the writer and its subagents run the gate themselves,
+     the writer runs the gate itself and its subagents run none,
      bar the measurement calls of an entry whose deliverable is gate measurements,
      which the writer asks its parent for first.
      internal/darnengine's DarnTable reads it for the writer's engine,
      fills the {{.subagent_model}} marker its Claude engine block declares from loom.subagent_model,
      then fills the result whole into darn-template-write's make_change marker.
-lym-stencil: sha256=408c4d336e6b6aa25b8bd78f89ebe14077abdb76431fcc990900a8ffe4adfbb3 build=a13411626278fa2fd3fee84ea85abc602e822ff4 time=2026-12-04T08:34:36Z -->
+lym-stencil: sha256=2d34473e99b648c3ac703cb09852c829b9d6823481613078a12c1e15c6393020 build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 1. Edit the repository to make the change.
    Follow the existing patterns, and the PATTERN entries in this prompt.
    Each commit is one change, with its own reads, edits and gate run.
 2. {{template "engine-darn-subagents"}}
-   A fresh subagent sees none of this session, so each prompt names the files the subagent owns, the edits to make, and the gate rule from {{template "engine-standing-instructions"}} with the timeout it names, for the subagent to run on its own package.
+   A fresh subagent sees none of this session, so each prompt names the files the subagent owns and the edits to make, and tells the subagent to run no `lym gate test`: your gate run after the commit's last edit tests its package.
    Keep in this session the work that needs the overview: the design, a change that spans packages, the commits and the change description.
    Keep here too the measurement calls of an entry whose deliverable is gate measurements, under item 3's rule for them.
 3. Test with `lym gate test` after the last edit of each commit; it computes its scope from your changes, and when it answers `done: false` with exit 75 the run goes on, so run the same command again; never run a raw test command or a module-wide run.
+   A result whose stderr says the tree changed since the run started, is for the earlier tree, so run the same command again for the current one.
    A gate line saying a tier ran no test of a project means the project skipped its own tests, and the gate's pass covers none of them.
    When your change needs those tests and the hub's `gate.refuse_raw` does not list `dotnet test`, run them by hand as that line's way forward names, and check that the run's summary line reports them: this is the one raw test command you run.
    When `gate.refuse_raw` lists it, report the skipped tests to your parent, or with no parent name them in the change description.
@@ -25,7 +26,11 @@ lym-stencil: sha256=408c4d336e6b6aa25b8bd78f89ebe14077abdb76431fcc990900a8ffe4ad
    such a process outlives your command and runs outside every memory cap lym sets.
    The measurement calls of an entry whose deliverable is itself gate measurements, such as test times per package,
    fall outside these rules.
-   Before any of them, ask your parent with `lym creel post --parent --expect-reply "<text>"`,
+   When the change alters the code of the verb it measures, such as `lym gate test` itself,
+   plan no after figures in the run: the installed `lym` still runs the old code,
+   and a branch build run against the live hub would become the hub's config writer.
+   Plan the before figures alone, and say so in your post to your parent.
+   Before any measurement call, ask your parent with `lym creel post --parent --expect-reply "<text>"`,
    naming every call you plan and their count, then end your turn to wait.
    A measurement of an older commit never detaches HEAD in your worktree: ask your parent for a checkout of that commit outside it.
    Run only the calls your parent's answer allows, within the limits it sets, one at a time in the foreground.
@@ -37,16 +42,17 @@ lym-stencil: sha256=408c4d336e6b6aa25b8bd78f89ebe14077abdb76431fcc990900a8ffe4ad
    run only the calls an `Added after Discussion` entry of the record allows,
    within its limits, one at a time in the foreground.
    With no such entry, on a task a Code-Review round has run on,
-   a `Decision for <slug>:` board note, `<slug>` being this task's, that says the scope is closed
-   and files the measurements for a new task settles the point:
+   a parent's ruling in the decision record's `## Rulings` section that says the scope is closed
+   and files the measurements for a new task settles the point
+   (an arbiter's ruling there records how one review segment closed and never does):
    run none of them, do not stop, make what the record asks without them,
-   and name the note in the change description's design decisions.
-   With no such entry or note, run none of them and stop.
+   and name the ruling in the change description's design decisions.
+   With no such entry or ruling, run none of them and stop.
    Write the change description, your one output file, as a stop report in the final-summary spec's form,
    naming the measurements the entry asks for and their scope, never as gate or tier calls,
    and as the way forward `lym loom decision add` with an entry naming the calls it allows and their limits,
    then `lym loom resume`, after which the resumed writer runs them under that entry;
-   on a task a Code-Review round has run on, name instead a board note titled `Decision for <slug>: <call>`
+   on a task a Code-Review round has run on, name instead a ruling recorded with `lym loom decision rule`
    that says the scope is closed and files the measurements for a new task, then `lym loom resume`.
    Then create the stop marker Step 3 names, and end your turn with no further commit.
 4. Update, in the same commits as the code, the docs the change makes stale: the package doc of each package whose behavior changes, `doc.go` for a Go package;

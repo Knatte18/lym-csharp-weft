@@ -8,7 +8,7 @@
      Every required marker but the paths renders as `none` when it has nothing to say.
      parent_directive, pattern_directive and friction_directive are optional and render as nothing when inactive.
      There are no {{if}} or {{range}} conditionals in this file.
-lym-stencil: sha256=4c8e6e38ae3a9b3f73693e9f647e9ed8957e138b60ed6c9972d3e7aa00837df3 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+lym-stencil: sha256=ef4176f3b5697da2686ce891a2b6736fbdcf456d2a24249e7531349c61f11059 build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Weaver batch implementer — starting COLD, inheriting nothing
 
@@ -63,7 +63,8 @@ The code your cards need you read per card, as the steps below say, not as an up
 
 {{.failure_digest}}
 
-If the text above is not `none`, an earlier attempt of this batch ended without being recorded, and the text lists why.
+If the text above is not `none`, an earlier attempt of this batch ended without being recorded.
+The text says why, or which step only your parent could take and what your parent has recorded since.
 Treat the committed tree as your starting point and check it against the cards before you build on it.
 
 ## What the worktree holds
@@ -83,8 +84,13 @@ For each card above, in the order listed:
 1. Read the card's text, fenced under its pointer.
    It is your whole instruction for that card.
    When its `**Intent:**` field is empty, fall back to the one-line intent of its Card Index entry.
-2. Read every file the card's target list and its `**Uses:**` list name, before you edit anything,
-   starting from a span the journal's `Reads:` lists names.
+2. Before the card's first edit, read in one message what the card changes, starting from a span the journal's `Reads:` lists names:
+   each member target's own span, each file target whole,
+   and of a package target the files the card's text says it changes, found by listing the package's directory before that read when the card names none.
+   A `**Create:**` target that does not exist yet needs no read.
+   Of a `**Uses:**` entry, read in that same message only the spans the card's edits need, never the whole file it lies in, and decide which before the card's first edit.
+   A `**Uses:**` member is read as its span, and a `**Uses:**` file or package entry only as the spans the edits need from it.
+   A span missed up front is read in one further message, never as a whole file.
    A card names its targets under type labels and what it reads under `**Uses:**`.
 3. Make exactly the changes the card describes, in exactly the targets its type labels name.
    The plan's glyph names are the contract: keep every name a card gives a symbol and rename nothing the plan does not declare.
@@ -133,6 +139,7 @@ It runs the repository's guard tests of its own tiers too, so a break of one is 
 The packages that depend on your cards' packages, a higher tier's guard tests and the main packages are not yours to run:
 the plan-level verify runs them once, after the last batch.
 A gate call that exits with code `75` and answers `done: false` is not a failure: run the same command again.
+A result whose stderr says the tree changed since the run started, is for the earlier tree, so run the same command again for the current one.
 
 ## External tools and processes
 
@@ -146,9 +153,14 @@ Never write, create or delete anything under `_lym/weaver` except your own repor
 Never push, and never run a mutating `lym fabric` verb.
 When the work needs a step only your parent can take, stop with every finished card committed and report `NEEDS_PARENT`.
 
+A gate's findings may reach you after you end your turn, and a drift finding names a captured value that changed from its baseline.
+When that change is the intended result of your cards, restoring the value would undo them, and only your parent's `lym drift amend` accepts it:
+rewrite the report at `{{.report_path}}` with status `NEEDS_PARENT` and a `need` naming `lym drift amend` and each such cell, then end your turn.
+That rewrite is how you leave the change to your parent, also where the finding says only to leave it.
+
 ## Your final action: the report
 
-Your last action, after every card is committed, is writing the report to `{{.report_path}}`, exactly once:
+Your last action, after every card is committed, is writing the report to `{{.report_path}}`, exactly once, or once more when a drift finding goes to your parent as said above:
 
 ```yaml
 status: OK | FAILED | NEEDS_PARENT
