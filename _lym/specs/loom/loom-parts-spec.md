@@ -1,4 +1,4 @@
-<!-- lym-stencil: sha256=b42962a59c5d48485a1172a8e225f65269f111f478ed68e0f7190e404223779c build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+<!-- lym-stencil: sha256=1bfef00ad36c3d30cde9d4a49ab8b8319cd6710e4670e5e0d875aa545cff775d build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Loom parts-spec — the task split into parts
 
@@ -89,7 +89,7 @@ Each finding names the part, or the shared spot's path, and ends in its way forw
 | `parts-missing` | the parts file does not exist | write it |
 | `parts-malformed` | `Parse` refuses the file | correct the line the error names |
 | `parts-none` | the file holds no part | write at least one part, a single part covering the whole task when it does not split |
-| `parts-over-max` | more parts than `jacquard.parts.max` | merge parts until at most the maximum remain |
+| `parts-over-max` | more parts than `arras.parts.max` | merge parts until at most the maximum remain |
 | `part-name-invalid` | a name `seatengine.ValidateSeatName` refuses | rename the part to a lower-case name that starts with a letter |
 | `part-name-repeated` | a name an earlier part holds | rename one of them |
 | `part-name-archive` | a name beginning with `archive-`, whose directory the preparations would skip as an earlier archive | rename the part |
@@ -99,7 +99,7 @@ Each finding names the part, or the shared spot's path, and ends in its way forw
 | `export-claimed-twice` | a ref two parts, two spots, or a part and a spot both export | keep it on one of them |
 | `spot-in-area` | a spot path a part's `Area` lists as a file entry of its own; a spot inside a package directory an area names passes | drop it from the area |
 | `export-existing` | a part's or spot's export that is no `plan:` handle and names a member (it holds `#`) or a path the worktree already holds | spell a new member as a `plan:` handle, and drop an existing member or file, saying in `Delivers` when the cards re-sign or delete it |
-| `handle-malformed` | a `plan:` export with no unit, or with a file as its unit, judged as a part's Create declaration under the plan format's default language | spell it `plan:<package directory>#<Name>` |
+| `handle-malformed` | a `plan:` export with no unit, or, under a plan language of the go plan kind, with a Go file as its unit, judged as a part's Create declaration under the plan language the hub's language row names, or the plan format's absent language when the hub has no gate config | spell it `plan:<package directory>#<Name>` |
 | `fabric-vocabulary-name` | a `plan:` export whose member `loom-plan-checks-spec.md`'s check of that name refuses | rename the member |
 | `decision-unnamed` | a decision id of the record no part or spot names | name it in the part or spot that carries it |
 | `decision-unknown` | a named id the record does not hold | drop or correct it |

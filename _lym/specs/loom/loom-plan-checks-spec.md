@@ -1,4 +1,4 @@
-<!-- lym-stencil: sha256=2d4cbe9f6d9d1edc6bea92d2da3ec24480f41eb1001fc8a48784287b697f703e build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+<!-- lym-stencil: sha256=ef7fe3d976266d05e8fb1cd39563e559161e659dbc82b87bc52bef68484dfaea build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Loom plan-checks spec — the plan gate's validation checks
 
@@ -37,11 +37,10 @@ Under `language: none` the glyph checks are skipped:
 ## Frontmatter, index and numbering
 
 - `format-unrecognized` — `format:` is not `5`.
-- `plan-language-unrecognized` — `language:` is set to anything but `go`, `csharp` or `none`.
+- `plan-language-unrecognized` — `language:` names no language row, by a row's name or its glyph alphabet's name.
 - `plan-language-mismatch` — `language:` does not fit the files the cards target:
-  under `go`, the file targets are `.cs` files and no `.go` file,
-  or *(planglyph)* the targets resolve into `.cs` files only;
-  under `csharp`, they are `.go` files and no `.cs` file.
+  the file targets are source files of another row with a glyph alphabet and none are of the plan's own row,
+  or *(planglyph)*, under `go`, the targets resolve into such another row's files only.
   A member glyph, a `plan:` handle or an extensionless self glyph silences the plan-text half.
   The resolve half runs only while no card is done.
   It is silent when a card creates a declaration whose head opens with a Go keyword.
@@ -63,11 +62,21 @@ Under `language: none` the glyph checks are skipped:
 - `card-retired-label` — a format-3 label, one finding per occurrence.
   Format-3 labels are `**What:**`, `**Context:**`, `**Edits:**`, `**Creates:**` and `**Deletes:**`.
   The rest are `**Moves:**`, `**Depends-on:**` and the lowercase `**verify:**`.
+  `**Depends-on:**` became `**After:**`.
 - `card-missing-field` — a card lacks `Intent:`.
   It also fires on a card that lacks `ImpactSummary:` while a group is `Edit`, `Extends` or `Delete`.
 - `card-field-empty` — a label with nothing under it:
-  an empty target group, an empty `Uses:`, a blank `Intent:` or `ImpactSummary:`.
+  an empty target group, an empty `Uses:` or `After:`, a blank `Intent:` or `ImpactSummary:`.
 - `card-field-overlap` — one entry in both a card's targets and its `Uses:`.
+- `after-card-unknown` — an `After:` entry that spells no card id of the Card Index.
+  Way forward: the id as the Card Index gives it, `<number>-<slug>`, or drop the entry when that card was removed.
+- `after-card-not-earlier` — an `After:` entry naming the card itself or a later card.
+  Way forward: move the work the card needs into a card before it, or drop the entry.
+- `dependency-undeclared` *(loomshed)* — a pending card's `Intent:` names an earlier pending card that its `After:` does not list.
+  The Intent names a card by its id or by a bare reference such as `card 3`, `cards 2 and 4` or `cards 2–4`;
+  a reference glued to a preceding hyphen, as in `insert-card 3`, names none.
+  Way forward: add the card's id under `**After:**`, or reword the Intent so it names no card it does not wait on.
+  Not run at dispatch.
 - `impact-summary-multiline` — lines that are not a label follow `ImpactSummary:`.
 - `extends-overlap` — a ref under `Extends` and under another type label of the same card.
   Way forward: keep it under one label, `**Edit:**` when the card changes what is there.

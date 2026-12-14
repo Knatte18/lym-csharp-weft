@@ -1,4 +1,4 @@
-<!-- lym-stencil: sha256=3c6d4f2c849fe5f4ad0d6219abf322362e36e4e40908c027fcd069ee98714681 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+<!-- lym-stencil: sha256=40380481a08992dbb886a3d45208b79c4bfbc4a9de26be0f4cf56631b3427032 build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Discussion spec — the decision record, the support log and the relevant list
 
@@ -23,6 +23,7 @@ It carries these H2 sections, in this exact order, and no others besides the opt
    placed after `## Acceptance criteria` and before `## Notes for the plan writer`)
 9. `## Notes for the plan writer` (optional — design hints for the plan writer, never a completeness requirement;
    a hint may name the symbol it is about)
+10. `## Rulings` (optional — the calls made on the run once its task's scope closed; written only by Go, last in the record)
 
 No frontmatter: no `format:` field, no `approved:` field.
 
@@ -91,7 +92,7 @@ A Record-Write record's citations are not tested, and neither is its relevant li
   `_lym/` and `.lym/` paths are never tested.
   A path must exist in the worktree, and a token ending in `/` must be a directory; otherwise the check reports `citation-path-missing`.
 - A token is a glyph when it parses as a member glyph `<unit>#<member>` whose unit holds a `/` or `.`
-  and does not name an existing file other than a `.go` or `.cs` one.
+  and does not name an existing file other than a source file of a language row with a glyph alphabet.
   So `docs/overview.md#Modules`, `C#` and `## Decisions` are no glyph.
   A Go symbol is cited qualified with its package, `pkg.Member` or `pkg.Member.Sub`, or as a glyph.
   A trailing call parenthesis is ignored.
@@ -166,6 +167,13 @@ is lifted the same way by the parent's added entry whose title opens `No bug fix
   that record is folded with `lym board upsert --record-file`.
 - `<!-- lym:carry-over … -->` blocks under `## Open risks` are written only by Go.
   A writer never authors, edits or removes one.
+- The `## Rulings` section and its `<!-- lym:ruling … -->` blocks are written only by Go:
+  by the arbiter call for each ruling its resume carries, and by `lym loom decision rule` for the parent's own.
+  A ruling is a call on how the run goes on once its task's scope closed, such as keeping a change or accepting a gap.
+  It sets no scope and settles no point the record's decisions leave open;
+  the run's agents and reviewers read it as how a review segment closed.
+  Work a ruling leaves outside the run is a board note in the task's project, which the block names.
+  A writer never authors, edits or removes a block, and the landing message lists every ruling.
 
 ## The support log
 

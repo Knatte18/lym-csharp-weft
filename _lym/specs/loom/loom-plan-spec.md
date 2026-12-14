@@ -1,4 +1,4 @@
-<!-- lym-stencil: sha256=32346473c2e29d66853867b0c7bf59a02f1ef0b2cc083eb3fafbe65810c20a99 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+<!-- lym-stencil: sha256=9d02dc8ac74fe8cfe4ec35929c9621f54ad4d2f3a040ac48760993a955433871 build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
 
 # Loom plan-spec — flat card list
 
@@ -61,7 +61,7 @@ _lym/plan/
 format: 5
 approved: true
 root: <optional worktree-relative dir>   # see Card path resolution below
-language: go                             # optional; "go" (default), "csharp" or "none"
+language: go                             # optional; a language row's name or its glyph alphabet's name; "go" by default
 first_card: 1                            # optional positive integer, default 1; see Numbering below
 ```
 
@@ -96,11 +96,12 @@ A card file holds, in this order:
    ```
 
 3. Optionally **`**Uses:**`** — what the card reads but does not change, in the same bullet shape.
-4. A required, multi-line **`**Intent:**`** — what, and why.
-5. **`**ImpactSummary:**`**, required when any group is `Edit`, `Extends` or `Delete`.
+4. Optionally **`**After:**`** — the ids, `N-<slug>`, of earlier cards whose result the card needs, in the same bullet shape.
+5. A required, multi-line **`**Intent:**`** — what, and why.
+6. **`**ImpactSummary:**`**, required when any group is `Edit`, `Extends` or `Delete`.
    Its value is inline on the label line: a one-line blast-radius conclusion, never a restatement of `Intent`.
    An example is "3 callers, all local to the billing package, no cross-module effects".
-6. Optionally **`**Commit:**`** and **`**Verify:**`**:
+7. Optionally **`**Commit:**`** and **`**Verify:**`**:
    see [Numbering and commit subject](#numbering-and-commit-subject) and [verify model](#verify-model).
 
 A field with no content is omitted; the format has no `none` sentinel.
@@ -135,10 +136,18 @@ Rules on targets:
 One entry in both a card's targets and its `Uses:` is `card-field-overlap`.
 The rule is per card: one card's `Create` of a target and a later card's `Edit` of it is ordinary sequencing.
 
-There is no `DependsOn` or `Produces` field.
+There is no `Produces` field: what a card produces is its targets.
 Dependency edges are derived: a card's `Uses:` against every other card's targets.
 Two `Extends` on one ref make no edge unless both cards fence a verbatim `PATTERN.md` line for one entry ID;
 an `Extends` against any other label, and a `Uses` against an `Extends` target, make one.
+
+A dependency no ref shows, such as one card relying on figures an earlier card measures, is declared.
+The card lists the earlier card's id under `**After:**`, as in `` - `3-measure-baseline` ``,
+and a batcher never runs it ahead of that card.
+An entry names a card before the card holding it (`after-card-unknown`, `after-card-not-earlier`).
+A card whose `Intent:` names an earlier card, by its id or as `card N`, lists that card under `**After:**` (`dependency-undeclared`).
+`lym loom insert-card` and `remove-card` rewrite the ids under `**After:**` as they rewrite every card id.
+An entry naming the card `remove-card` drops stays as written, and `after-card-unknown` refuses it until the entry is dropped.
 
 ## Card types
 
@@ -180,10 +189,11 @@ A card's target, `Uses` and `Rename` entries are classified by shape alone, in t
 4. Otherwise a ref with no `.` and no `/` is a **path**: an extensionless repository-root file such as `Makefile`.
 5. Otherwise it is a **bare symbol** (`shedrecipe.Lookup`).
 
-`language:` sets the glyph alphabet:
+`language:` names a language row (`docs/languages.md`) by the row's name or by its glyph alphabet's name.
+The row's glyph alphabet sets the plan's:
 `go`, the default, reads refs in Go's glyph grammar;
-`csharp` in C#'s, per `loom-plan-csharp-spec.md`;
-`none` opts out of the alphabet and skips every glyph check.
+`csharp`, the glyph alphabet of the `dotnet` row, which `dotnet` names too, reads them in C#'s, per `loom-plan-csharp-spec.md`;
+`none`, like any row with no glyph alphabet, opts out of the alphabet and skips every glyph check.
 The writer sets `csharp` when the code the cards change is C#.
 
 Two hard rules hold under `go` and `csharp`:
@@ -251,6 +261,10 @@ The section is reproduced verbatim:
 ```
 
 A hub with an empty `language.rename_tools` list cannot run a symbol pair (`rename-tool-missing`).
+Before a batch holding a symbol pair begins, each `language.rename_checks` command runs from the worktree root;
+one that exits non-zero refuses the batch, naming the command and its output.
+An empty `language.rename_checks` list runs no check.
+With a rename tool listed, the batch then goes ahead with a warning that the tool was not checked.
 
 ## Plan: handles
 
@@ -340,9 +354,11 @@ so a plan names no gate, tier list or target list.
 
 - **Per card.** The fork runs `lym gate test --gate card --card <card id>`.
   The call computes the card's packages from the plan and runs every tier the key lists over them alone.
+  It also runs tier1 over the packages where the change edits a test file and that hold tier1 tests, unless the key lists tier1 or a tier that covers it.
   It then runs the `//lym:guard` tests of the tiers the key lists, and the lints the key lists.
   A higher tier's `//lym:guard` tests wait for the batch gate.
-  It does not test the rest of the module or the tiers the key leaves out,
+  It does not test the rest of the module,
+  or the tiers the key leaves out, tier1 aside over those packages,
   and a passing call names the declared tiers it did not run.
 - **Per batch.** The fork runs `lym gate test --gate batch` after its last card.
   The call carries one `--card <card id>` per card of the batch.
