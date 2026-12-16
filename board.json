@@ -15,7 +15,7 @@
       "isolated": false,
       "brief": "Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests",
       "body": "In src/LymCsharp.Units/Quantity.cs add a public IsZero property that is true when the quantity value is zero, and add one test for it in tests/LymCsharp.Units.Tests/QuantityTests.cs. Run the unit tests with the lym gate before you finish.",
-      "status": "halted · Preflight",
+      "status": "running · Preflight",
       "created": "2026-12-16T18:10:12Z",
       "revised": "2026-12-16T18:10:12Z",
       "released": "2026-12-16T18:10:16Z"
