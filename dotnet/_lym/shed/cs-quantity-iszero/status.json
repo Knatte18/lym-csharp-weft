@@ -159,9 +159,5 @@
       "reason": "child blocked → running at Drift-Expect",
       "machine": "neve"
     }
-  ],
-  "pause_intent": {
-    "by": "cs:orch",
-    "at": "2026-12-16T19:37:07+01:00"
-  }
+  ]
 }
