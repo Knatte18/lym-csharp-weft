@@ -23,6 +23,12 @@ As read on `neve`.
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
 
-## [P0 Root: entries under no project](project-root.md) (0)
+## [P0 Root: entries under no project](project-root.md) (1)
 
 Owner `neve`
+
+### Draft (1)
+
+| # | Task | Slug | Recipe | After | Queue | Account | Age<br>Revised | Labels |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T1 | `draft` **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn |  |  |  | 0m<br>0m |  |
