@@ -1,20 +1,20 @@
 {
   "stop": {
-    "id": "20261216T183449.661591912Z-5",
+    "id": "20261216T201841.896826891Z-6",
     "stop_key": {
-      "current_producer": "Drift-Await",
-      "history_length": 8,
+      "current_producer": "Darn-Write",
+      "history_length": 11,
       "state": "blocked"
     },
-    "history_index": 7,
-    "class": "unnamed",
+    "history_index": 10,
+    "class": "stale-build",
     "facts": {
-      "class": "unnamed",
+      "class": "stale-build",
       "settle": "orch",
       "halts_at_row": 1,
-      "halt": "Drift-Await/20261216T183449.661591912Z-5"
+      "halt": "Darn-Write/20261216T201841.896826891Z-6"
     }
   },
-  "open": false,
-  "opened": 5
+  "open": true,
+  "opened": 6
 }
