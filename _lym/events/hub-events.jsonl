@@ -158,3 +158,4 @@
 {"time":"2026-12-16T18:10:18.264037809Z","id":"4aa0a094003264df","machine":"neve","actor":"cs:DOBBY","slug":"cs-quantity-iszero","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-16T18:11:18.852749091Z","id":"405c89128130d426","machine":"neve","actor":"tackler","slug":"cs-quantity-iszero","kind":"settle","what":"driver spawn at blocked of Preflight: tackler spawned, to attempt-1","why":""}
 {"time":"2026-12-16T18:11:18.878573451Z","id":"40cbd11ff65a4fa8","machine":"neve","actor":"parent","slug":"cs-quantity-iszero","kind":"settle","what":"driver hand-back at blocked of Preflight: the tackler handed the stop back","why":""}
+{"time":"2026-12-16T18:11:50.659344442Z","id":"4fb0f0b309928706","machine":"neve","actor":"cs:DOBBY","slug":"cs-quantity-iszero","kind":"halt","what":"read halt Preflight/20261216T181039.330528757Z-1 at Preflight: class unnamed, settle orch","why":"","class":"hand-back","beam":"lym-csharp","delivery":"wake"}
