@@ -1,11 +1,11 @@
 {
-  "current_producer": "Drift-Expect",
+  "current_producer": "Darn-Write",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Drift-Expect",
-    "last": "Drift-Await → done",
+    "now": "Darn-Write",
+    "last": "Drift-Expect → done",
     "wait": ""
   },
   "history": [
@@ -91,6 +91,13 @@
       "at": "2026-12-16T18:35:00Z",
       "started_at": "2026-12-16T18:35:00Z",
       "by": "shed"
+    },
+    {
+      "producer": "Drift-Expect",
+      "outcome": "done",
+      "output": "",
+      "at": "2026-12-16T18:35:00Z",
+      "started_at": "2026-12-16T18:35:00Z"
     }
   ],
   "product": {
