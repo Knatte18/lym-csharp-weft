@@ -5,6 +5,7 @@ It is rendered from `_lym/events/hub-events.jsonl` on every change of the record
 
 ## cs-quantity-iszero
 
+- 12-16 18:14 settle by tackler: driver restep at blocked of Drift-Baseline: tackler resume, to Drift-Baseline
 - 12-16 18:14 settle by tackler: driver spawn at blocked of Drift-Baseline: tackler spawned, to attempt-2
 - 12-16 18:11 settle by tackler: driver spawn at blocked of Preflight: tackler spawned, to attempt-1
 - 12-16 18:10 run-start by cs:DOBBY: started the run's first pass
