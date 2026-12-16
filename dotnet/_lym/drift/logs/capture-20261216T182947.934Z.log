@@ -1,0 +1,3 @@
+lym tenter: the read-only path worktree-claude names /home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/.claude, which matches no existing path; it is skipped, and nothing keeps it read-only
+
+The build failed. Fix the build errors and run again.
