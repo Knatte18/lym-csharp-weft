@@ -14,4 +14,4 @@ An entry waits only on the open entries it names under After, so the entries in 
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn | starting · Worktree-Create | neve |  | 0m<br>0m |  |
+| T1 | **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn | starting · Seed-Child | neve |  | 0m<br>0m |  |
