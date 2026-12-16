@@ -157,3 +157,4 @@
 {"time":"2026-12-16T18:10:17.734188194Z","id":"89a93aebe45e7863","machine":"neve","actor":"ly:area-trial-sandboxes-round-3:darn","handle":"T1","slug":"cs-quantity-iszero","kind":"board-write","what":"changed T1 cs-quantity-iszero: released, status draft → none","why":""}
 {"time":"2026-12-16T18:10:18.264037809Z","id":"4aa0a094003264df","machine":"neve","actor":"cs:DOBBY","slug":"cs-quantity-iszero","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-16T18:11:18.852749091Z","id":"405c89128130d426","machine":"neve","actor":"tackler","slug":"cs-quantity-iszero","kind":"settle","what":"driver spawn at blocked of Preflight: tackler spawned, to attempt-1","why":""}
+{"time":"2026-12-16T18:11:18.878573451Z","id":"40cbd11ff65a4fa8","machine":"neve","actor":"parent","slug":"cs-quantity-iszero","kind":"settle","what":"driver hand-back at blocked of Preflight: the tackler handed the stop back","why":""}
