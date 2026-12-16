@@ -10,3 +10,4 @@
 {"time":"2026-12-03T15:56:39.006749601Z","id":"8a1c6d31370516cb","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.shared_build absent → false in the default layer","why":""}
 {"time":"2026-12-03T15:56:39.006749602Z","id":"aeaf4a64537c9917","machine":"neve","actor":"ly:orch","kind":"config-change","what":"gate.tiers.tier2.timeout_min absent → 20 in the default layer","why":""}
 {"time":"2026-12-16T18:09:30.861152052Z","id":"6e2d8f3e942e4a40","machine":"neve","actor":"ly:area-trial-sandboxes-round-3:darn","kind":"config-change","what":"shuttle.tenting absent → true in the default layer","why":""}
+{"time":"2026-12-16T18:09:55.695488623Z","id":"c08384ec722b538e","machine":"neve","actor":"hubreconcile","kind":"config-change","what":"beam.pull_request off → absent in the worktree layer","why":""}
