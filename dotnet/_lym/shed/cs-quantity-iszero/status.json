@@ -1,13 +1,11 @@
 {
-  "current_producer": "Drift-Await",
+  "current_producer": "Drift-Expect",
   "state": "running",
   "error": "",
-  "pending_by": "shed",
-  "entered_row": "Drift-Await",
   "pause_requested": false,
   "activity": {
-    "now": "Drift-Await",
-    "last": "Drift-Await → stuck",
+    "now": "Drift-Expect",
+    "last": "Drift-Await → done",
     "wait": ""
   },
   "history": [
@@ -85,6 +83,14 @@
       "settle": "orch",
       "halts_at_row": 1,
       "halt": "Drift-Await/20261216T183449.661591912Z-5"
+    },
+    {
+      "producer": "Drift-Await",
+      "outcome": "done",
+      "output": "",
+      "at": "2026-12-16T18:35:00Z",
+      "started_at": "2026-12-16T18:35:00Z",
+      "by": "shed"
     }
   ],
   "product": {
