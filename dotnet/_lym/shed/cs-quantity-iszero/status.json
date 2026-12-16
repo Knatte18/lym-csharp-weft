@@ -5,7 +5,7 @@
   "pause_requested": false,
   "activity": {
     "now": "Run-Shed",
-    "last": "Open-IDE → skipped",
+    "last": "Run-Shed → bounced to Run-Shed",
     "wait": ""
   },
   "history": [
@@ -48,6 +48,120 @@
       "at": "2026-12-16T18:10:38Z",
       "reason": "batten.open_ide = false",
       "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child running → blocked at Preflight",
+      "at": "2026-12-16T18:10:39Z",
+      "started_at": "2026-12-16T18:10:39Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child running → blocked at Preflight",
+      "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child blocked → running at Drift-Baseline",
+      "at": "2026-12-16T18:12:10Z",
+      "started_at": "2026-12-16T18:12:10Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child blocked → running at Drift-Baseline",
+      "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child running → blocked at Drift-Baseline",
+      "at": "2026-12-16T18:13:11Z",
+      "started_at": "2026-12-16T18:13:11Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child running → blocked at Drift-Baseline",
+      "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child blocked → running at Drift-Baseline",
+      "at": "2026-12-16T18:14:07Z",
+      "started_at": "2026-12-16T18:14:07Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child blocked → running at Drift-Baseline",
+      "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child running → blocked at Drift-Baseline",
+      "at": "2026-12-16T18:15:08Z",
+      "started_at": "2026-12-16T18:15:08Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child running → blocked at Drift-Baseline",
+      "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child blocked → running at Drift-Baseline",
+      "at": "2026-12-16T18:17:32Z",
+      "started_at": "2026-12-16T18:17:32Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child blocked → running at Drift-Baseline",
+      "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child running → blocked at Drift-Baseline",
+      "at": "2026-12-16T18:18:34Z",
+      "started_at": "2026-12-16T18:18:34Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child running → blocked at Drift-Baseline",
+      "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child blocked → running at Drift-Baseline",
+      "at": "2026-12-16T18:28:51Z",
+      "started_at": "2026-12-16T18:28:51Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child blocked → running at Drift-Baseline",
+      "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child running → blocked at Drift-Await",
+      "at": "2026-12-16T18:34:50Z",
+      "started_at": "2026-12-16T18:34:50Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child running → blocked at Drift-Await",
+      "machine": "neve"
+    },
+    {
+      "producer": "Run-Shed",
+      "outcome": "stuck",
+      "output": "child blocked → running at Drift-Expect",
+      "at": "2026-12-16T18:35:00Z",
+      "started_at": "2026-12-16T18:35:00Z",
+      "budget_exempt": true,
+      "routed_to": "Run-Shed",
+      "reason": "child blocked → running at Drift-Expect",
+      "machine": "neve"
     }
-  ]
+  ],
+  "pause_intent": {
+    "by": "cs:orch",
+    "at": "2026-12-16T19:37:07+01:00"
+  }
 }
