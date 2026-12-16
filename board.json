@@ -2,5 +2,10 @@
   "version": 1,
   "entries": [],
   "prime_owner": "neve",
+  "machines": {
+    "14834fdb4adf6d09b6ec812ed05eb818": {
+      "name": "neve"
+    }
+  },
   "draft_status": true
 }
