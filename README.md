@@ -27,8 +27,8 @@ An entry waits only on the open entries it names under After, so the entries in 
 
 Owner `neve`
 
-### Draft (1)
+### Ready (1)
 
 | # | Task | Slug | Recipe | After | Queue | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | `draft` **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn |  |  |  | 0m<br>0m |  |
+| T1 | **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn |  | 1 |  | 0m<br>0m |  |
