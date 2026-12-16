@@ -1,0 +1,20 @@
+{
+  "number": 2,
+  "stop_key": {
+    "current_producer": "Drift-Baseline",
+    "history_length": 4,
+    "state": "blocked"
+  },
+  "pause_before": "",
+  "pause_after": "",
+  "snapshot": {
+    "head": "93bbb451f1e2d9c91014ed1a3fa216e42559af60",
+    "branch": "cs-quantity-iszero",
+    "dirty": {}
+  },
+  "spawned_at": "2026-12-16T19:13:10.133822323+01:00",
+  "deadline": "2026-12-16T19:23:10.133822323+01:00",
+  "envelope_path": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/shed/cs-quantity-iszero/drive-reports/drive-envelope-20261216-191310-e8b9.json",
+  "report_path": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/shed/cs-quantity-iszero/drive-reports/drive-report-20261216-191310-a44b.md",
+  "strand_guid": "5fdb96b74c4fda3a22726d499aae95b2"
+}

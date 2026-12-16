@@ -1,9 +1,9 @@
 {
   "current_producer": "Drift-Baseline",
-  "state": "paused",
+  "state": "running",
   "error": "",
+  "entered_row": "Drift-Baseline",
   "pause_requested": false,
-  "pause_reason": "re-launched onto Drift-Baseline",
   "activity": {
     "now": "Drift-Baseline",
     "last": "Drift-Baseline → goto",

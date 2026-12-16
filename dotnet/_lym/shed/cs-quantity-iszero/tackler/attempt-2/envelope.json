@@ -1,0 +1,11 @@
+{
+  "verdict": "resume",
+  "reason": "The stop is a blocked row at Drift-Baseline. The drift capture child was started twice (trace 2dcbe4e54c76fefb, drift-start=1 at 19:12:09.662 pid 3191934, start=2 at 19:12:39.904 pid 3203863) and neither recorded its start within the 30s window. Both were ended by SIGTERM, and the capture-child log (_lym/drift/logs/capture-child-20261216T181209.660Z.log) is empty, so the child wrote nothing before it was killed. Each child spawned a tenter start check (tenter run, probe that walks the filesystem with find) at 19:12:09.831 and 19:12:40.525, and no result line from either check appears in the logs. The cause is not proven. The most likely reading is a transient stall in the capture child's start, possibly the slow tenter probe, that missed the 30s window. Nothing in the logs points to a deterministic fault, and the stop's own way forward names a plain re-capture as the first option. Re-running Drift-Baseline is therefore the fix that the run can make. The alternative, lym drift defer, skips regression and is a scope choice for the parent, so it is not chosen here.",
+  "question": "",
+  "goto": "Drift-Baseline",
+  "cause": "",
+  "attempt": 2,
+  "attempt_dir": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/shed/cs-quantity-iszero/tackler/attempt-2",
+  "verdict_path": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/shed/cs-quantity-iszero/tackler/attempt-2/verdict.yaml",
+  "case_brief_path": ""
+}

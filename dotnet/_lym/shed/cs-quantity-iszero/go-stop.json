@@ -1,20 +1,15 @@
 {
   "stop": {
-    "id": "20261216T181039.330528757Z-1",
+    "id": "20261216T181310.122092384Z-2",
     "stop_key": {
-      "current_producer": "Preflight",
-      "history_length": 1,
+      "current_producer": "Drift-Baseline",
+      "history_length": 4,
       "state": "blocked"
     },
-    "history_index": 0,
+    "history_index": 3,
     "class": "unnamed",
-    "facts": {
-      "class": "unnamed",
-      "settle": "orch",
-      "halts_at_row": 1,
-      "halt": "Preflight/20261216T181039.330528757Z-1"
-    }
+    "facts": {}
   },
   "open": false,
-  "opened": 1
+  "opened": 2
 }
