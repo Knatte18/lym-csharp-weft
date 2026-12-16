@@ -1,0 +1,2 @@
+{"stop_key":{"current_producer":"Preflight","history_length":1,"state":"blocked"},"settler":"tackler","action":"spawn","outcome":"tackler spawned","at":"2026-12-16T19:11:18.85266833+01:00","target":"attempt-1","stop_id":"20261216T181039.330528757Z-1","class":"unnamed","history_index":0}
+{"stop_key":{"current_producer":"Preflight","history_length":1,"state":"blocked"},"settler":"parent","action":"hand-back","outcome":"the tackler handed the stop back","at":"2026-12-16T19:11:18.878509962+01:00","stop_id":"20261216T181039.330528757Z-1","class":"unnamed","history_index":0}

@@ -1,0 +1,11 @@
+{
+  "verdict": "hand-back",
+  "reason": "The stop is a blocked row at Preflight (trace 9e6c5858546ffa45, envelope drive-envelope-20261216-191039-e83a.json, step stderr empty). The preflight check failed with \"drift config check failed\": the drift.capture command still holds the {skip_file} argument, which drift no longer renders (driver.log and trace.log line 7, preflightshed WARN). The stop reason itself names the fix: remove every use of {skip_file} from drift.capture, via lym config drift --set from the hub's prime worktree, then lym loom resume. That fix is a hub-wide config write, which this session may not make, and the run cannot make it either. A plain re-launch or a goto to Preflight would fail the same check again, so resume does not settle it. The cause is named, so escalate does not apply.",
+  "question": "Preflight is blocked because drift.capture still passes {skip_file}, which drift no longer renders. Options: (1) Recommended first: have the operator or the hub orch remove the {skip_file} argument (e.g. an -e NAME={skip_file} entry) from drift.capture with lym config drift --set, run from the hub's prime worktree, then run lym loom resume for this run. One answer settles the stop, since the re-run then passes Preflight. (2) Alternatively, have the operator confirm a different drift capture setup to use instead, then resume the run. (3) Or abandon run cs-quantity-iszero and leave the task unstarted.",
+  "goto": "",
+  "cause": "",
+  "attempt": 1,
+  "attempt_dir": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/shed/cs-quantity-iszero/tackler/attempt-1",
+  "verdict_path": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/shed/cs-quantity-iszero/tackler/attempt-1/verdict.yaml",
+  "case_brief_path": ""
+}
