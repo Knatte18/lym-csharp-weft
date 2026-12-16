@@ -1,14 +1,14 @@
 {
   "current_producer": "Drift-Baseline",
-  "state": "blocked",
-  "error": "drift capture halt: drift defer halt: the baseline capture did not start: drift: the capture child did not record its start within 30s on each of 2 starts, and each was ended; its log is /home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/drift/logs/capture-child-20261216T181732.593Z.log; way forward: lym loom resume to capture again, or lym drift defer followed by lym loom resume to go on with regression deferred",
+  "state": "running",
+  "error": "",
   "pending_by": "shed",
   "entered_row": "Drift-Baseline",
   "pause_requested": false,
   "activity": {
     "now": "Drift-Baseline",
     "last": "Drift-Baseline → stuck",
-    "wait": "drift capture halt: drift defer halt: the baseline capture did not start: drift: the capture child did not record its start within 30s on each of 2 starts, and each was ended; its log is /home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/drift/logs/capture-child-20261216T181732.593Z.log; way forward: lym loom resume to capture again, or lym drift defer followed by lym loom resume to go on with regression deferred"
+    "wait": ""
   },
   "history": [
     {
