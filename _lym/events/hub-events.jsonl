@@ -164,3 +164,4 @@
 {"time":"2026-12-16T18:12:06.019227908Z","id":"e5c24045ed3897c8","machine":"neve","actor":"ly:area-trial-sandboxes-round-3:darn","slug":"cs-quantity-iszero","kind":"settle","what":"resume","why":""}
 {"time":"2026-12-16T18:14:06.010936744Z","id":"3e0336fc5af9fb81","machine":"neve","actor":"tackler","slug":"cs-quantity-iszero","kind":"settle","what":"driver spawn at blocked of Drift-Baseline: tackler spawned, to attempt-2","why":""}
 {"time":"2026-12-16T18:14:06.058247691Z","id":"cf3054ddb0b343b0","machine":"neve","actor":"tackler","slug":"cs-quantity-iszero","kind":"settle","what":"driver restep at blocked of Drift-Baseline: tackler resume, to Drift-Baseline","why":""}
+{"time":"2026-12-16T18:16:30.40684966Z","id":"ed878272211aae48","machine":"neve","actor":"tackler","slug":"cs-quantity-iszero","kind":"settle","what":"driver spawn at blocked of Drift-Baseline: tackler spawned, to attempt-3","why":""}
