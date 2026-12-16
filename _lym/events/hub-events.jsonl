@@ -171,3 +171,4 @@
 {"time":"2026-12-16T18:19:38.755529003Z","id":"5d3bf645806f4fad","machine":"neve","actor":"tackler","slug":"cs-quantity-iszero","kind":"settle","what":"driver spawn at blocked of Drift-Baseline: tackler spawned, to attempt-4","why":""}
 {"time":"2026-12-16T18:19:38.776585806Z","id":"6f21b581d8dbe2f9","machine":"neve","actor":"parent","slug":"cs-quantity-iszero","kind":"settle","what":"driver hand-back at blocked of Drift-Baseline: the tackler handed the stop back","why":""}
 {"time":"2026-12-16T18:20:10.056378863Z","id":"3181039092161a38","machine":"neve","actor":"cs:DOBBY","slug":"cs-quantity-iszero","kind":"halt","what":"read halt Drift-Baseline/20261216T181832.876254530Z-4 at Drift-Baseline: class unnamed, settle orch","why":"","class":"hand-back","beam":"lym-csharp","delivery":"wake"}
+{"time":"2026-12-16T18:28:49.674963663Z","id":"40dcd4f5e64ab7bb","machine":"neve","actor":"ly:orch","slug":"cs-quantity-iszero","kind":"settle","what":"resume","why":""}
