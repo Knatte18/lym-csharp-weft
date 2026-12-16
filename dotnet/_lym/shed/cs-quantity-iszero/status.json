@@ -1,12 +1,11 @@
 {
-  "current_producer": "Preflight",
+  "current_producer": "Record-Write",
   "state": "running",
   "error": "",
-  "pending_by": "shed",
   "pause_requested": false,
   "activity": {
-    "now": "Preflight",
-    "last": "Preflight → stuck",
+    "now": "Record-Write",
+    "last": "Preflight → done",
     "wait": ""
   },
   "history": [
@@ -21,6 +20,14 @@
       "settle": "orch",
       "halts_at_row": 1,
       "halt": "Preflight/20261216T181039.330528757Z-1"
+    },
+    {
+      "producer": "Preflight",
+      "outcome": "done",
+      "output": "",
+      "at": "2026-12-16T18:12:07Z",
+      "started_at": "2026-12-16T18:12:07Z",
+      "by": "shed"
     }
   ],
   "product": {
