@@ -172,3 +172,4 @@
 {"time":"2026-12-16T18:19:38.776585806Z","id":"6f21b581d8dbe2f9","machine":"neve","actor":"parent","slug":"cs-quantity-iszero","kind":"settle","what":"driver hand-back at blocked of Drift-Baseline: the tackler handed the stop back","why":""}
 {"time":"2026-12-16T18:20:10.056378863Z","id":"3181039092161a38","machine":"neve","actor":"cs:DOBBY","slug":"cs-quantity-iszero","kind":"halt","what":"read halt Drift-Baseline/20261216T181832.876254530Z-4 at Drift-Baseline: class unnamed, settle orch","why":"","class":"hand-back","beam":"lym-csharp","delivery":"wake"}
 {"time":"2026-12-16T18:28:49.674963663Z","id":"40dcd4f5e64ab7bb","machine":"neve","actor":"ly:orch","slug":"cs-quantity-iszero","kind":"settle","what":"resume","why":""}
+{"time":"2026-12-16T18:29:59.574427655Z","id":"8574f89c9c09a0b0","machine":"neve","actor":"operator","kind":"config-change","what":"creel.trusted_hubs absent → [Knatte18/loomyard] in the default layer","why":""}
