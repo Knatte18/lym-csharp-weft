@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-16 18:35 UTC; every age below is as of then.
+Rendered 2026-12-16 20:18 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -18,7 +18,7 @@ As read on `neve`.
 | Intake | every `60` min, triage wait `24` h; on the operator's word |
 | Default recipe | `darn` |
 | Default profiles | arras `solid`, darn `light`, motif `solid`, raddle `light`, tapestry `solid` |
-| Re-login | `A [1]` 14d 1h left, until Dec 30 19:48 UTC; `B [2]` 11d 15h left, until Dec 28 09:40 UTC |
+| Re-login | `A [1]` 13d 23h left, until Dec 30 19:48 UTC; `B [2]` 11d 13h left, until Dec 28 09:40 UTC |
 
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
@@ -31,4 +31,4 @@ Owner `neve`
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn | Darn-Write | neve | `A [1]` | 24m<br>24m |  |
+| T1 | **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn | halted · Darn-Write | neve | `A [1]` | 2h<br>2h |  |
