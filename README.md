@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-16 18:13 UTC; every age below is as of then.
+Rendered 2026-12-16 18:14 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -31,4 +31,4 @@ Owner `neve`
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn | halted · Drift-Baseline | neve | `A [1]` | 2m<br>2m |  |
+| T1 | **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn | Drift-Baseline | neve | `A [1]` | 3m<br>3m |  |
