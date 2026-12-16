@@ -1,0 +1,14 @@
+{
+  "session_id": "4fec0df8-ad38-4776-9d63-405d5a87c3a8",
+  "row": "Drift-Baseline",
+  "role": "tackler",
+  "model": "claude-haiku-5-5",
+  "engine": "claude",
+  "input_tokens": 18,
+  "cache_write_tokens": 45147,
+  "cache_read_tokens": 294594,
+  "output_tokens": 10104,
+  "cost_usd": 0.013643115,
+  "started": "2026-12-16T18:15:40Z",
+  "ended": "2026-12-16T18:16:30Z"
+}
