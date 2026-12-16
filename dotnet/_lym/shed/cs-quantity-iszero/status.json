@@ -1,12 +1,12 @@
 {
   "current_producer": "Darn-Write",
-  "state": "running",
-  "error": "",
+  "state": "blocked",
+  "error": "gate did not pass after 3 attempts; findings: /home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/.lym/shed/cs-quantity-iszero/gate-findings/Darn-Write.md; way forward: run \"lym loom resume\" in the task worktree, which re-spawns Darn-Write with a fresh verify budget",
   "pause_requested": false,
   "activity": {
     "now": "Darn-Write",
-    "last": "Drift-Expect → done",
-    "wait": ""
+    "last": "Darn-Write → stuck",
+    "wait": "gate did not pass after 3 attempts; findings: /home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/.lym/shed/cs-quantity-iszero/gate-findings/Darn-Write.md; way forward: run \"lym loom resume\" in the task worktree, which re-spawns Darn-Write with a fresh verify budget"
   },
   "history": [
     {
@@ -98,6 +98,60 @@
       "output": "",
       "at": "2026-12-16T18:35:00Z",
       "started_at": "2026-12-16T18:35:00Z"
+    },
+    {
+      "producer": "Darn-Write",
+      "outcome": "stuck",
+      "output": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/landing/summary.md",
+      "at": "2026-12-16T20:18:41Z",
+      "started_at": "2026-12-16T18:35:01Z",
+      "gate_attempts": 3,
+      "gate_spans": [
+        {
+          "gate": "clean",
+          "kind": "gate",
+          "start": "2026-12-16T18:36:40.366632114Z",
+          "end": "2026-12-16T18:36:40.37109412Z"
+        },
+        {
+          "gate": "clean",
+          "kind": "rework",
+          "start": "2026-12-16T18:36:40.946685517Z",
+          "end": "2026-12-16T18:36:52.013782432Z"
+        },
+        {
+          "gate": "clean",
+          "kind": "gate",
+          "start": "2026-12-16T18:36:52.097407682Z",
+          "end": "2026-12-16T18:36:52.107449744Z"
+        },
+        {
+          "gate": "clean",
+          "kind": "rework",
+          "start": "2026-12-16T18:36:52.635096617Z",
+          "end": "2026-12-16T18:37:01.708125413Z"
+        },
+        {
+          "gate": "clean",
+          "kind": "gate",
+          "start": "2026-12-16T20:18:34.445136167Z",
+          "end": "2026-12-16T20:18:34.462555589Z"
+        },
+        {
+          "gate": "clean",
+          "kind": "rework",
+          "start": "2026-12-16T20:18:35.367350437Z",
+          "end": "2026-12-16T20:18:40.472876282Z"
+        },
+        {
+          "gate": "clean",
+          "kind": "gate",
+          "start": "2026-12-16T20:18:40.627315953Z",
+          "end": "2026-12-16T20:18:40.645857544Z"
+        }
+      ],
+      "budget_exempt": true,
+      "stuck_cause": "gate-attempts"
     }
   ],
   "product": {
