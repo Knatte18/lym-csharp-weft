@@ -167,3 +167,4 @@
 {"time":"2026-12-16T18:16:30.40684966Z","id":"ed878272211aae48","machine":"neve","actor":"tackler","slug":"cs-quantity-iszero","kind":"settle","what":"driver spawn at blocked of Drift-Baseline: tackler spawned, to attempt-3","why":""}
 {"time":"2026-12-16T18:17:27.85358352Z","id":"8ca56d415f5d09fe","machine":"neve","actor":"arbiter","slug":"cs-quantity-iszero","kind":"settle","what":"driver spawn at blocked of Drift-Baseline: arbiter spawned, to attempt-1","why":""}
 {"time":"2026-12-16T18:17:27.867969276Z","id":"dea874359c59b3f9","machine":"neve","actor":"parent","slug":"cs-quantity-iszero","kind":"settle","what":"driver hand-back at blocked of Drift-Baseline: the arbiter handed the stop on","why":""}
+{"time":"2026-12-16T18:17:31.949270656Z","id":"1dc65fbd40a5cfbd","machine":"neve","actor":"ly:area-trial-sandboxes-round-3:darn","slug":"cs-quantity-iszero","kind":"settle","what":"resume","why":""}
