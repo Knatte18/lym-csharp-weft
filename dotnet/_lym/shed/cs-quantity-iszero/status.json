@@ -60,7 +60,11 @@
       "started_at": "2026-12-16T18:14:06Z",
       "budget_exempt": true,
       "repeats": 1,
-      "last_at": "2026-12-16T18:18:32Z"
+      "last_at": "2026-12-16T18:18:32Z",
+      "class": "unnamed",
+      "settle": "orch",
+      "halts_at_row": 3,
+      "halt": "Drift-Baseline/20261216T181832.876254530Z-4"
     }
   ],
   "product": {
