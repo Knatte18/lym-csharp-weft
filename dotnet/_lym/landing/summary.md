@@ -1,12 +1,10 @@
 # Add Quantity.IsZero
 
-`Quantity` gains a public `IsZero` property that is true when the quantity's value is zero, whatever its unit.
+`Quantity` gains a public `IsZero` property, true when its value is zero in any unit.
+`QuantityTests` covers positive zero, negative zero, a nonzero value and a tiny negative value.
 
-## Design decisions
-
-- `IsZero` compares `Value == 0.0` exactly, so negative zero counts as zero and a tiny nonzero value such as `-1e-12` does not.
-  A tolerance would make the answer depend on the unit's scale, which the property has no basis to choose.
-- One table-driven test, `QuantityTests.IsZeroHoldsOnlyForAZeroValue`, covers zero, negative zero, a positive value and a tiny negative value.
+The comparison is exact (`Value == 0.0`), with no tolerance:
+a value such as `-1e-12` is not zero, and `-0.0` is.
 
 ## Merge danger
 
