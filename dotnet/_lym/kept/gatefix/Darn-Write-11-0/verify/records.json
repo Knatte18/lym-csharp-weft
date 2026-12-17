@@ -1,0 +1,17 @@
+[
+  {
+    "strandGuid": "4c05140511458cbef3de59874b59cc96",
+    "sessionId": "e9a41a51-288d-475a-9c16-7e957863a54e",
+    "engine": "claude",
+    "spawnedAt": "2026-12-16T20:31:04Z",
+    "shuttleRunDir": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/.lym/shuttle/0f8715afa07ecbf849c03f3c25291b4e",
+    "eventsPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/.lym/shuttle/0f8715afa07ecbf849c03f3c25291b4e/events.jsonl",
+    "eventsOffset": 2082,
+    "reportPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/kept/gatefix/Darn-Write-11-0/verify/report-1.md",
+    "replyPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-iszero/dotnet/_lym/kept/gatefix/Darn-Write-11-0/verify/reply-1.md",
+    "status": "dead",
+    "deadReason": "timeout",
+    "endedAt": "2026-12-17T07:25:56Z",
+    "verdict": "passed"
+  }
+]
