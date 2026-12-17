@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-17 07:29 UTC; every age below is as of then.
+Rendered 2026-12-17 07:30 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -23,12 +23,6 @@ As read on `neve`.
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
 
-## [P0 Root: entries under no project](project-root.md) (1)
+## [P0 Root: entries under no project](project-root.md) (0)
 
 Owner `neve`
-
-### Running (1)
-
-| # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn | landing · Finalize | neve | `A [1]` | 13h<br>13h |  |

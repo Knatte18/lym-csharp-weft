@@ -1,6 +1,6 @@
 # P0 Root: entries under no project
 
-Rendered 2026-12-17 07:29 UTC; every age below is as of then.
+Rendered 2026-12-17 07:30 UTC; every age below is as of then.
 Under: [Board](README.md).
 
 Owner `neve`
@@ -9,9 +9,3 @@ Autonomy _off_ (default) · Triage cadence _batch_ (default) · Triage types _bu
 
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
-
-## Running (1)
-
-| # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add an IsZero property to Quantity with a unit test**<br>• Small darn task: Quantity.IsZero plus one test in LymCsharp.Units.Tests | [`cs-quantity-iszero`](design-cs-quantity-iszero.md) | darn | landing · Finalize | neve | `A [1]` | 13h<br>13h |  |
