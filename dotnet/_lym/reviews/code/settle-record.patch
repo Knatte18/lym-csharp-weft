@@ -1,0 +1,34 @@
+diff --git a/dotnet/src/LymCsharp.Units/Quantity.cs b/dotnet/src/LymCsharp.Units/Quantity.cs
+index d288c80..cac1732 100644
+--- a/dotnet/src/LymCsharp.Units/Quantity.cs
++++ b/dotnet/src/LymCsharp.Units/Quantity.cs
+@@ -33,6 +33,9 @@ public sealed record LinearUnit(string Symbol, Dimension Dimension, double Facto
+ /// <summary>A value paired with its unit.</summary>
+ public readonly record struct Quantity(double Value, IUnit Unit)
+ {
++    /// <summary>True when the value is zero, negative zero included, whatever the unit.</summary>
++    public bool IsZero => Value == 0.0;
++
+     public Quantity ConvertTo(IUnit target)
+     {
+         if (target.Dimension != Unit.Dimension)
+diff --git a/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs b/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
+index 6cb83dc..c372b9f 100644
+--- a/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
++++ b/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
+@@ -71,6 +71,15 @@ public class QuantityTests
+         Assert.That(new Quantity(1.5, UnitCatalog.Bar).ToString(), Is.EqualTo("1.5 bar"));
+     }
+ 
++    [TestCase(0.0, true)]
++    [TestCase(-0.0, true)]
++    [TestCase(1.5, false)]
++    [TestCase(-1e-12, false)]
++    public void IsZeroHoldsOnlyForAZeroValue(double value, bool expected)
++    {
++        Assert.That(new Quantity(value, UnitCatalog.Bar).IsZero, Is.EqualTo(expected));
++    }
++
+     private static IEnumerable<TestCaseData> ParseCases()
+     {
+         yield return new TestCaseData("1.5 bar", new Quantity(1.5, UnitCatalog.Bar));
