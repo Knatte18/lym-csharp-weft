@@ -3,7 +3,7 @@
      Its required markers are {{.findings}}, {{.journal_path}}, {{.plan_dir}} and {{.worktree_root}}.
      The frame fills report_path and reply_path.
      It holds no {{if}} or {{range}} conditional.
-lym-stencil: sha256=5d5aab1d9994b84bb2e616d2364bb0fb24967dbd5a48a8434b3bccfd8264f12e build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+lym-stencil: sha256=2bc13085c8b8912d5ce27fa260b84d555f7ae8d5fd2720c9cc6f51ec7b48224c build=a53d6ba5f9f2976448212f7beb50373bc1811461 time=2026-12-17T09:49:17Z -->
 
 ## The findings — read them first
 
@@ -43,6 +43,8 @@ You never run a Bash call in the background, and you end your turn only after yo
 - Leave the worktree clean: no uncommitted change may remain when you end your turn.
 
 {{template "gatefix-fragment-stale-allowlist"}}
+
+{{template "loom-fragment-test-economy"}}
 
 {{template "loom-fragment-loosened-check"}}
 
