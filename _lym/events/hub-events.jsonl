@@ -179,3 +179,4 @@
 {"time":"2026-12-16T20:18:33.969093206Z","id":"e3e57591ac81e242","machine":"neve","actor":"ly:orch","slug":"cs-quantity-iszero","kind":"settle","what":"hold lift","why":""}
 {"time":"2026-12-16T20:18:41.901982283Z","id":"8d3294b6fd63801d","machine":"neve","actor":"go-rule","slug":"cs-quantity-iszero","kind":"settle","what":"driver hand-over at blocked of Darn-Write: handed over to a fresh driver","why":""}
 {"time":"2026-12-17T07:25:27.048924441Z","id":"8497694d408bce78","machine":"neve","actor":"ly:area-trial-sandboxes-round-3:code-burler-fix","kind":"config-change","what":"shuttle.tenting true → false in the default layer","why":""}
+{"time":"2026-12-17T07:30:23.55090995Z","id":"b7202b3ac37b830b","machine":"neve","actor":"operator","handle":"T1","slug":"cs-quantity-iszero","kind":"board-write","what":"removed T1 cs-quantity-iszero","why":""}

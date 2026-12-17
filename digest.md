@@ -1,10 +1,11 @@
 # Hub digest
 
-The important events of the 24 hours up to 2026-12-17T07:25:27Z UTC, newest first, grouped by entry.
+The important events of the 24 hours up to 2026-12-17T07:30:23Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
 
-## cs-quantity-iszero
+## T1 cs-quantity-iszero
 
+- 12-17 07:30 board-write by operator: removed T1 cs-quantity-iszero
 - 12-16 20:18 settle by ly:orch: hold lift
 - 12-16 18:37 settle by cs:orch: hold: Commits are refused until the operator approves the host git policy in ~/.local/state/lym/tenter-git/45dd7944 from a host shell, because The handoff check re-prompts the writer in a loop that cannot end before that approval
 - 12-16 18:34 settle by cs:orch: resume, because Regression deferred on the operator's word, relayed by the trusted orch ly:orch (#62): the tented baseline capture failed to build after 5 minutes
