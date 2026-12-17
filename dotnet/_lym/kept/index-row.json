@@ -1,0 +1,19 @@
+{
+  "slug": "cs-quantity-iszero",
+  "handle": "T1",
+  "title": "Add an IsZero property to Quantity with a unit test",
+  "recipe": "darn",
+  "parent_branch": "main",
+  "landing_commit": "39f910ce2e0a482eb54c0bd6423b9d267b24e309",
+  "landing_time": "2026-12-17T07:30:07Z",
+  "drift_verdict": "deferred",
+  "kept_records": [
+    "_lym/discussion/decision-record.md",
+    "_lym/reviews",
+    "_lym/landing",
+    "_lym/drift",
+    "_lym/kept/gatefix",
+    "_lym/kept/landing.json",
+    "_lym/kept/index-row.json"
+  ]
+}
