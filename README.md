@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-18 19:53 UTC; every age below is as of then.
+Rendered 2026-12-18 19:56 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -31,4 +31,4 @@ Owner `neve`
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-isnegative`](design-cs-quantity-isnegative.md) | darn | halted · Drift-Await | neve |  | 1m<br>1m |  |
+| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-isnegative`](design-cs-quantity-isnegative.md) | darn | Drift-Await | neve | `A [1]` | 4m<br>4m |  |
