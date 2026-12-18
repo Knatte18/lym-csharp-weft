@@ -4,7 +4,7 @@
      ({{.decision_record_path}}, {{.support_log_path}}, {{.relevant_path}}, {{.recheck_command}}),
      and stencil.FillOptional requires each to be non-empty.
      There are no {{if}}/{{range}} conditionals in this file.
-lym-stencil: sha256=acf4ccccf62808c1b1c08097801cd3249475fb00230aab464510f3296473e38f build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+lym-stencil: sha256=d3b14f9bc0262700d456a43da50a58a924defbf8a9e55f51f00e26e5d157e3aa build=47abf96d228305f5459b16602b6a8fa83878b4c5 time=2026-12-18T13:19:14Z -->
 
 ## The failure
 
@@ -20,8 +20,6 @@ You never run a Bash call in the background.
 - Read the file behind each failure before you change it, and fix every failure you can in one pass.
 - Change only the three discussion files: the decision record `{{.decision_record_path}}`, the support log `{{.support_log_path}}` and the relevant list `{{.relevant_path}}`.
 - Never change an `### Added after Discussion` entry, a suffixed bullet of the `## PATTERN changes` section or a carry-over block: they record decisions made after the writer's turn.
-- Never delete, skip or weaken a test to make it pass.
 - Commit nothing: the row commits the discussion files once the gate passes.
-- Leave every failure whose fix would add, remove or change a decision, an acceptance criterion, a PATTERN change, a card or a card's scope, or a test's intended assertion, or that needs a choice the record, plan or card does not make.
-  Name each one you leave in your reply, with why.
+{{template "gatefix-fragment-what-to-leave"}}
 - Re-run the check that failed first, then run `{{.recheck_command}}` as a foreground Bash call, and fix what it still reports.
