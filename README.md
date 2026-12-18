@@ -31,4 +31,4 @@ Owner `neve`
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-isnegative`](design-cs-quantity-isnegative.md) | darn | Drift-Await | neve | `A [1]` | 4m<br>4m |  |
+| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-isnegative`](design-cs-quantity-isnegative.md) | darn | halted · Drift-Await | neve | `A [1]` | 4m<br>4m |  |
