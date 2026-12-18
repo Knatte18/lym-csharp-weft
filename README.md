@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-18 19:58 UTC; every age below is as of then.
+Rendered 2026-12-18 21:08 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -18,7 +18,7 @@ As read on `neve`.
 | Intake | every `60` min, triage wait `24` h; on the operator's word |
 | Default recipe | `darn` |
 | Default profiles | arras `solid`, darn `light`, motif `solid`, raddle `light`, tapestry `solid` |
-| Re-login | `A [1]` 11d 23h left, until Dec 30 19:48 UTC; `B [2]` 9d 13h left, until Dec 28 09:40 UTC |
+| Re-login | `A [1]` 11d 22h left, until Dec 30 19:48 UTC; `B [2]` 9d 12h left, until Dec 28 09:40 UTC |
 
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
@@ -27,8 +27,8 @@ An entry waits only on the open entries it names under After, so the entries in 
 
 Owner `neve`
 
-### Draft (1)
+### Ready (1)
 
 | # | Task | Slug | Recipe | After | Queue | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | `draft` **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-isnegative`](design-cs-quantity-isnegative.md) | darn |  |  |  | 6m<br>6m |  |
+| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-isnegative`](design-cs-quantity-isnegative.md) | darn |  | 1 |  | 1h<br>1h |  |
