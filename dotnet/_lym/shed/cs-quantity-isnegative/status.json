@@ -1,11 +1,11 @@
 {
-  "current_producer": "Drift-Baseline",
+  "current_producer": "Drift-Await",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Drift-Baseline",
-    "last": "Record-Write → done",
+    "now": "Drift-Await",
+    "last": "Drift-Baseline → done",
     "wait": ""
   },
   "history": [
@@ -22,6 +22,13 @@
       "output": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/discussion/decision-record.md",
       "at": "2026-12-18T19:53:18Z",
       "started_at": "2026-12-18T19:53:17Z"
+    },
+    {
+      "producer": "Drift-Baseline",
+      "outcome": "done",
+      "output": "",
+      "at": "2026-12-18T19:53:20Z",
+      "started_at": "2026-12-18T19:53:18Z"
     }
   ],
   "product": {
