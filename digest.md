@@ -5,6 +5,7 @@ It is rendered from `_lym/events/hub-events.jsonl` on every change of the record
 
 ## cs-quantity-isnegative
 
+- 12-18 19:56 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-18 19:56 settle by tackler: driver spawn at blocked of Drift-Await: tackler spawned, to attempt-2
 - 12-18 19:53 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-18 19:53 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
