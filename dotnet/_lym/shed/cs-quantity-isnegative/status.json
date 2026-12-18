@@ -50,6 +50,11 @@
       "machine": "neve"
     }
   ],
+  "cancel": {
+    "started_at": "2026-12-18T22:14:48+01:00",
+    "machine": "neve",
+    "remove": false
+  },
   "pause_intent": {
     "by": "cs:orch",
     "at": "2026-12-18T22:12:40+01:00"
