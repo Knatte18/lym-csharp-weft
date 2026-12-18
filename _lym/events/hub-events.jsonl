@@ -174,3 +174,4 @@
 {"time":"2026-12-18T19:52:10.770301817Z","id":"e32d5ac4969bf3d5","machine":"neve","actor":"cs:RELAY","kind":"settle","what":"mailed cs:orch the notice item with its info instruction","why":"the info verdict of the item's kind","class":"lym-settle"}
 {"time":"2026-12-18T19:52:46.998582942Z","id":"ab37460b62fc7a25","machine":"neve","actor":"ly:trial-step3-rerun-cs-sbone:darn","handle":"T1","slug":"cs-quantity-isnegative","kind":"board-write","what":"changed T1 cs-quantity-isnegative: released, status draft → none","why":""}
 {"time":"2026-12-18T19:52:48.797244267Z","id":"a2f9ab0ac4373c90","machine":"neve","actor":"cs:DOBBY","slug":"cs-quantity-isnegative","kind":"run-start","what":"started the run's first pass","why":""}
+{"time":"2026-12-18T19:53:17.585252356Z","id":"ef9bdbe5bb22e03d","machine":"neve","actor":"cs:RELAY","kind":"settle","what":"mailed cs:orch the notice item with its info instruction","why":"the info verdict of the item's kind","class":"lym-settle"}
