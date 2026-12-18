@@ -1,0 +1,11 @@
+{
+  "verdict": "hand-back",
+  "reason": "starting the tackler failed: shuttle: tenter refused the start: lym tenter: config /home/knatte/Code/lym-csharp-LYMHUB/_bolt/_tenter is not approved; run tenter approve from a terminal outside tenter, so no session starts under it; way forward: for a config not approved or a layer missing since its approval, review and approve it with `TENTER_CONFIG_DIR=/home/knatte/Code/lym-csharp-LYMHUB/_bolt/_tenter lym tenter approve` from your own terminal, outside tenter; for any other refusal, fix what tenter names",
+  "question": "The tackler could not settle this stop (died); decide it yourself and report the choice in the stop report.",
+  "goto": "",
+  "cause": "died",
+  "attempt": 1,
+  "attempt_dir": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/shed/cs-quantity-isnegative/tackler/attempt-1",
+  "verdict_path": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/shed/cs-quantity-isnegative/tackler/attempt-1/verdict.yaml",
+  "case_brief_path": ""
+}

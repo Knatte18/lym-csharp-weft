@@ -1,0 +1,20 @@
+{
+  "stop": {
+    "id": "20261218T195320.983399413Z-1",
+    "stop_key": {
+      "current_producer": "Drift-Await",
+      "history_length": 4,
+      "state": "blocked"
+    },
+    "history_index": 3,
+    "class": "unnamed",
+    "facts": {
+      "class": "unnamed",
+      "settle": "orch",
+      "halts_at_row": 1,
+      "halt": "Drift-Await/20261218T195320.983399413Z-1"
+    }
+  },
+  "open": true,
+  "opened": 1
+}

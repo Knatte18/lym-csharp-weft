@@ -37,7 +37,11 @@
       "output": "",
       "at": "2026-12-18T19:53:20Z",
       "started_at": "2026-12-18T19:53:20Z",
-      "budget_exempt": true
+      "budget_exempt": true,
+      "class": "unnamed",
+      "settle": "orch",
+      "halts_at_row": 1,
+      "halt": "Drift-Await/20261218T195320.983399413Z-1"
     }
   ],
   "product": {
