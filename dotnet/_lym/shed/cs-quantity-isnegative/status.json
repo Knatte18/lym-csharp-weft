@@ -49,5 +49,9 @@
       "reason": "batten.open_ide = false",
       "machine": "neve"
     }
-  ]
+  ],
+  "pause_intent": {
+    "by": "cs:orch",
+    "at": "2026-12-18T22:12:40+01:00"
+  }
 }
