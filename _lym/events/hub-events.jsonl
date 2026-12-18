@@ -197,3 +197,4 @@
 {"time":"2026-12-18T21:08:41.181730814Z","id":"f18d41930caf4928","machine":"neve","actor":"cs:DOBBY","slug":"cs-quantity-isnegative","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-18T21:09:10.227006535Z","id":"00f3ec85be5b9510","machine":"neve","actor":"cs:RELAY","kind":"settle","what":"mailed cs:orch the notice item with its info instruction","why":"the info verdict of the item's kind","class":"lym-settle"}
 {"time":"2026-12-18T21:09:12.240106252Z","id":"a50327fdd81c0eb7","machine":"neve","actor":"cs:RELAY","kind":"settle","what":"mailed cs:orch the notice item with its info instruction","why":"the info verdict of the item's kind","class":"lym-settle"}
+{"time":"2026-12-18T21:10:23.859870047Z","id":"c4f75008954a9431","machine":"neve","actor":"cs:RELAY","kind":"settle","what":"mailed cs:orch the notice item with its info instruction","why":"the info verdict of the item's kind","class":"lym-settle"}
