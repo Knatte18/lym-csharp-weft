@@ -1,10 +1,11 @@
 # Hub digest
 
-The important events of the 24 hours up to 2026-12-18T21:14:57Z UTC, newest first, grouped by entry.
+The important events of the 24 hours up to 2026-12-18T21:15:18Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
 
-## cs-quantity-isnegative
+## T1 cs-quantity-isnegative
 
+- 12-18 21:15 board-write by operator: changed T1 cs-quantity-isnegative: status running · Darn-Write → draft
 - 12-18 21:14 settle by cs:RELAY: mailed cs:orch the run-watch item with its info instruction, because the info verdict of the item's kind
 - 12-18 21:14 settle by cs:RELAY: mailed cs:orch the run-watch item with its info instruction, because the info verdict of the item's kind
 - 12-18 21:12 settle by cs:orch: hold: tenter denies vstest's loopback bind (network.local_tcp: deny), so verify cannot pass; held until the operator changes the tenter policy or ly fixes tent-local-tcp-blocks-vstest
