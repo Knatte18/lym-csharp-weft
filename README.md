@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-18 19:51 UTC; every age below is as of then.
+Rendered 2026-12-18 19:52 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -27,8 +27,8 @@ An entry waits only on the open entries it names under After, so the entries in 
 
 Owner `neve`
 
-### Draft (1)
+### Ready (1)
 
 | # | Task | Slug | Recipe | After | Queue | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | `draft` **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-isnegative`](design-cs-quantity-isnegative.md) | darn |  |  |  | 0m<br>0m |  |
+| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-isnegative`](design-cs-quantity-isnegative.md) | darn |  | 1 |  | 1m<br>1m |  |
