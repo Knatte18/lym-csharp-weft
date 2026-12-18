@@ -1,10 +1,11 @@
 # Hub digest
 
-The important events of the 24 hours up to 2026-12-18T21:08:40Z UTC, newest first, grouped by entry.
+The important events of the 24 hours up to 2026-12-18T21:08:41Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
 
 ## cs-quantity-isnegative
 
+- 12-18 21:08 run-start by cs:DOBBY: started the run's first pass
 - 12-18 19:58 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-18 19:58 board-write by operator: changed T1 cs-quantity-isnegative: status halted · Drift-Await → draft
 - 12-18 19:57 settle by cs:RELAY: mailed cs:orch the run-watch item with its info instruction, because the info verdict of the item's kind
