@@ -1,7 +1,11 @@
 # Hub digest
 
-The important events of the 24 hours up to 2026-12-18T19:52:46Z UTC, newest first, grouped by entry.
+The important events of the 24 hours up to 2026-12-18T19:52:48Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
+
+## cs-quantity-isnegative
+
+- 12-18 19:52 run-start by cs:DOBBY: started the run's first pass
 
 ## Events with no entry
 
