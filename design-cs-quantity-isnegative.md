@@ -1,5 +1,5 @@
 # Add Quantity.IsNegative
 
-`cs-quantity-isnegative` · Task · enhancement · running · Darn-Write
+`cs-quantity-isnegative` · Task · enhancement · draft
 
 Add `Quantity.IsNegative` to `dotnet/src/LymCsharp.Units/Quantity.cs`: true when the value is below zero, false for zero and negative zero, whatever the unit. Add one test with cases to `QuantityTests.cs`.
