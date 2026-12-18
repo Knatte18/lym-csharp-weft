@@ -1,0 +1,11 @@
+{
+  "verdict": "hand-back",
+  "reason": "starting the tackler failed: shuttle: the tenter policy lets a start write /home/knatte/.local/state/lym/git-shim, which only the host writes for a session inside tenter, so no session starts under it; the approved policy is older than the shipped agent policy, which grants no such write; way forward: from a host shell, copy internal/tenting/agentpolicy/grants.yaml of the loomyard repository, at the commit the running lym was built from, to the hub's _tenter/grants.yaml, /home/knatte/Code/lym-csharp-LYMHUB/_bolt/_tenter/grants.yaml, then approve it with `TENTER_CONFIG_DIR=/home/knatte/Code/lym-csharp-LYMHUB/_bolt/_tenter lym tenter approve`",
+  "question": "The tackler could not settle this stop (died); decide it yourself and report the choice in the stop report.",
+  "goto": "",
+  "cause": "died",
+  "attempt": 2,
+  "attempt_dir": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/shed/cs-quantity-isnegative/tackler/attempt-2",
+  "verdict_path": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/shed/cs-quantity-isnegative/tackler/attempt-2/verdict.yaml",
+  "case_brief_path": ""
+}
