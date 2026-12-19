@@ -1,1 +1,22 @@
-{}
+{
+  "files": [
+    {
+      "path": "dotnet/src/LymCsharp.Units/Quantity.cs",
+      "key": "86320752611219fbe6ea67aab0e7b25d3ff8e4e88c619d6f450b2de05645f305",
+      "range_key": "01997b15cb5316027f873dc501e9e7c4af55f8dbb1b0dbd8690087922a8c82aa",
+      "ruling": "none",
+      "reason": "Production code, not a test: the diff adds the IsNegative property (Value \u003c 0.0) with its XML doc to Quantity and changes no assertion, tolerance or limit.",
+      "strand": "68c249165596bfd86ee70aa6c2ce0ee7",
+      "at": "2026-12-19T09:49:53Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs",
+      "key": "62329c0711e523cd0a4a0150c82d03ecc528d7c6c9b810e7300e624888f5580a",
+      "range_key": "01997b15cb5316027f873dc501e9e7c4af55f8dbb1b0dbd8690087922a8c82aa",
+      "ruling": "none",
+      "reason": "The diff only adds the test IsNegativeHoldsOnlyForAValueBelowZero with five cases (-1.5, -1e-12, 0.0, -0.0, 1.5); it removes and widens no existing assertion, and the IsZero test above it is unchanged.",
+      "strand": "68c249165596bfd86ee70aa6c2ce0ee7",
+      "at": "2026-12-19T09:49:53Z"
+    }
+  ]
+}
