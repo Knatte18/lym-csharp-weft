@@ -51,13 +51,9 @@
     }
   ],
   "cancel": {
-    "started_at": "2026-12-18T22:14:48+01:00",
+    "started_at": "2026-12-19T10:47:59+01:00",
     "machine": "neve",
-    "remove": false,
-    "finish": {
-      "ended_at": "2026-12-18T22:14:56+01:00",
-      "remove": false
-    }
+    "remove": true
   },
   "pause_intent": {
     "by": "cs:orch",
