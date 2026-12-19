@@ -463,7 +463,7 @@ env:
 
 network:
   access: proxy
-  local_tcp: deny
+  local_tcp: allow
   proxy:
     port: 3128
     # Under ~/.local/state/tenter/, which no grant covers.
