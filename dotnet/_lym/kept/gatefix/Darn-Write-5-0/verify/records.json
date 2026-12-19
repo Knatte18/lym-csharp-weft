@@ -1,0 +1,44 @@
+[
+  {
+    "strandGuid": "33bec0982660a240fe1361115aa3e3b7",
+    "sessionId": "dbd810ef-ee8f-4930-a0a6-ad7c22ed880e",
+    "engine": "claude",
+    "spawnedAt": "2026-12-18T21:10:22Z",
+    "shuttleRunDir": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/.lym/shuttle/101e0c53ef4d53ad6a24aefa32791069",
+    "eventsPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/.lym/shuttle/101e0c53ef4d53ad6a24aefa32791069/events.jsonl",
+    "eventsOffset": 2114,
+    "reportPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/kept/gatefix/Darn-Write-5-0/verify/report-1.md",
+    "replyPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/kept/gatefix/Darn-Write-5-0/verify/reply-1.md",
+    "status": "done",
+    "endedAt": "2026-12-18T21:10:33Z",
+    "verdict": "handed-back"
+  },
+  {
+    "strandGuid": "ca8839249ef120c081e4be69bf5e0a4d",
+    "sessionId": "ce9ba0c6-f473-4a8e-9b09-695067e64dfe",
+    "engine": "claude",
+    "spawnedAt": "2026-12-18T21:11:07Z",
+    "shuttleRunDir": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/.lym/shuttle/7f089cb53dddab3e5d9a5c94c3edbf70",
+    "eventsPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/.lym/shuttle/7f089cb53dddab3e5d9a5c94c3edbf70/events.jsonl",
+    "eventsOffset": 2114,
+    "reportPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/kept/gatefix/Darn-Write-5-0/verify/report-2.md",
+    "replyPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/kept/gatefix/Darn-Write-5-0/verify/reply-2.md",
+    "status": "done",
+    "endedAt": "2026-12-18T21:11:19Z",
+    "verdict": "handed-back"
+  },
+  {
+    "strandGuid": "4e953272275f3e9945cd4b2f8ccef79c",
+    "sessionId": "4939c3f8-2c40-43bd-9e35-920e34084027",
+    "engine": "claude",
+    "spawnedAt": "2026-12-18T21:11:57Z",
+    "shuttleRunDir": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/.lym/shuttle/532f9780f3c78a9c59edb5d044e4443f",
+    "eventsPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/.lym/shuttle/532f9780f3c78a9c59edb5d044e4443f/events.jsonl",
+    "eventsOffset": 2114,
+    "reportPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/kept/gatefix/Darn-Write-5-0/verify/report-3.md",
+    "replyPath": "/home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-isnegative/dotnet/_lym/kept/gatefix/Darn-Write-5-0/verify/reply-3.md",
+    "status": "done",
+    "endedAt": "2026-12-18T21:12:08Z",
+    "verdict": "handed-back"
+  }
+]
