@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-19 09:47 UTC; every age below is as of then.
+Rendered 2026-12-19 09:49 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -18,7 +18,7 @@ As read on `neve`.
 | Intake | every `60` min, triage wait `24` h; on the operator's word |
 | Default recipe | `darn` |
 | Default profiles | arras `solid`, darn `light`, motif `solid`, raddle `light`, tapestry `solid` |
-| Re-login | `A [1]` 11d 10h left, until Dec 30 19:48 UTC; `B [2]` 8d 23h left, until Dec 28 09:40 UTC |
+| Re-login | `A [1]` 11d 9h left, until Dec 30 19:48 UTC; `B [2]` 8d 23h left, until Dec 28 09:40 UTC |
 
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
@@ -31,4 +31,4 @@ Owner `neve`
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-is-negative`](design-cs-quantity-is-negative.md) | darn | Darn-Write | neve | `A [1]` | 0m<br>0m |  |
+| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-is-negative`](design-cs-quantity-is-negative.md) | darn | Drift-Verify | neve | `A [1]` | 2m<br>2m |  |

@@ -1,6 +1,6 @@
 # P0 Root: entries under no project
 
-Rendered 2026-12-19 09:47 UTC; every age below is as of then.
+Rendered 2026-12-19 09:49 UTC; every age below is as of then.
 Under: [Board](README.md).
 
 Owner `neve`
@@ -14,4 +14,4 @@ An entry waits only on the open entries it names under After, so the entries in 
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-is-negative`](design-cs-quantity-is-negative.md) | darn | Darn-Write | neve | `A [1]` | 0m<br>0m |  |
+| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-is-negative`](design-cs-quantity-is-negative.md) | darn | Drift-Verify | neve | `A [1]` | 2m<br>2m |  |
