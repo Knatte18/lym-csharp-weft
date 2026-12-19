@@ -1,15 +1,14 @@
 # Add Quantity.IsNegative
 
-`Quantity` gains a public `IsNegative` property, true when its value is below zero in any unit.
-Callers can test a quantity's sign without reaching into `Value`.
+`Quantity` gains an `IsNegative` property, the counterpart of `IsZero`.
+It is true when `Value` is below zero, whatever the unit, and false for zero and negative zero.
+It compares `Value < 0.0` and does no unit conversion, so the sign does not depend on the unit.
+A NaN value gives false, since NaN compares false against zero.
 
-The comparison is exact (`Value < 0.0`), with no tolerance:
-a value such as `-1e-12` is negative, and `0.0` and `-0.0` are not.
-A `NaN` value is not negative either, since every comparison with `NaN` is false.
-
-`QuantityTests` gains one table-driven test covering a negative value, a tiny negative value, zero, negative zero and a positive value.
+`QuantityTests` gains one parameterised test, `IsNegativeHoldsOnlyForAValueBelowZero`.
+Its cases are -1.5, -1e-12, 0.0, -0.0 and 1.5, all in psi.
 
 ## Merge danger
 
 **Door:** two-way
-**Blast radius:** units
+**Blast radius:** Quantity
