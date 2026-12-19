@@ -1,11 +1,11 @@
 {
-  "current_producer": "Code-Bouncer",
+  "current_producer": "Code-Burler-Review",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Code-Bouncer",
-    "last": "Drift-Verify → done",
+    "now": "Code-Burler-Review",
+    "last": "Code-Bouncer → bounced to Code-Burler-Review",
     "wait": ""
   },
   "history": [
@@ -90,6 +90,14 @@
       "output": "",
       "at": "2026-12-19T09:49:53Z",
       "started_at": "2026-12-19T09:49:07Z"
+    },
+    {
+      "producer": "Code-Bouncer",
+      "outcome": "stuck",
+      "output": "",
+      "at": "2026-12-19T09:50:09Z",
+      "started_at": "2026-12-19T09:49:56Z",
+      "routed_to": "Code-Burler-Review"
     }
   ],
   "product": {
