@@ -1,0 +1,19 @@
+{
+  "slug": "cs-quantity-is-negative",
+  "handle": "T1",
+  "title": "Add Quantity.IsNegative",
+  "recipe": "darn",
+  "parent_branch": "main",
+  "landing_commit": "a751c9b23a4a04662161c603fb1630ed58cc2a92",
+  "landing_time": "2026-12-19T09:53:20Z",
+  "drift_verdict": "passed",
+  "kept_records": [
+    "_lym/discussion/decision-record.md",
+    "_lym/reviews",
+    "_lym/landing",
+    "_lym/drift",
+    "_lym/kept/asks",
+    "_lym/kept/landing.json",
+    "_lym/kept/index-row.json"
+  ]
+}
