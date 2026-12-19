@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-19 09:46 UTC; every age below is as of then.
+Rendered 2026-12-19 09:47 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -23,6 +23,12 @@ As read on `neve`.
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
 
-## [P0 Root: entries under no project](project-root.md) (0)
+## [P0 Root: entries under no project](project-root.md) (1)
 
 Owner `neve`
+
+### Draft (1)
+
+| # | Task | Slug | Recipe | After | Queue | Account | Age<br>Revised | Labels |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T1 | `draft` **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-is-negative`](design-cs-quantity-is-negative.md) | darn |  |  |  | 0m<br>0m |  |
