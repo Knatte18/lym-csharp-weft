@@ -5,6 +5,7 @@ It is rendered from `_lym/events/hub-events.jsonl` on every change of the record
 
 ## cs-quantity-is-negative
 
+- 12-19 09:52 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-19 09:49 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-19 09:49 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-19 09:47 run-start by cs:DOBBY: started the run's first pass
