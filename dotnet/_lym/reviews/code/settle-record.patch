@@ -1,0 +1,35 @@
+diff --git a/dotnet/src/LymCsharp.Units/Quantity.cs b/dotnet/src/LymCsharp.Units/Quantity.cs
+index cac1732..ec77e39 100644
+--- a/dotnet/src/LymCsharp.Units/Quantity.cs
++++ b/dotnet/src/LymCsharp.Units/Quantity.cs
+@@ -36,6 +36,9 @@ public readonly record struct Quantity(double Value, IUnit Unit)
+     /// <summary>True when the value is zero, negative zero included, whatever the unit.</summary>
+     public bool IsZero => Value == 0.0;
+ 
++    /// <summary>True when the value is below zero, whatever the unit; false for zero and negative zero.</summary>
++    public bool IsNegative => Value < 0.0;
++
+     public Quantity ConvertTo(IUnit target)
+     {
+         if (target.Dimension != Unit.Dimension)
+diff --git a/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs b/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
+index c372b9f..6381f0e 100644
+--- a/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
++++ b/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
+@@ -80,6 +80,16 @@ public class QuantityTests
+         Assert.That(new Quantity(value, UnitCatalog.Bar).IsZero, Is.EqualTo(expected));
+     }
+ 
++    [TestCase(-1.5, true)]
++    [TestCase(-1e-12, true)]
++    [TestCase(0.0, false)]
++    [TestCase(-0.0, false)]
++    [TestCase(1.5, false)]
++    public void IsNegativeHoldsOnlyForAValueBelowZero(double value, bool expected)
++    {
++        Assert.That(new Quantity(value, UnitCatalog.Psi).IsNegative, Is.EqualTo(expected));
++    }
++
+     private static IEnumerable<TestCaseData> ParseCases()
+     {
+         yield return new TestCaseData("1.5 bar", new Quantity(1.5, UnitCatalog.Bar));
