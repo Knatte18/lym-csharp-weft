@@ -1,0 +1,18 @@
+lym tenter: the read-only path worktree-claude names /home/knatte/Code/lym-csharp-LYMHUB/cs-quantity-is-negative/.claude, which matches no existing path; it is skipped, and nothing keeps it read-only
+
+Welcome to .NET 10.0!
+---------------------
+SDK Version: 10.0.116
+
+----------------
+Installed an ASP.NET Core HTTPS development certificate.
+To trust the certificate, run 'dotnet dev-certs https --trust'
+Learn about HTTPS: https://aka.ms/dotnet-https
+
+----------------
+Write your first app: https://aka.ms/dotnet-hello-world
+Find out what's new: https://aka.ms/dotnet-whats-new
+Explore documentation: https://aka.ms/dotnet-docs
+Report issues and find source on GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
