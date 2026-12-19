@@ -16,7 +16,7 @@
       "isolated": false,
       "brief": "Add Quantity.IsNegative, true when the value is below zero",
       "body": "Add `Quantity.IsNegative` to `dotnet/src/LymCsharp.Units/Quantity.cs`: true when the value is below zero, false for zero and negative zero, whatever the unit. Add one test with cases to `QuantityTests.cs`.",
-      "status": "starting · Open-Window",
+      "status": "starting · Seed-IDE",
       "created": "2026-12-19T09:47:04Z",
       "revised": "2026-12-19T09:47:04Z",
       "released": "2026-12-19T09:47:05Z"
