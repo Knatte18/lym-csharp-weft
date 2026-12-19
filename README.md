@@ -27,8 +27,8 @@ An entry waits only on the open entries it names under After, so the entries in 
 
 Owner `neve`
 
-### Draft (1)
+### Ready (1)
 
 | # | Task | Slug | Recipe | After | Queue | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | `draft` **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-is-negative`](design-cs-quantity-is-negative.md) | darn |  |  |  | 0m<br>0m |  |
+| T1 | **Add Quantity.IsNegative**<br>• Add Quantity.IsNegative, true when the value is below zero | [`cs-quantity-is-negative`](design-cs-quantity-is-negative.md) | darn |  | 1 |  | 0m<br>0m |  |
