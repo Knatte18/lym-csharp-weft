@@ -1,0 +1,19 @@
+{
+  "slug": "slow-units-test-project",
+  "handle": "T3",
+  "title": "Move the slow units test into its own test project",
+  "recipe": "darn",
+  "parent_branch": "main",
+  "landing_commit": "dd0810750e579124086daa3abb5af5269cd28cc7",
+  "landing_time": "2026-12-25T18:40:30Z",
+  "drift_verdict": "passed",
+  "kept_records": [
+    "_lym/discussion/decision-record.md",
+    "_lym/reviews",
+    "_lym/landing",
+    "_lym/drift",
+    "_lym/kept/asks",
+    "_lym/kept/landing.json",
+    "_lym/kept/index-row.json"
+  ]
+}
