@@ -33,5 +33,5 @@ Owner `neve`
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T1 | **Bound the friction factor cache**<br>• CachedFrictionModel keeps at most 4096 factors, in a MemoryCache | [`bounded-friction-cache`](design-bounded-friction-cache.md) | darn | Drift-Recheck | neve | `A [1]` | 12m<br>12m |  |
 | T2 | **Store pipe flow results in SQLite**<br>• PipeFlowSolutionStore saves and finds results by name | [`sqlite-solution-store`](design-sqlite-solution-store.md) | darn | Code-Bouncer | neve | `A [1]` | 12m<br>12m |  |
-| T4 | **Map a Quantity to a flat record**<br>• A mapper generated at build time turns a Quantity into its value and symbol | [`quantity-record-mapper`](design-quantity-record-mapper.md) | darn | Describe | neve | `A [1]` | 12m<br>12m |  |
+| T4 | **Map a Quantity to a flat record**<br>• A mapper generated at build time turns a Quantity into its value and symbol | [`quantity-record-mapper`](design-quantity-record-mapper.md) | darn | PR-Review | neve | `A [1]` | 12m<br>12m |  |
 | T5 | **Manage package versions centrally, with lock files**<br>• Directory.Packages.props, packages.lock.json and NUnit 4.6.1 | [`central-package-versions`](design-central-package-versions.md) | darn | Code-Burler-Fix | neve | `A [1]` | 12m<br>12m |  |
