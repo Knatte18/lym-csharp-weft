@@ -16,5 +16,5 @@ An entry waits only on the open entries it names under After, so the entries in 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T1 | **Bound the friction factor cache**<br>• CachedFrictionModel keeps at most 4096 factors, in a MemoryCache | [`bounded-friction-cache`](design-bounded-friction-cache.md) | darn | Darn-Write | neve | `A [1]` | 2m<br>2m |  |
 | T2 | **Store pipe flow results in SQLite**<br>• PipeFlowSolutionStore saves and finds results by name | [`sqlite-solution-store`](design-sqlite-solution-store.md) | darn | Darn-Write | neve | `A [1]` | 2m<br>2m |  |
-| T4 | **Map a Quantity to a flat record**<br>• A mapper generated at build time turns a Quantity into its value and symbol | [`quantity-record-mapper`](design-quantity-record-mapper.md) | darn | Drift-Baseline | neve |  | 2m<br>2m |  |
+| T4 | **Map a Quantity to a flat record**<br>• A mapper generated at build time turns a Quantity into its value and symbol | [`quantity-record-mapper`](design-quantity-record-mapper.md) | darn | Drift-Await | neve |  | 2m<br>2m |  |
 | T5 | **Manage package versions centrally, with lock files**<br>• Directory.Packages.props, packages.lock.json and NUnit 4.6.1 | [`central-package-versions`](design-central-package-versions.md) | darn | Darn-Write | neve | `A [1]` | 2m<br>2m |  |
