@@ -90,7 +90,7 @@
       "isolated": false,
       "brief": "Pipe flow is often quoted in cubic metres per hour",
       "body": "Add `CubicMetrePerHour`, symbol `m3/h`, to `UnitCatalog` so that `UnitRegistry` finds it.",
-      "status": "running · Preflight",
+      "status": "running · Record-Write",
       "created": "2026-12-25T18:33:12Z",
       "revised": "2026-12-25T18:33:12Z",
       "released": "2026-12-25T18:33:20Z"
