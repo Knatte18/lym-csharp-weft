@@ -39,7 +39,7 @@
       "isolated": false,
       "brief": "OutputScrubber skips a number followed by a sentence-ending full stop",
       "body": "`OutputScrubber.Scrub` rewrites every free-standing number to 10 significant digits, but it leaves a number that is followed by a sentence-ending full stop as it was, so `drop is 0.123456789012345.` is compared unrounded.\n\nFix it in `dotnet/src/LymCsharp.Regression/OutputScrubber.cs`. A number glued to a letter or a dot, such as a part of `1.2.3`, stays untouched.\n\nWrite a test that fails first, in `dotnet/tests/LymCsharp.Regression.Tests/OutputScrubberTests.cs`.",
-      "status": "running · Record-Write",
+      "status": "running · Drift-Baseline",
       "created": "2026-12-25T18:25:38Z",
       "revised": "2026-12-25T18:25:38Z",
       "released": "2026-12-25T18:25:38Z"
