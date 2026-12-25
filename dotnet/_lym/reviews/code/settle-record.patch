@@ -1,0 +1,113 @@
+diff --git a/dotnet/LymCsharp.sln b/dotnet/LymCsharp.sln
+index 3f57ff6..f355596 100644
+--- a/dotnet/LymCsharp.sln
++++ b/dotnet/LymCsharp.sln
+@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LymCsharp.Regression", "src
+ EndProject
+ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LymCsharp.Regression.Tests", "tests\LymCsharp.Regression.Tests\LymCsharp.Regression.Tests.csproj", "{9AAC462E-AA9C-4474-AA04-164461BCAA0A}"
+ EndProject
++Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LymCsharp.Units.SlowTests", "tests\LymCsharp.Units.SlowTests\LymCsharp.Units.SlowTests.csproj", "{5FC1BF93-ED89-4BD0-902A-248C968BE83D}"
++EndProject
+ Global
+ 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+ 		Debug|Any CPU = Debug|Any CPU
+@@ -115,6 +117,18 @@ Global
+ 		{9AAC462E-AA9C-4474-AA04-164461BCAA0A}.Release|x64.Build.0 = Release|Any CPU
+ 		{9AAC462E-AA9C-4474-AA04-164461BCAA0A}.Release|x86.ActiveCfg = Release|Any CPU
+ 		{9AAC462E-AA9C-4474-AA04-164461BCAA0A}.Release|x86.Build.0 = Release|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Debug|Any CPU.Build.0 = Debug|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Debug|x64.ActiveCfg = Debug|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Debug|x64.Build.0 = Debug|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Debug|x86.ActiveCfg = Debug|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Debug|x86.Build.0 = Debug|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Release|Any CPU.ActiveCfg = Release|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Release|Any CPU.Build.0 = Release|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Release|x64.ActiveCfg = Release|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Release|x64.Build.0 = Release|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Release|x86.ActiveCfg = Release|Any CPU
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D}.Release|x86.Build.0 = Release|Any CPU
+ 	EndGlobalSection
+ 	GlobalSection(SolutionProperties) = preSolution
+ 		HideSolutionNode = FALSE
+@@ -127,5 +141,6 @@ Global
+ 		{A92F8012-CA12-445C-AE88-EE938C317F4D} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+ 		{FB917B5C-5AF2-443D-A272-214AF57E52B1} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+ 		{9AAC462E-AA9C-4474-AA04-164461BCAA0A} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
++		{5FC1BF93-ED89-4BD0-902A-248C968BE83D} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+ 	EndGlobalSection
+ EndGlobal
+diff --git a/dotnet/tests/LymCsharp.Units.SlowTests/LymCsharp.Units.SlowTests.csproj b/dotnet/tests/LymCsharp.Units.SlowTests/LymCsharp.Units.SlowTests.csproj
+new file mode 100644
+index 0000000..4fc3e73
+--- /dev/null
++++ b/dotnet/tests/LymCsharp.Units.SlowTests/LymCsharp.Units.SlowTests.csproj
+@@ -0,0 +1,15 @@
++<Project Sdk="Microsoft.NET.Sdk">
++  <PropertyGroup>
++    <IsPackable>false</IsPackable>
++    <IsTestProject>true</IsTestProject>
++  </PropertyGroup>
++  <ItemGroup>
++    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
++    <PackageReference Include="NUnit" Version="4.3.2" />
++    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
++  </ItemGroup>
++  <ItemGroup>
++    <Using Include="NUnit.Framework" />
++    <ProjectReference Include="..\..\src\LymCsharp.Units\LymCsharp.Units.csproj" />
++  </ItemGroup>
++</Project>
+diff --git a/dotnet/tests/LymCsharp.Units.SlowTests/UnitRegistryTests.cs b/dotnet/tests/LymCsharp.Units.SlowTests/UnitRegistryTests.cs
+new file mode 100644
+index 0000000..ed0a838
+--- /dev/null
++++ b/dotnet/tests/LymCsharp.Units.SlowTests/UnitRegistryTests.cs
+@@ -0,0 +1,23 @@
++// UnitRegistryTests.cs holds the unit conversion tests that are too slow for the everyday test run.
++
++using LymCsharp.Units;
++
++namespace LymCsharp.Units.SlowTests;
++
++public class UnitRegistryTests
++{
++    [Test]
++    [Category("Slow")]
++    public void EveryUnitRoundTripsAcrossManyValues()
++    {
++        foreach (var unit in UnitCatalog.All)
++        {
++            for (var i = 1; i <= 200_000; i++)
++            {
++                var value = i * 0.37;
++                var back = unit.FromBase(unit.ToBase(value));
++                Assert.That(back, Is.EqualTo(value).Within(1e-6));
++            }
++        }
++    }
++}
+diff --git a/dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs b/dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs
+index b0e912c..0ba8dc2 100644
+--- a/dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs
++++ b/dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs
+@@ -41,19 +41,4 @@ public class UnitRegistryTests
+ 
+         Assert.That(symbols, Is.Unique);
+     }
+-
+-    [Test]
+-    [Category("Slow")]
+-    public void EveryUnitRoundTripsAcrossManyValues()
+-    {
+-        foreach (var unit in UnitCatalog.All)
+-        {
+-            for (var i = 1; i <= 200_000; i++)
+-            {
+-                var value = i * 0.37;
+-                var back = unit.FromBase(unit.ToBase(value));
+-                Assert.That(back, Is.EqualTo(value).Within(1e-6));
+-            }
+-        }
+-    }
+ }
