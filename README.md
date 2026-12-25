@@ -32,7 +32,7 @@ Owner `neve`
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T1 | **Bound the friction factor cache**<br>• CachedFrictionModel keeps at most 4096 factors, in a MemoryCache | [`bounded-friction-cache`](design-bounded-friction-cache.md) | darn | Darn-Write | neve | `A [1]` | 1m<br>1m |  |
-| T2 | **Store pipe flow results in SQLite**<br>• PipeFlowSolutionStore saves and finds results by name | [`sqlite-solution-store`](design-sqlite-solution-store.md) | darn | starting · Seed-IDE | neve |  | 1m<br>1m |  |
+| T2 | **Store pipe flow results in SQLite**<br>• PipeFlowSolutionStore saves and finds results by name | [`sqlite-solution-store`](design-sqlite-solution-store.md) | darn | starting · Open-IDE | neve |  | 1m<br>1m |  |
 
 ### Ready (2)
 
