@@ -1,6 +1,6 @@
 # Move the slow units test into its own test project
 
-`slow-units-test-project` · Task · enhancement · running · Drift-Verify
+`slow-units-test-project` · Task · enhancement · running · Code-Bouncer
 
 Add the test project `dotnet/tests/LymCsharp.Units.SlowTests` to `LymCsharp.sln`, with the same NUnit package references and versions as the other test projects.
 
