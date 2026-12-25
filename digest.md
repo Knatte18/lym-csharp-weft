@@ -3,6 +3,10 @@
 The important events of the 24 hours up to 2026-12-25T18:33:21Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
 
+## add-cubic-metre-per-hour
+
+- 12-25 18:33 run-start by cs:DOBBY: started the run's first pass
+
 ## slow-units-test-project
 
 - 12-25 18:33 run-start by cs:DOBBY: started the run's first pass
