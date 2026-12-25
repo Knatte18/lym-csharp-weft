@@ -1,11 +1,11 @@
 {
-  "current_producer": "Darn-Write",
+  "current_producer": "Drift-Verify",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Darn-Write",
-    "last": "Drift-Expect → done",
+    "now": "Drift-Verify",
+    "last": "Darn-Write → done",
     "wait": ""
   },
   "history": [
@@ -43,6 +43,46 @@
       "output": "/home/knatte/Code/lym-csharp-LYMHUB/slow-units-test-project/dotnet/_lym/drift/expected.yaml",
       "at": "2026-12-25T18:35:00Z",
       "started_at": "2026-12-25T18:34:47Z"
+    },
+    {
+      "producer": "Darn-Write",
+      "outcome": "done",
+      "output": "/home/knatte/Code/lym-csharp-LYMHUB/slow-units-test-project/dotnet/_lym/landing/summary.md",
+      "at": "2026-12-25T18:36:15Z",
+      "started_at": "2026-12-25T18:35:00Z",
+      "gate_attempts": 0,
+      "gate_spans": [
+        {
+          "gate": "clean",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:05.967488209Z",
+          "end": "2026-12-25T18:36:05.969657895Z"
+        },
+        {
+          "gate": "verify",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:06.01190275Z",
+          "end": "2026-12-25T18:36:11.09552578Z"
+        },
+        {
+          "gate": "red-first",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:11.142837909Z",
+          "end": "2026-12-25T18:36:11.143551703Z"
+        },
+        {
+          "gate": "drift",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:11.193847479Z",
+          "end": "2026-12-25T18:36:13.367122288Z"
+        },
+        {
+          "gate": "description",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:13.41483764Z",
+          "end": "2026-12-25T18:36:13.41543128Z"
+        }
+      ]
     }
   ],
   "product": {
