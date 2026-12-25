@@ -1,1 +1,25 @@
-{}
+{
+  "files": [
+    {
+      "path": "dotnet/LymCsharp.sln",
+      "key": "20725731484dfea5e3f4edb296ddcd567a761d0498c9e63387637cdd3a00d2d5",
+      "range_key": "c359b026c95fb838cfa9025e00a8352a4ddd8277d26861daa2a16337999544c8",
+      "ruling": "none",
+      "reason": "The diff only adds the LymCsharp.Units.SlowTests project, its build configurations and its solution folder; it holds no test check and removes no project.",
+      "strand": "f29854931d5c41e0404d8ca87273e8a9",
+      "at": "2026-12-25T18:37:07Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs",
+      "key": "a1a6b0dde278471eeb7badaa51ab3fce683d565f53da134b5c7c162abe1b9b83",
+      "range_key": "c359b026c95fb838cfa9025e00a8352a4ddd8277d26861daa2a16337999544c8",
+      "ruling": "none",
+      "reason": "The diff removes only EveryUnitRoundTripsAcrossManyValues. The test of the same name in dotnet/tests/LymCsharp.Units.SlowTests/UnitRegistryTests.cs carries its check, with the same units, the same 200,000 values per unit, the same 1e-6 tolerance and the same Slow category.",
+      "carried_by": [
+        "dotnet/tests/LymCsharp.Units.SlowTests/UnitRegistryTests.cs"
+      ],
+      "strand": "f29854931d5c41e0404d8ca87273e8a9",
+      "at": "2026-12-25T18:37:07Z"
+    }
+  ]
+}
