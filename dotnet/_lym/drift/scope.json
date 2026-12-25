@@ -15,9 +15,16 @@
     "open": false,
     "opened_at": "2026-12-25T20:00:39Z"
   },
-  "judge_session": {
-    "open": true,
-    "opened_at": "2026-12-25T20:02:34Z",
-    "spawn_id": "judge-da125a595ffc2b1f"
-  }
+  "last_check": {
+    "head": "8b21a13b9e0a4e430b88d18194dfdd75f6951521",
+    "passed": true,
+    "at": "2026-12-25T20:03:28Z",
+    "mode": "lines",
+    "changed": 0,
+    "expected": 0,
+    "matched": 0,
+    "reused": 0,
+    "unexpected": 0
+  },
+  "last_pass_head": "8b21a13b9e0a4e430b88d18194dfdd75f6951521"
 }

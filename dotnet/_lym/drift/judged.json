@@ -1,1 +1,13 @@
-{}
+{
+  "files": [
+    {
+      "path": "dotnet/src/LymCsharp.Units/LymCsharp.Units.csproj",
+      "key": "8e01f95d52e90076ff095cbff12da478d3e1070abf74768da133f52063b8ea76",
+      "range_key": "d1bc316cae3407e656aa0a48b6eb3c1fd8c3ca097d5df3812a1d43a78e53dc28",
+      "ruling": "none",
+      "reason": "The diff only adds a build-time PackageReference to Riok.Mapperly 4.3.1 in a library project file. It touches no test, assertion, tolerance or limit.",
+      "strand": "3f8e07c244ad39aad764761febb58b42",
+      "at": "2026-12-25T20:03:28Z"
+    }
+  ]
+}
