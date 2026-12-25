@@ -255,3 +255,4 @@
 {"time":"2026-12-25T18:21:49.621491549Z","id":"a905dd538e04a36e","machine":"neve","actor":"hubreconcile","kind":"config-change","what":"gate.gates.webster.scope diff → absent in the default layer","why":""}
 {"time":"2026-12-25T18:21:49.62149155Z","id":"c37852aa719b9874","machine":"neve","actor":"hubreconcile","kind":"config-change","what":"gate.gates.webster.tiers [0] → absent in the default layer","why":""}
 {"time":"2026-12-25T18:21:49.621491551Z","id":"570fc6fb6699b425","machine":"neve","actor":"hubreconcile","kind":"config-change","what":"language.skills [scribe:csharp-comments scribe:csharp-testing] → [scribe:csharp-code scribe:csharp-testing] in the default layer","why":""}
+{"time":"2026-12-25T18:25:38.718838571Z","id":"7997bff75316caae","machine":"neve","actor":"ly:csharp-run-trial:darn","handle":"T2","slug":"scrub-sentence-end","kind":"board-write","what":"created T2 scrub-sentence-end (task)","why":""}
