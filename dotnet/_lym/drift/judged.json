@@ -1,1 +1,31 @@
-{}
+{
+  "files": [
+    {
+      "path": "dotnet/src/LymCsharp.Units/UnitCatalog.cs",
+      "key": "761244d24acbe158d589847f50eb1a8035bb0b50a81b889238c93ac498d17ebb",
+      "range_key": "2711078e787ef170883a6cc78d4123cc2adc126af5096ea3c0b31a82f0e8e7ac",
+      "ruling": "none",
+      "reason": "Production code, not a test. The diff adds the unit CubicMetrePerHour (m3/h, factor 1/3600) and lists it in UnitCatalog.All; it holds no assertion, tolerance or limit.",
+      "strand": "47171d1b61885c674c9c27c424440bc7",
+      "at": "2026-12-25T18:37:24Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs",
+      "key": "c5b9f9ba0aaefeb9efa0fc4bd7b7fc5ba90e68dc49acdba04c939320f9e85d63",
+      "range_key": "2711078e787ef170883a6cc78d4123cc2adc126af5096ea3c0b31a82f0e8e7ac",
+      "ruling": "none",
+      "reason": "The diff renames LitrePerMinuteToLitrePerSecond to FlowToLitrePerSecond and turns it into a table test. The case (60.0, \"l/min\", 1.0) in FlowToLitrePerSecond carries the old check with the same input, the same expected value 1.0 and the same tolerance 1e-9; UnitRegistry.Find(\"l/min\") returns the UnitCatalog.LitrePerMinute the old test named. The m3/h case is a new check.",
+      "strand": "47171d1b61885c674c9c27c424440bc7",
+      "at": "2026-12-25T18:37:24Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs",
+      "key": "1c807d1c94b6af55bd9ccc9c929f1bbb472b4ae801fda39b64da437fad579e8e",
+      "range_key": "2711078e787ef170883a6cc78d4123cc2adc126af5096ea3c0b31a82f0e8e7ac",
+      "ruling": "none",
+      "reason": "The expected unit count for Dimension.Flow in ListsUnitsPerDimension changes from 3 to 4, which is the exact count in UnitCatalog.All after CubicMetrePerHour is added. The assertion is still an exact equality, so it is updated and not widened, and no check is removed.",
+      "strand": "47171d1b61885c674c9c27c424440bc7",
+      "at": "2026-12-25T18:37:24Z"
+    }
+  ]
+}
