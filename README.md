@@ -33,4 +33,4 @@ Owner `neve`
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T2 | **Rename PipeFlowResult to PipeFlowSolution**<br>• Rename the public type across the projects of the solution | [`rename-pipe-flow-result`](design-rename-pipe-flow-result.md) | darn | Describe | neve | `A [1]` | 6m<br>6m |  |
 | T3 | **Move the slow units test into its own test project**<br>• A new NUnit project holds the slow round-trip test | [`slow-units-test-project`](design-slow-units-test-project.md) | darn | Describe | neve | `A [1]` | 6m<br>6m |  |
-| T4 | **Add the flow unit m3/h**<br>• Pipe flow is often quoted in cubic metres per hour | [`add-cubic-metre-per-hour`](design-add-cubic-metre-per-hour.md) | darn | PR-Review | neve | `A [1]` | 6m<br>6m |  |
+| T4 | **Add the flow unit m3/h**<br>• Pipe flow is often quoted in cubic metres per hour | [`add-cubic-metre-per-hour`](design-add-cubic-metre-per-hour.md) | darn | landing · Finalize | neve | `A [1]` | 6m<br>6m |  |
