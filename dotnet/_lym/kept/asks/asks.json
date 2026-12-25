@@ -1,0 +1,17 @@
+{
+  "asks": [
+    {
+      "number": 1,
+      "round": 1,
+      "seed": "drift-judge judge-ccad70a25a9a3cb5",
+      "tag": "[drift-judge request]",
+      "digest": "44858f8e7f2e33baa04f8582cf3892c416951ce29f43a76505cfd1724734538c",
+      "state": "done",
+      "strand": "cs:orch",
+      "asked_at": "2026-12-25T19:36:57.804634406+01:00",
+      "deadline": "2026-12-25T20:06:57.804634406+01:00",
+      "report": "/home/knatte/Code/lym-csharp-LYMHUB/add-cubic-metre-per-hour/dotnet/.lym/parent-review/ask-1.report.yaml",
+      "answered_at": "2026-12-25T19:37:19.962037002+01:00"
+    }
+  ]
+}
