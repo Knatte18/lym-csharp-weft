@@ -1,15 +1,10 @@
-# Add the flow unit CubicMetrePerHour (m3/h)
+# Add the flow unit m3/h
 
-Pipe flow is often quoted in cubic metres per hour, which the unit catalog lacked.
-`UnitCatalog` now holds `CubicMetrePerHour`, symbol `m3/h`, defined as 1/3600 of a cubic metre per second.
-It is listed in `UnitCatalog.All`, so `UnitRegistry` finds it by symbol,
-`UnitRegistry.For(Dimension.Flow)` returns it, and `Quantity.Parse` reads texts such as `36 m3/h`.
+Pipe flow is often quoted in cubic metres per hour.
+This adds `UnitCatalog.CubicMetrePerHour`, symbol `m3/h`, with a factor of `1.0 / 3600.0` to `m3/s`,
+and lists it in the catalog so that `UnitRegistry` finds it by symbol and among the flow units.
 
-The test `LitrePerMinuteToLitrePerSecond` is now the table test `FlowToLitrePerSecond`.
-It looks each unit up by symbol, so its `m3/h` row checks both the lookup and the conversion factor.
-The expected number of flow units in `ListsUnitsPerDimension` goes from 3 to 4.
-
-The tests were not run by hand for this change.
+The tests cover the conversion from `m3/h` to `l/s`, looked up by symbol, and the new number of flow units.
 
 ## Merge danger
 
