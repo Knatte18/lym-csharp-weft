@@ -1,11 +1,11 @@
 {
-  "current_producer": "Drift-Expect",
+  "current_producer": "Darn-Write",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Drift-Expect",
-    "last": "Drift-Await → done",
+    "now": "Darn-Write",
+    "last": "Drift-Expect → done",
     "wait": ""
   },
   "history": [
@@ -36,6 +36,13 @@
       "output": "",
       "at": "2026-12-25T18:26:11Z",
       "started_at": "2026-12-25T18:26:03Z"
+    },
+    {
+      "producer": "Drift-Expect",
+      "outcome": "done",
+      "output": "/home/knatte/Code/lym-csharp-LYMHUB/scrub-sentence-end/dotnet/_lym/drift/expected.yaml",
+      "at": "2026-12-25T18:26:26Z",
+      "started_at": "2026-12-25T18:26:11Z"
     }
   ],
   "product": {
