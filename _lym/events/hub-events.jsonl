@@ -257,3 +257,4 @@
 {"time":"2026-12-25T18:21:49.621491551Z","id":"570fc6fb6699b425","machine":"neve","actor":"hubreconcile","kind":"config-change","what":"language.skills [scribe:csharp-comments scribe:csharp-testing] → [scribe:csharp-code scribe:csharp-testing] in the default layer","why":""}
 {"time":"2026-12-25T18:25:38.718838571Z","id":"7997bff75316caae","machine":"neve","actor":"ly:csharp-run-trial:darn","handle":"T2","slug":"scrub-sentence-end","kind":"board-write","what":"created T2 scrub-sentence-end (task)","why":""}
 {"time":"2026-12-25T18:25:38.911190199Z","id":"72053e542a7644f9","machine":"neve","actor":"ly:csharp-run-trial:darn","handle":"T2","slug":"scrub-sentence-end","kind":"board-write","what":"changed T2 scrub-sentence-end: released, status draft → none","why":""}
+{"time":"2026-12-25T18:25:39.70614676Z","id":"6de1051cc4e3f7ac","machine":"neve","actor":"cs:DOBBY","slug":"scrub-sentence-end","kind":"run-start","what":"started the run's first pass","why":""}
