@@ -1,10 +1,11 @@
 # Hub digest
 
-The important events of the 24 hours up to 2026-12-25T20:14:30Z UTC, newest first, grouped by entry.
+The important events of the 24 hours up to 2026-12-25T20:14:32Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
 
 ## central-package-versions
 
+- 12-25 20:14 settle by cs:orch: resume, because The five dirty lock files were rewritten by the restore of the joint landing check on chain commit 9212a556, not by the run; its work is committed and pushed at 9efee5c, so they were restored
 - 12-25 20:14 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-25 20:14 settle by cs:RELAY: mailed cs:orch the run-watch item with its info instruction, because the info verdict of the item's kind
 - 12-25 20:14 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
