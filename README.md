@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-25 18:39 UTC; every age below is as of then.
+Rendered 2026-12-25 18:40 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -18,7 +18,7 @@ As read on `neve`.
 | Intake | every `60` min, triage wait `24` h; on the operator's word |
 | Default recipe | `darn` |
 | Default profiles | arras `solid`, darn `light`, motif `solid`, raddle `light`, tapestry `solid` |
-| Re-login | `A [1]` 5d 1h left, until Dec 30 19:48 UTC; `B [2]` 2d 15h left, until Dec 28 09:40 UTC |
+| Re-login | `A [1]` 5d 1h left, until Dec 30 19:48 UTC; `B [2]` 2d 14h left, until Dec 28 09:40 UTC |
 
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
@@ -33,4 +33,4 @@ Owner `neve`
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T2 | **Rename PipeFlowResult to PipeFlowSolution**<br>• Rename the public type across the projects of the solution | [`rename-pipe-flow-result`](design-rename-pipe-flow-result.md) | darn | Describe | neve | `A [1]` | 6m<br>6m |  |
 | T3 | **Move the slow units test into its own test project**<br>• A new NUnit project holds the slow round-trip test | [`slow-units-test-project`](design-slow-units-test-project.md) | darn | Describe | neve | `A [1]` | 6m<br>6m |  |
-| T4 | **Add the flow unit m3/h**<br>• Pipe flow is often quoted in cubic metres per hour | [`add-cubic-metre-per-hour`](design-add-cubic-metre-per-hour.md) | darn | Describe | neve | `A [1]` | 6m<br>6m |  |
+| T4 | **Add the flow unit m3/h**<br>• Pipe flow is often quoted in cubic metres per hour | [`add-cubic-metre-per-hour`](design-add-cubic-metre-per-hour.md) | darn | PR-Review | neve | `A [1]` | 6m<br>6m |  |
