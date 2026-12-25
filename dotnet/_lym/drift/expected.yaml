@@ -1,0 +1,3 @@
+# Adding the unit m3/h to UnitCatalog moves no captured value:
+# every regression case uses fixed units, and no captured line lists the catalog.
+cases: {}
