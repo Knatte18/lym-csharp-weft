@@ -28,12 +28,12 @@ tiers:
         dir: dotnet
         manual: true
 gates:
-    webster:
-        tiers: [0]
-        scope: diff
     parent-align: {tiers: [0, 1], scope: all}
     finalize: {tiers: [0, 1], scope: all}
     adopt: {tiers: [0, 1], scope: all}
+    weave:
+        tiers: [0]
+        scope: diff
 scoper: dotnet
 build:
     about: "build the solution"
