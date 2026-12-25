@@ -1,6 +1,6 @@
 # Map a Quantity to a flat record
 
-`quantity-record-mapper` · Task · enhancement · running · Record-Write
+`quantity-record-mapper` · Task · enhancement · running · Drift-Baseline
 
 A `Quantity` holds its unit as an object, which does not serialise. Add a flat record of it and a mapper generated at build time.
 
