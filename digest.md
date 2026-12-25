@@ -3,6 +3,10 @@
 The important events of the 24 hours up to 2026-12-25T18:33:20Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
 
+## quantity-value-in
+
+- 12-25 18:33 run-start by cs:DOBBY: started the run's first pass
+
 ## scrub-sentence-end
 
 - 12-25 18:27 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
