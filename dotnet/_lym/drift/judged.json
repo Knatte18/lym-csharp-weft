@@ -1,1 +1,31 @@
-{}
+{
+  "files": [
+    {
+      "path": "dotnet/src/LymCsharp.Hydraulics/CachedFrictionModel.cs",
+      "key": "aa0d2c9fc9a801fd8400615777d56e7dce85d0c9a8af3688de6271b517db74ea",
+      "range_key": "904a74bf4db39003ea183903c8575675cb55a2804c9aac9dd7dd1abc17f7b2da",
+      "ruling": "none",
+      "reason": "Production code, not a test: the diff replaces the ConcurrentDictionary with a MemoryCache limited to 4096 entries of size 1 and edits the class summary. It touches no assertion, tolerance or limit of a test.",
+      "strand": "3f5fc198eb5728667e596f01eb4a06a8",
+      "at": "2026-12-25T20:01:57Z"
+    },
+    {
+      "path": "dotnet/src/LymCsharp.Hydraulics/LymCsharp.Hydraulics.csproj",
+      "key": "11c6a5cca02cf5c41f8001ef4dd1f29d44952cb91ad9fc4e0bfd9d5b69b74532",
+      "range_key": "904a74bf4db39003ea183903c8575675cb55a2804c9aac9dd7dd1abc17f7b2da",
+      "ruling": "none",
+      "reason": "A project file, not a test: the diff only adds the PackageReference to Microsoft.Extensions.Caching.Memory 10.0.16.",
+      "strand": "3f5fc198eb5728667e596f01eb4a06a8",
+      "at": "2026-12-25T20:01:57Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Hydraulics.Tests/CachedFrictionModelTests.cs",
+      "key": "d82b6529df8acd12ebae571442afbfebe2a8b7f26016b1926275f702fb524b21",
+      "range_key": "904a74bf4db39003ea183903c8575675cb55a2804c9aac9dd7dd1abc17f7b2da",
+      "ruling": "none",
+      "reason": "The diff only adds the test MoreDistinctFlowsThanTheCacheHoldsStillGetTheInnerModelsFactor, which compares every returned factor with the inner model's by exact equality. It removes and changes no line of the existing tests.",
+      "strand": "3f5fc198eb5728667e596f01eb4a06a8",
+      "at": "2026-12-25T20:01:57Z"
+    }
+  ]
+}
