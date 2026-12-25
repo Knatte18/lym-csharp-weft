@@ -1,6 +1,6 @@
 # Manage package versions centrally, with lock files
 
-`central-package-versions` · Task · enhancement · starting · Worktree-Create
+`central-package-versions` · Task · enhancement · starting · Seed-Child
 
 Every test project names its package versions itself, and nothing pins the versions a restore resolves.
 
