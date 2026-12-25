@@ -1,0 +1,17 @@
+{
+  "asks": [
+    {
+      "number": 1,
+      "round": 1,
+      "seed": "drift-judge judge-da125a595ffc2b1f",
+      "tag": "[drift-judge request]",
+      "digest": "82a60c63c7662253e49e14eb920130797d725c9792fb73d4c19e70fbad33371c",
+      "state": "done",
+      "strand": "cs:orch",
+      "asked_at": "2026-12-25T21:02:51.803695671+01:00",
+      "deadline": "2026-12-25T21:32:51.803695671+01:00",
+      "report": "/home/knatte/Code/lym-csharp-LYMHUB/quantity-record-mapper/dotnet/.lym/parent-review/ask-1.report.yaml",
+      "answered_at": "2026-12-25T21:03:22.643262103+01:00"
+    }
+  ]
+}
