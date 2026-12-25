@@ -1,1 +1,31 @@
-{}
+{
+  "files": [
+    {
+      "path": "dotnet/src/LymCsharp.Hydraulics/PipeFlow.cs",
+      "key": "29fb7aa0e5e450b6caf9f3579019dae875034f7c570e44887895948d9f99c195",
+      "range_key": "70bf50109a394f6de0205500d22eedbf562dd9c136292c77d70c70d7172a939b",
+      "ruling": "none",
+      "reason": "Production code, not a test: the diff renames the record `PipeFlowResult` to `PipeFlowSolution` at its declaration, the return type of `Calculate` and the constructor call, and touches no assertion or limit.",
+      "strand": "b486a04ba74034588db0f23aa14e30b8",
+      "at": "2026-12-25T18:37:44Z"
+    },
+    {
+      "path": "dotnet/src/LymCsharp.Reporting/ResultFormatter.cs",
+      "key": "6867be38d9aec233cc0d6a5202648a99d7caaf7ea29d04f70da89766e1086cd6",
+      "range_key": "70bf50109a394f6de0205500d22eedbf562dd9c136292c77d70c70d7172a939b",
+      "ruling": "none",
+      "reason": "Production code, not a test: the diff changes only the parameter type of `ResultFormatter.Format` to `PipeFlowSolution`, and touches no assertion or limit.",
+      "strand": "b486a04ba74034588db0f23aa14e30b8",
+      "at": "2026-12-25T18:37:44Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Hydraulics.Tests/ResultFormatterTests.cs",
+      "key": "a27fb9001fbf34971bee1c71b8a8c7928f80b5f6c59690fbce0d1b0f29fb7d92",
+      "range_key": "70bf50109a394f6de0205500d22eedbf562dd9c136292c77d70c70d7172a939b",
+      "ruling": "none",
+      "reason": "The diff adds a missing space in one `TestCase` attribute and constructs `PipeFlowSolution` instead of `PipeFlowResult`; every test case keeps its input values and expected string, and no assertion is changed or removed.",
+      "strand": "b486a04ba74034588db0f23aa14e30b8",
+      "at": "2026-12-25T18:37:44Z"
+    }
+  ]
+}
