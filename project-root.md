@@ -16,7 +16,7 @@ An entry waits only on the open entries it names under After, so the entries in 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T1 | **Bound the friction factor cache**<br>• CachedFrictionModel keeps at most 4096 factors, in a MemoryCache | [`bounded-friction-cache`](design-bounded-friction-cache.md) | darn | Darn-Write | neve | `A [1]` | 1m<br>1m |  |
 | T2 | **Store pipe flow results in SQLite**<br>• PipeFlowSolutionStore saves and finds results by name | [`sqlite-solution-store`](design-sqlite-solution-store.md) | darn | Darn-Write | neve | `A [1]` | 1m<br>1m |  |
-| T5 | **Manage package versions centrally, with lock files**<br>• Directory.Packages.props, packages.lock.json and NUnit 4.6.1 | [`central-package-versions`](design-central-package-versions.md) | darn | Drift-Baseline | neve |  | 1m<br>1m |  |
+| T5 | **Manage package versions centrally, with lock files**<br>• Directory.Packages.props, packages.lock.json and NUnit 4.6.1 | [`central-package-versions`](design-central-package-versions.md) | darn | Drift-Await | neve |  | 1m<br>1m |  |
 
 ## Ready (1)
 
