@@ -1,14 +1,11 @@
 # Rename PipeFlowResult to PipeFlowSolution
 
-The public record that `PipeFlowCalculator.Calculate` returns and `ResultFormatter.Format` takes is now named `PipeFlowSolution`.
-Its members, their order and every computed or printed value are unchanged.
+Renames the public record `PipeFlowResult` to `PipeFlowSolution` across the solution, with no change in behaviour.
+No alias stays under the old name, so code outside the solution that names `PipeFlowResult` no longer compiles.
 
-The old name is gone, with no alias or obsolete type left behind.
-Code outside this solution that names `PipeFlowResult` must switch to the new name and be recompiled.
-
-`ResultFormatter` and `ResultFormatterTests` keep their names, since they do not carry the record's name.
+The change also adds a missing space in one test case's argument list in `ResultFormatterTests.cs`.
 
 ## Merge danger
 
 **Door:** two-way
-**Blast radius:** hydraulics
+**Blast radius:** Hydraulics
