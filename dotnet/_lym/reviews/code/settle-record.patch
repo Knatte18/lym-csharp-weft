@@ -1,0 +1,170 @@
+diff --git a/README.md b/README.md
+index 0625d83..7fae42d 100644
+--- a/README.md
++++ b/README.md
+@@ -5,7 +5,7 @@ It exercises the C# path end to end: plans in C# glyphs, code written in C#, and
+ 
+ - `LymCsharp.Units`: unit conversion for pressure, length and flow.
+ - `LymCsharp.Hydraulics`: pipe flow calculations built on the units library.
+-- `LymCsharp.Reporting`: formatting of calculation results.
++- `LymCsharp.Reporting`: formatting of calculation results, and a store that keeps them in an SQLite database.
+ - `LymCsharp.Regression`: a capture/compare regression harness over the other libraries.
+ 
+ The .NET solution lives in `dotnet/`, the hub's anchor, so LoomYard's anchor in a subdirectory is exercised as well.
+diff --git a/dotnet/src/LymCsharp.Reporting/LymCsharp.Reporting.csproj b/dotnet/src/LymCsharp.Reporting/LymCsharp.Reporting.csproj
+index 1dc00bd..93718e5 100644
+--- a/dotnet/src/LymCsharp.Reporting/LymCsharp.Reporting.csproj
++++ b/dotnet/src/LymCsharp.Reporting/LymCsharp.Reporting.csproj
+@@ -1,4 +1,7 @@
+ <Project Sdk="Microsoft.NET.Sdk">
++  <ItemGroup>
++    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
++  </ItemGroup>
+   <ItemGroup>
+     <ProjectReference Include="..\LymCsharp.Units\LymCsharp.Units.csproj" />
+     <ProjectReference Include="..\LymCsharp.Hydraulics\LymCsharp.Hydraulics.csproj" />
+diff --git a/dotnet/src/LymCsharp.Reporting/PipeFlowSolutionStore.cs b/dotnet/src/LymCsharp.Reporting/PipeFlowSolutionStore.cs
+new file mode 100644
+index 0000000..1210fce
+--- /dev/null
++++ b/dotnet/src/LymCsharp.Reporting/PipeFlowSolutionStore.cs
+@@ -0,0 +1,103 @@
++// PipeFlowSolutionStore.cs keeps pipe flow results in an SQLite database, each under a name.
++
++using LymCsharp.Hydraulics;
++using Microsoft.Data.Sqlite;
++
++namespace LymCsharp.Reporting;
++
++/// <summary>
++/// A set of named pipe flow results in an SQLite database, with at most one result per name.
++/// Names are case-sensitive.
++/// The store holds one open connection until it is disposed, so an in-memory database lives as long as its store.
++/// </summary>
++public sealed class PipeFlowSolutionStore : IDisposable
++{
++    private readonly SqliteConnection connection;
++
++    /// <summary>
++    /// Opens the database the SQLite connection string names and creates the table for the results when it is missing.
++    /// </summary>
++    public PipeFlowSolutionStore(string connectionString)
++    {
++        connection = new SqliteConnection(connectionString);
++        try
++        {
++            connection.Open();
++            CreateTableWhenMissing();
++        }
++        catch
++        {
++            connection.Dispose();
++            throw;
++        }
++    }
++
++    /// <summary>
++    /// Saves a result under a name, in place of any result already saved under it.
++    /// No number in the result may be NaN.
++    /// </summary>
++    public void Save(string name, PipeFlowSolution solution)
++    {
++        using var command = connection.CreateCommand();
++        command.CommandText =
++            """
++            INSERT OR REPLACE INTO pipe_flow_solution
++                (name, velocity_metres_per_second, reynolds, regime, friction_factor, pressure_drop_pascals)
++            VALUES ($name, $velocity, $reynolds, $regime, $frictionFactor, $pressureDrop)
++            """;
++        command.Parameters.AddWithValue("$name", name);
++        command.Parameters.AddWithValue("$velocity", solution.VelocityMetresPerSecond);
++        command.Parameters.AddWithValue("$reynolds", solution.Reynolds);
++        command.Parameters.AddWithValue("$regime", solution.Regime.ToString());
++        command.Parameters.AddWithValue("$frictionFactor", solution.FrictionFactor);
++        command.Parameters.AddWithValue("$pressureDrop", solution.PressureDropPascals);
++        command.ExecuteNonQuery();
++    }
++
++    /// <summary>Returns the result saved under a name, or null when there is none.</summary>
++    public PipeFlowSolution? Find(string name)
++    {
++        using var command = connection.CreateCommand();
++        command.CommandText =
++            """
++            SELECT velocity_metres_per_second, reynolds, regime, friction_factor, pressure_drop_pascals
++            FROM pipe_flow_solution
++            WHERE name = $name
++            """;
++        command.Parameters.AddWithValue("$name", name);
++
++        using var reader = command.ExecuteReader();
++        if (!reader.Read())
++        {
++            return null;
++        }
++
++        return new PipeFlowSolution(
++            VelocityMetresPerSecond: reader.GetDouble(0),
++            Reynolds: reader.GetDouble(1),
++            Regime: Enum.Parse<FlowRegime>(reader.GetString(2)),
++            FrictionFactor: reader.GetDouble(3),
++            PressureDropPascals: reader.GetDouble(4));
++    }
++
++    /// <inheritdoc/>
++    public void Dispose() => connection.Dispose();
++
++    /// <summary>Creates the table for the results when the database does not hold it.</summary>
++    private void CreateTableWhenMissing()
++    {
++        using var command = connection.CreateCommand();
++        command.CommandText =
++            """
++            CREATE TABLE IF NOT EXISTS pipe_flow_solution (
++                name TEXT NOT NULL PRIMARY KEY,
++                velocity_metres_per_second REAL NOT NULL,
++                reynolds REAL NOT NULL,
++                regime TEXT NOT NULL,
++                friction_factor REAL NOT NULL,
++                pressure_drop_pascals REAL NOT NULL
++            )
++            """;
++        command.ExecuteNonQuery();
++    }
++}
+diff --git a/dotnet/tests/LymCsharp.Hydraulics.Tests/PipeFlowSolutionStoreTests.cs b/dotnet/tests/LymCsharp.Hydraulics.Tests/PipeFlowSolutionStoreTests.cs
+new file mode 100644
+index 0000000..e234583
+--- /dev/null
++++ b/dotnet/tests/LymCsharp.Hydraulics.Tests/PipeFlowSolutionStoreTests.cs
+@@ -0,0 +1,30 @@
++// PipeFlowSolutionStoreTests.cs tests the store of pipe flow results against a real in-memory SQLite database.
++
++using LymCsharp.Hydraulics;
++using LymCsharp.Reporting;
++
++namespace LymCsharp.Hydraulics.Tests;
++
++public class PipeFlowSolutionStoreTests
++{
++    [Test]
++    public void FindReturnsTheSolutionLastSavedUnderTheName()
++    {
++        var first = new PipeFlowSolution(1.0 / 3.0, 123_456.789, FlowRegime.Turbulent, 0.0185, 98_765.4321);
++        var second = new PipeFlowSolution(0.05, 3000.0, FlowRegime.Transitional, 0.04, 12.5);
++        var other = new PipeFlowSolution(0.0127, 22.1, FlowRegime.Laminar, 2.9, 101.8);
++        using var store = new PipeFlowSolutionStore("Data Source=:memory:");
++
++        store.Save("main", first);
++        store.Save("branch", other);
++        Assert.That(store.Find("main"), Is.EqualTo(first));
++
++        store.Save("main", second);
++        Assert.Multiple(() =>
++        {
++            Assert.That(store.Find("main"), Is.EqualTo(second));
++            Assert.That(store.Find("branch"), Is.EqualTo(other));
++            Assert.That(store.Find("unknown"), Is.Null);
++        });
++    }
++}
