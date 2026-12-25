@@ -15,6 +15,11 @@
     "open": false,
     "opened_at": "2026-12-25T19:58:52Z"
   },
+  "judge_session": {
+    "open": true,
+    "opened_at": "2026-12-25T20:10:04Z",
+    "spawn_id": "judge-aa132fcf67206240"
+  },
   "last_check": {
     "head": "14a713c242a7911df8727d0601a27a31f42b1d4a",
     "passed": true,
