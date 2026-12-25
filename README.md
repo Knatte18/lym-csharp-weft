@@ -31,4 +31,4 @@ Owner `neve`
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T2 | **Scrubber leaves a number that ends a sentence unrounded**<br>• OutputScrubber skips a number followed by a sentence-ending full stop | [`scrub-sentence-end`](design-scrub-sentence-end.md) | darn | Code-Burler-Fix | neve | `A [1]` | 4m<br>4m |  |
+| T2 | **Scrubber leaves a number that ends a sentence unrounded**<br>• OutputScrubber skips a number followed by a sentence-ending full stop | [`scrub-sentence-end`](design-scrub-sentence-end.md) | darn | Code-Bouncer | neve | `A [1]` | 4m<br>4m |  |
