@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-25 18:41 UTC; every age below is as of then.
+Rendered 2026-12-25 18:44 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -9,7 +9,7 @@ As read on `neve`.
 
 | Beam | Autonomy | Triage cadence | Triage types | PR setting | Window | Max runs | Account | Tasks' account | Hub max runs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P0 | _halts_ (default) · [table](AUTONOMY.md) | _batch_ (default) | _bug_ (default) | **off** | _off_ (machine) | **4** | _auto_ (default) | _auto_ (default) | `8` |
+| P0 | _halts_ (default) · [table](AUTONOMY.md) | _batch_ (default) | _bug_ (default) | **off** | _off_ (machine) | _3_ (default) | _auto_ (default) | _auto_ (default) | `8` |
 
 | Hub setting | Value |
 | --- | --- |
