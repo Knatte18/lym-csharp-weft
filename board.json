@@ -24,29 +24,6 @@
       "created": "2026-12-25T18:33:12Z",
       "revised": "2026-12-25T18:33:12Z",
       "released": "2026-12-25T18:33:20Z"
-    },
-    {
-      "id": 3,
-      "handle": "T4",
-      "slug": "add-cubic-metre-per-hour",
-      "title": "Add the flow unit m3/h",
-      "kind": "task",
-      "labels": [
-        "enhancement"
-      ],
-      "issues": [],
-      "depends_on": [],
-      "touches": [
-        "dotnet/src/LymCsharp.Units/UnitCatalog.cs",
-        "dotnet/tests/LymCsharp.Units.Tests"
-      ],
-      "isolated": false,
-      "brief": "Pipe flow is often quoted in cubic metres per hour",
-      "body": "Add `CubicMetrePerHour`, symbol `m3/h`, to `UnitCatalog` so that `UnitRegistry` finds it.",
-      "status": "done",
-      "created": "2026-12-25T18:33:12Z",
-      "revised": "2026-12-25T18:33:12Z",
-      "released": "2026-12-25T18:33:20Z"
     }
   ],
   "prime_owner": "neve",
