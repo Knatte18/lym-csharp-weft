@@ -1,11 +1,11 @@
 {
-  "current_producer": "Drift-Expect",
+  "current_producer": "Darn-Write",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Drift-Expect",
-    "last": "Drift-Await → done",
+    "now": "Darn-Write",
+    "last": "Drift-Expect → done",
     "wait": ""
   },
   "history": [
@@ -36,6 +36,13 @@
       "output": "",
       "at": "2026-12-25T20:00:38Z",
       "started_at": "2026-12-25T20:00:31Z"
+    },
+    {
+      "producer": "Drift-Expect",
+      "outcome": "done",
+      "output": "/home/knatte/Code/lym-csharp-LYMHUB/quantity-record-mapper/dotnet/_lym/drift/expected.yaml",
+      "at": "2026-12-25T20:00:54Z",
+      "started_at": "2026-12-25T20:00:39Z"
     }
   ],
   "product": {

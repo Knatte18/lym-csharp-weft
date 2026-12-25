@@ -1,0 +1,14 @@
+{
+  "session_id": "0fb7f0f3-a8d1-4d6c-bc44-a0346f0ed903",
+  "row": "Drift-Expect",
+  "role": "drift-expect",
+  "model": "claude-sonnet-5-6",
+  "engine": "claude",
+  "input_tokens": 18,
+  "cache_write_tokens": 22823,
+  "cache_read_tokens": 157761,
+  "output_tokens": 1092,
+  "cost_usd": 0.08378959999999999,
+  "started": "2026-12-25T20:00:39Z",
+  "ended": "2026-12-25T20:00:53Z"
+}
