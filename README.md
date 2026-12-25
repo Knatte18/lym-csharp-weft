@@ -27,16 +27,16 @@ An entry waits only on the open entries it names under After, so the entries in 
 
 Owner `neve`
 
-### Running (1)
+### Running (2)
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T1 | **Add Quantity.ValueIn and use it in Pipe.From**<br>• A method that returns a quantity value in a given unit, used by the hydraulics project | [`quantity-value-in`](design-quantity-value-in.md) | darn | Darn-Write | neve | `A [1]` | 1m<br>1m |  |
+| T3 | **Move the slow units test into its own test project**<br>• A new NUnit project holds the slow round-trip test | [`slow-units-test-project`](design-slow-units-test-project.md) | darn | starting · Worktree-Create | neve |  | 1m<br>1m |  |
 
-### Ready (3)
+### Ready (2)
 
 | # | Task | Slug | Recipe | After | Queue | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T2 | **Rename PipeFlowResult to PipeFlowSolution**<br>• Rename the public type across the projects of the solution | [`rename-pipe-flow-result`](design-rename-pipe-flow-result.md) | darn |  | 1 |  | 1m<br>1m |  |
-| T3 | **Move the slow units test into its own test project**<br>• A new NUnit project holds the slow round-trip test | [`slow-units-test-project`](design-slow-units-test-project.md) | darn |  | 2 |  | 1m<br>1m |  |
-| T4 | **Add the flow unit m3/h**<br>• Pipe flow is often quoted in cubic metres per hour | [`add-cubic-metre-per-hour`](design-add-cubic-metre-per-hour.md) | darn |  | 3 |  | 1m<br>1m |  |
+| T4 | **Add the flow unit m3/h**<br>• Pipe flow is often quoted in cubic metres per hour | [`add-cubic-metre-per-hour`](design-add-cubic-metre-per-hour.md) | darn |  | 2 |  | 1m<br>1m |  |
