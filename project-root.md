@@ -1,6 +1,6 @@
 # P0 Root: entries under no project
 
-Rendered 2026-12-25 18:26 UTC; every age below is as of then.
+Rendered 2026-12-25 18:27 UTC; every age below is as of then.
 Under: [Board](README.md).
 
 Owner `neve`
@@ -14,4 +14,4 @@ An entry waits only on the open entries it names under After, so the entries in 
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T2 | **Scrubber leaves a number that ends a sentence unrounded**<br>• OutputScrubber skips a number followed by a sentence-ending full stop | [`scrub-sentence-end`](design-scrub-sentence-end.md) | darn | Darn-Write | neve | `A [1]` | 0m<br>0m |  |
+| T2 | **Scrubber leaves a number that ends a sentence unrounded**<br>• OutputScrubber skips a number followed by a sentence-ending full stop | [`scrub-sentence-end`](design-scrub-sentence-end.md) | darn | Drift-Verify | neve | `A [1]` | 1m<br>1m |  |
