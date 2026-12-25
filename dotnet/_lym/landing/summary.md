@@ -1,30 +1,22 @@
-# Map a Quantity to a flat record with a generated mapper
+# Add QuantityRecord and a generated mapper from Quantity
 
-A `Quantity` holds its unit as an `IUnit` object, which does not serialise.
-`LymCsharp.Units` now has `QuantityRecord`, a flat record of the value and the unit's symbol,
-and `QuantityMapper.ToRecord`, an extension method that maps a `Quantity` to it.
-The value stays in the unit the quantity already has.
+A `Quantity` holds its unit as an object, which does not serialise.
+This adds a flat form of it to `LymCsharp.Units`:
 
-Mapperly's source generator writes the body of `ToRecord` at build time.
-`LymCsharp.Units` references `Riok.Mapperly` 4.3.1 for this, so a restore now needs that package from nuget.org.
+- `QuantityRecord(double Value, string UnitSymbol)` holds the value and the symbol of its unit.
+- `QuantityMapper.ToRecord` is an extension method on `Quantity` that returns the record.
+  It keeps the value in the unit the quantity already has, without converting it.
 
-## Design decisions
+Mapperly (`Riok.Mapperly` 4.3.1) generates the method body at build time.
+The package reference has `PrivateAssets="all"` and `ExcludeAssets="runtime"`,
+so it does not flow to projects that reference `LymCsharp.Units`.
 
-- The package reference has `PrivateAssets="all"` and `ExcludeAssets="runtime"`:
-  projects that reference `LymCsharp.Units` do not get the package, and its assembly is not copied to the output.
-- The symbol property is named `UnitSymbol`, which Mapperly fills from `Unit.Symbol` by its naming convention,
-  so the mapper needs no mapping attribute.
-- The mapper sets `RequiredMappingStrategy.Target`:
-  every property of the record must be mapped,
-  while members of `Quantity` the record leaves out, such as `IsZero`, need no ignore attribute.
+The mapper requires only the record's members to be mapped (`RequiredMappingStrategy.Target`),
+so members of `Quantity` that the record does not carry, such as `IsZero`, are left out on purpose.
 
-## Tests
-
-The new test class `QuantityMapperTests` has one table test, `ToRecordKeepsTheValueAndTheUnitsSymbol`,
-with a pressure, a length and a flow quantity.
-No earlier test covers the mapping, since the mapper is new.
+`QuantityMapperTests` maps quantities of different units and checks the value and the symbol.
 
 ## Merge danger
 
 **Door:** two-way
-**Blast radius:** units
+**Blast radius:** `LymCsharp.Units`
