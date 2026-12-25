@@ -43,3 +43,4 @@ build:
 farm:
     enabled: true
     packages: [libicu78]
+    peers: [septim]
