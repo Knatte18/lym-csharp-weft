@@ -1,6 +1,6 @@
 # Hub digest
 
-The important events of the 24 hours up to 2026-12-25T19:58:04Z UTC, newest first, grouped by entry.
+The important events of the 24 hours up to 2026-12-25T19:58:15Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
 
 ## central-package-versions
@@ -49,6 +49,7 @@ It is rendered from `_lym/events/hub-events.jsonl` on every change of the record
 
 ## Events with no entry
 
+- 12-25 19:58 settle by cs:RELAY: mailed cs:orch the notice item with its info instruction, because the info verdict of the item's kind
 - 12-25 18:33 settle by cs:RELAY: mailed cs:orch the notice item with its info instruction, because the info verdict of the item's kind
 - 12-25 18:33 settle by cs:RELAY: mailed cs:orch the notice item with its info instruction, because the info verdict of the item's kind
 - 12-25 18:32 board-write by operator: removed T1 cs-quantity-is-negative; removed T2 scrub-sentence-end

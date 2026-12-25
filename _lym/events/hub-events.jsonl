@@ -290,3 +290,4 @@
 {"time":"2026-12-25T19:58:03.978102053Z","id":"5d6808cf145831f9","machine":"neve","actor":"cs:DOBBY","slug":"sqlite-solution-store","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-25T19:58:04.287165642Z","id":"30d2b58a602cb96e","machine":"neve","actor":"cs:DOBBY","slug":"quantity-record-mapper","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-25T19:58:04.482288759Z","id":"e3a18760e8f2bd81","machine":"neve","actor":"cs:DOBBY","slug":"central-package-versions","kind":"run-start","what":"started the run's first pass","why":""}
+{"time":"2026-12-25T19:58:15.61340496Z","id":"c78259de82354713","machine":"neve","actor":"cs:RELAY","kind":"settle","what":"mailed cs:orch the notice item with its info instruction","why":"the info verdict of the item's kind","class":"lym-settle"}
