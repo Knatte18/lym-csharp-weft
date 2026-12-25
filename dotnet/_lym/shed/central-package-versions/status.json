@@ -2,6 +2,7 @@
   "current_producer": "Finalize",
   "state": "blocked",
   "error": "the task worktree could not be put back on its branch from the chain commit 9212a55693fe785aeef7ab05cb32c79980454ca7: fabricengine: /home/knatte/Code/lym-csharp-LYMHUB/central-package-versions has uncommitted changes, so nothing is checked out: dotnet/src/LymCsharp.Hydraulics/packages.lock.json, dotnet/src/LymCsharp.Regression/packages.lock.json, dotnet/src/LymCsharp.Reporting/packages.lock.json, dotnet/tests/LymCsharp.Hydraulics.Tests/packages.lock.json, dotnet/tests/LymCsharp.Regression.Tests/packages.lock.json; dirty paths: \"dotnet/src/LymCsharp.Hydraulics/packages.lock.json\", \"dotnet/src/LymCsharp.Regression/packages.lock.json\", \"dotnet/src/LymCsharp.Reporting/packages.lock.json\", \"dotnet/tests/LymCsharp.Hydraulics.Tests/packages.lock.json\", \"dotnet/tests/LymCsharp.Regression.Tests/packages.lock.json\"; way forward: clean them in the task worktree, then `lym loom resume`",
+  "pending_by": "shed",
   "pause_requested": false,
   "activity": {
     "now": "Finalize",
