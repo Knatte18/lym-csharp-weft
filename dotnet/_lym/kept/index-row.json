@@ -1,0 +1,19 @@
+{
+  "slug": "rename-pipe-flow-result",
+  "handle": "T2",
+  "title": "Rename PipeFlowResult to PipeFlowSolution",
+  "recipe": "darn",
+  "parent_branch": "main",
+  "landing_commit": "6dcfba7439282a58fa5bf645132df9fbc6011e8a",
+  "landing_time": "2026-12-25T18:40:30Z",
+  "drift_verdict": "passed",
+  "kept_records": [
+    "_lym/discussion/decision-record.md",
+    "_lym/reviews",
+    "_lym/landing",
+    "_lym/drift",
+    "_lym/kept/asks",
+    "_lym/kept/landing.json",
+    "_lym/kept/index-row.json"
+  ]
+}
