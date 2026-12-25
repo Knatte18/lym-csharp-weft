@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-25 20:14 UTC; every age below is as of then.
+Rendered 2026-12-25 20:15 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -23,14 +23,13 @@ As read on `neve`.
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
 
-## [P0 Root: entries under no project](project-root.md) (3)
+## [P0 Root: entries under no project](project-root.md) (2)
 
 Owner `neve`
 
-### Running (3)
+### Running (2)
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Bound the friction factor cache**<br>• CachedFrictionModel keeps at most 4096 factors, in a MemoryCache | [`bounded-friction-cache`](design-bounded-friction-cache.md) | darn | landing · Finalize | neve | `A [1]` | 16m<br>16m |  |
-| T2 | **Store pipe flow results in SQLite**<br>• PipeFlowSolutionStore saves and finds results by name | [`sqlite-solution-store`](design-sqlite-solution-store.md) | darn | landing · Finalize | neve | `A [1]` | 16m<br>16m |  |
-| T5 | **Manage package versions centrally, with lock files**<br>• Directory.Packages.props, packages.lock.json and NUnit 4.6.1 | [`central-package-versions`](design-central-package-versions.md) | darn | landing · Finalize | neve | `A [1]` | 16m<br>16m |  |
+| T1 | **Bound the friction factor cache**<br>• CachedFrictionModel keeps at most 4096 factors, in a MemoryCache | [`bounded-friction-cache`](design-bounded-friction-cache.md) | darn | landing · Finalize | neve | `A [1]` | 17m<br>17m |  |
+| T5 | **Manage package versions centrally, with lock files**<br>• Directory.Packages.props, packages.lock.json and NUnit 4.6.1 | [`central-package-versions`](design-central-package-versions.md) | darn | landing · Finalize | neve | `A [1]` | 17m<br>17m |  |
