@@ -14,5 +14,10 @@
   "expect_session": {
     "open": false,
     "opened_at": "2026-12-25T18:34:05Z"
+  },
+  "judge_session": {
+    "open": true,
+    "opened_at": "2026-12-25T18:35:18Z",
+    "spawn_id": "judge-c4a6397bbe7624a8"
   }
 }
