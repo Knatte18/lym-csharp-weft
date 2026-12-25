@@ -1,6 +1,6 @@
 # P0 Root: entries under no project
 
-Rendered 2026-12-25 18:31 UTC; every age below is as of then.
+Rendered 2026-12-25 18:32 UTC; every age below is as of then.
 Under: [Board](README.md).
 
 Owner `neve`
@@ -9,9 +9,3 @@ Autonomy _halts_ (default) · Triage cadence _batch_ (default) · Triage types _
 
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
-
-## Running (1)
-
-| # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T2 | **Scrubber leaves a number that ends a sentence unrounded**<br>• OutputScrubber skips a number followed by a sentence-ending full stop | [`scrub-sentence-end`](design-scrub-sentence-end.md) | darn | landing · Finalize | neve | `A [1]` | 5m<br>5m |  |
