@@ -1,7 +1,7 @@
 {
   "scope": "full",
   "recorded_at": "2026-12-25T18:35:28Z",
-  "awaited_at": "",
+  "awaited_at": "2026-12-25T18:35:31Z",
   "deferred": false,
   "waived_reason": "",
   "waived_at": "",
@@ -10,6 +10,5 @@
   "key_patterns": [
     "^\\s*(?P\u003ckey\u003e[^=:]+?)\\s*=\\s*(?P\u003cvalue\u003e.*?)\\s*$",
     "^\\s*(?P\u003ckey\u003e[^=:]+?)\\s*:\\s*(?P\u003cvalue\u003e.*?)\\s*$"
-  ],
-  "volatile": {}
+  ]
 }
