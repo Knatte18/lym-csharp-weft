@@ -273,3 +273,4 @@
 {"time":"2026-12-25T18:33:21.269525189Z","id":"a9ebd3c16989eac4","machine":"neve","actor":"cs:DOBBY","slug":"slow-units-test-project","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-25T18:33:21.381418734Z","id":"0b7b386419309477","machine":"neve","actor":"cs:DOBBY","slug":"add-cubic-metre-per-hour","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-25T18:33:53.181771248Z","id":"827fe595beb16efb","machine":"neve","actor":"cs:RELAY","kind":"settle","what":"mailed cs:orch the notice item with its info instruction","why":"the info verdict of the item's kind","class":"lym-settle"}
+{"time":"2026-12-25T18:35:46.119895118Z","id":"56c21a88dd0fb954","machine":"neve","actor":"cs:RELAY","slug":"quantity-value-in","kind":"settle","what":"mailed cs:orch the run-post item with its orch instruction","why":"the orch verdict of the item's kind","class":"lym-settle"}
