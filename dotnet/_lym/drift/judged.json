@@ -1,1 +1,22 @@
-{}
+{
+  "files": [
+    {
+      "path": "README.md",
+      "key": "440c4839b1818d109a3818c863ade64cbfa18f04660ed00c014731c18e2f0bc0",
+      "range_key": "59882b719630b22306adb6b5ecb1aa3ff9dcafd5935a7ef58df8d8a3e0491830",
+      "ruling": "none",
+      "reason": "The diff rewords one line of README.md, the description of LymCsharp.Reporting, to mention the SQLite store. The file holds no test, assertion, tolerance or limit.",
+      "strand": "973f3e4e9682545879aabf0c6190fd25",
+      "at": "2026-12-25T20:02:01Z"
+    },
+    {
+      "path": "dotnet/src/LymCsharp.Reporting/LymCsharp.Reporting.csproj",
+      "key": "37a826a378ec4824d1da7d96a4976db040280eaff550c3ebc52ac2665e531fba",
+      "range_key": "59882b719630b22306adb6b5ecb1aa3ff9dcafd5935a7ef58df8d8a3e0491830",
+      "ruling": "none",
+      "reason": "The diff adds a PackageReference to Microsoft.Data.Sqlite 10.0.16 in a library project, as the task asks. It removes no line and touches no test, assertion, tolerance or limit.",
+      "strand": "973f3e4e9682545879aabf0c6190fd25",
+      "at": "2026-12-25T20:02:01Z"
+    }
+  ]
+}
