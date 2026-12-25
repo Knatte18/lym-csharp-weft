@@ -1,1 +1,22 @@
-{}
+{
+  "files": [
+    {
+      "path": "dotnet/src/LymCsharp.Regression/OutputScrubber.cs",
+      "key": "9db6cdccccf96723dd80ee6c576bc9c8283362b60f2dbb515e3bf09b06fec5d5",
+      "range_key": "f4caf6a3e6f102009382cb215db52aa5bbc4e7a22f15e5bc1c33a5d7ed7a019a",
+      "ruling": "none",
+      "reason": "The file is the scrubber itself and holds no test. The diff changes only the lookahead of NumberPattern, so a number before a sentence-ending full stop is rounded to the same 10 significant digits as every other number, which is what the task asks for. The G10 precision is unchanged, and a part of 1.2.3 is still rejected.",
+      "strand": "0c19543819545ac109de02da48ceccac",
+      "at": "2026-12-25T18:28:15Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Regression.Tests/OutputScrubberTests.cs",
+      "key": "685e39e3795f98014fd1f4f6a0af9b54a720d31f991e42526ee093400ee000c3",
+      "range_key": "f4caf6a3e6f102009382cb215db52aa5bbc4e7a22f15e5bc1c33a5d7ed7a019a",
+      "ruling": "none",
+      "reason": "The diff only adds the test case \"drop is 0.123456789012345.\" to ScrubsTimestampsMachineRootsAndNumberFormatting. Every existing case, \"version 1.2.3\" included, and the exact Is.EqualTo assertion are unchanged.",
+      "strand": "0c19543819545ac109de02da48ceccac",
+      "at": "2026-12-25T18:28:15Z"
+    }
+  ]
+}
