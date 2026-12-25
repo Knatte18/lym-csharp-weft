@@ -44,7 +44,7 @@
       "isolated": false,
       "brief": "Rename the public type across the projects of the solution",
       "body": "Rename the public record `PipeFlowResult` to `PipeFlowSolution` everywhere in the solution. No behaviour changes and no alias stays.",
-      "status": "starting · Open-Window",
+      "status": "starting · Seed-IDE",
       "created": "2026-12-25T18:33:12Z",
       "revised": "2026-12-25T18:33:12Z",
       "released": "2026-12-25T18:33:20Z"
