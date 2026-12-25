@@ -12,6 +12,19 @@
       "deadline": "2026-12-25T21:32:36.292571571+01:00",
       "report": "/home/knatte/Code/lym-csharp-LYMHUB/central-package-versions/dotnet/.lym/parent-review/ask-1.report.yaml",
       "answered_at": "2026-12-25T21:03:22.605079387+01:00"
+    },
+    {
+      "number": 2,
+      "round": 1,
+      "seed": "drift-judge judge-9b20f375ded7f55e",
+      "tag": "[drift-judge request]",
+      "digest": "65867aea24405fa087f223e2ccbc09df4c065baf800e52b45df3ad6c685dd102",
+      "state": "done",
+      "strand": "cs:orch",
+      "asked_at": "2026-12-25T21:11:13.942897043+01:00",
+      "deadline": "2026-12-25T21:41:13.942897043+01:00",
+      "report": "/home/knatte/Code/lym-csharp-LYMHUB/central-package-versions/dotnet/.lym/parent-review/ask-2.report.yaml",
+      "answered_at": "2026-12-25T21:11:43.895457983+01:00"
     }
   ]
 }
