@@ -1,0 +1,69 @@
+diff --git a/dotnet/src/LymCsharp.Hydraulics/Pipe.cs b/dotnet/src/LymCsharp.Hydraulics/Pipe.cs
+index 399f028..5425baf 100644
+--- a/dotnet/src/LymCsharp.Hydraulics/Pipe.cs
++++ b/dotnet/src/LymCsharp.Hydraulics/Pipe.cs
+@@ -7,11 +7,12 @@ public sealed record Pipe(double DiameterMetres, double LengthMetres, double Rou
+ {
+     public double AreaSquareMetres => Math.PI * DiameterMetres * DiameterMetres / 4.0;
+ 
++    /// <summary>Creates a pipe from its diameter, length and wall roughness, each in any unit of length.</summary>
+     public static Pipe From(Quantity diameter, Quantity length, Quantity roughness)
+     {
+         return new Pipe(
+-            diameter.ConvertTo(UnitCatalog.Metre).Value,
+-            length.ConvertTo(UnitCatalog.Metre).Value,
+-            roughness.ConvertTo(UnitCatalog.Metre).Value);
++            diameter.ValueIn(UnitCatalog.Metre),
++            length.ValueIn(UnitCatalog.Metre),
++            roughness.ValueIn(UnitCatalog.Metre));
+     }
+ }
+diff --git a/dotnet/src/LymCsharp.Units/Quantity.cs b/dotnet/src/LymCsharp.Units/Quantity.cs
+index ec77e39..c775a14 100644
+--- a/dotnet/src/LymCsharp.Units/Quantity.cs
++++ b/dotnet/src/LymCsharp.Units/Quantity.cs
+@@ -50,6 +50,11 @@ public readonly record struct Quantity(double Value, IUnit Unit)
+         return new Quantity(target.FromBase(Unit.ToBase(Value)), target);
+     }
+ 
++    /// <summary>
++    /// Returns the value of the quantity expressed in the target unit, which must measure the same dimension.
++    /// </summary>
++    public double ValueIn(IUnit target) => ConvertTo(target).Value;
++
+     public override string ToString() => $"{Value:0.###} {Unit.Symbol}";
+ 
+     /// <summary>
+diff --git a/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs b/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
+index 6381f0e..47c7630 100644
+--- a/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
++++ b/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
+@@ -10,9 +10,13 @@ public class QuantityTests
+     [TestCase(0.0, 0.0)]
+     public void BarToKilopascal(double bar, double expectedKpa)
+     {
+-        var result = new Quantity(bar, UnitCatalog.Bar).ConvertTo(UnitCatalog.Kilopascal);
++        var quantity = new Quantity(bar, UnitCatalog.Bar);
+ 
+-        Assert.That(result.Value, Is.EqualTo(expectedKpa).Within(1e-9));
++        Assert.Multiple(() =>
++        {
++            Assert.That(quantity.ConvertTo(UnitCatalog.Kilopascal).Value, Is.EqualTo(expectedKpa).Within(1e-9));
++            Assert.That(quantity.ValueIn(UnitCatalog.Kilopascal), Is.EqualTo(expectedKpa).Within(1e-9));
++        });
+     }
+ 
+     [Test]
+@@ -52,7 +56,11 @@ public class QuantityTests
+     {
+         var quantity = new Quantity(1.0, UnitCatalog.Bar);
+ 
+-        Assert.Throws<InvalidOperationException>(() => quantity.ConvertTo(UnitCatalog.Metre));
++        Assert.Multiple(() =>
++        {
++            Assert.Throws<InvalidOperationException>(() => quantity.ConvertTo(UnitCatalog.Metre));
++            Assert.Throws<InvalidOperationException>(() => quantity.ValueIn(UnitCatalog.Metre));
++        });
+     }
+ 
+     [Test]
