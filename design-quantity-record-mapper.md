@@ -1,6 +1,6 @@
 # Map a Quantity to a flat record
 
-`quantity-record-mapper` · Task · enhancement · starting · Seed-IDE
+`quantity-record-mapper` · Task · enhancement · starting · Open-IDE
 
 A `Quantity` holds its unit as an object, which does not serialise. Add a flat record of it and a mapper generated at build time.
 
