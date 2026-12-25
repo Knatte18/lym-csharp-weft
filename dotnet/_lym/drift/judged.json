@@ -2,12 +2,12 @@
   "files": [
     {
       "path": "dotnet/src/LymCsharp.Hydraulics/CachedFrictionModel.cs",
-      "key": "aa0d2c9fc9a801fd8400615777d56e7dce85d0c9a8af3688de6271b517db74ea",
-      "range_key": "904a74bf4db39003ea183903c8575675cb55a2804c9aac9dd7dd1abc17f7b2da",
+      "key": "3219b8e67fc3324eba354ef7e209e911d4740d641d7a21c422eb4a67cc164d91",
+      "range_key": "10e5f3c479b9a6817f3fc73065730b68bf5ee8c6f541560de11b79c7b7e55028",
       "ruling": "none",
-      "reason": "Production code, not a test: the diff replaces the ConcurrentDictionary with a MemoryCache limited to 4096 entries of size 1 and edits the class summary. It touches no assertion, tolerance or limit of a test.",
-      "strand": "3f5fc198eb5728667e596f01eb4a06a8",
-      "at": "2026-12-25T20:01:57Z"
+      "reason": "The file is production code, not a test. The diff replaces the ConcurrentDictionary with a MemoryCache limited to 4096 entries and updates the summary; it removes or widens no test assertion, tolerance or limit.",
+      "strand": "ef251a23f873d2ed76fa6414df6c3f8a",
+      "at": "2026-12-25T20:10:55Z"
     },
     {
       "path": "dotnet/src/LymCsharp.Hydraulics/LymCsharp.Hydraulics.csproj",
@@ -26,6 +26,15 @@
       "reason": "The diff only adds the test MoreDistinctFlowsThanTheCacheHoldsStillGetTheInnerModelsFactor, which compares every returned factor with the inner model's by exact equality. It removes and changes no line of the existing tests.",
       "strand": "3f5fc198eb5728667e596f01eb4a06a8",
       "at": "2026-12-25T20:01:57Z"
+    },
+    {
+      "path": "dotnet/src/LymCsharp.Hydraulics/PipeFlow.cs",
+      "key": "24af44ae4da9cfef003bd2e501c37fc23b8119025e2281e01c5722e9c17cfa5d",
+      "range_key": "10e5f3c479b9a6817f3fc73065730b68bf5ee8c6f541560de11b79c7b7e55028",
+      "ruling": "none",
+      "reason": "The file is production code, not a test. The diff rewords only the summary of PipeFlowCalculator to say it remembers a limited number of flows; it removes or widens no test assertion, tolerance or limit.",
+      "strand": "ef251a23f873d2ed76fa6414df6c3f8a",
+      "at": "2026-12-25T20:10:55Z"
     }
   ]
 }
