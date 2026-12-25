@@ -2,30 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "id": 1,
-      "handle": "T2",
-      "slug": "rename-pipe-flow-result",
-      "title": "Rename PipeFlowResult to PipeFlowSolution",
-      "kind": "task",
-      "labels": [
-        "enhancement"
-      ],
-      "issues": [],
-      "depends_on": [],
-      "touches": [
-        "dotnet/src/LymCsharp.Hydraulics/PipeFlow.cs",
-        "dotnet/src/LymCsharp.Reporting/ResultFormatter.cs",
-        "dotnet/tests/LymCsharp.Hydraulics.Tests/ResultFormatterTests.cs"
-      ],
-      "isolated": false,
-      "brief": "Rename the public type across the projects of the solution",
-      "body": "Rename the public record `PipeFlowResult` to `PipeFlowSolution` everywhere in the solution. No behaviour changes and no alias stays.",
-      "status": "done",
-      "created": "2026-12-25T18:33:12Z",
-      "revised": "2026-12-25T18:33:12Z",
-      "released": "2026-12-25T18:33:20Z"
-    },
-    {
       "id": 2,
       "handle": "T3",
       "slug": "slow-units-test-project",
