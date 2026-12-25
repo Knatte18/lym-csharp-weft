@@ -1,6 +1,98 @@
 {
   "version": 1,
-  "entries": [],
+  "entries": [
+    {
+      "id": 0,
+      "handle": "T1",
+      "slug": "quantity-value-in",
+      "title": "Add Quantity.ValueIn and use it in Pipe.From",
+      "kind": "task",
+      "labels": [
+        "enhancement"
+      ],
+      "issues": [],
+      "depends_on": [],
+      "touches": [
+        "dotnet/src/LymCsharp.Units/Quantity.cs",
+        "dotnet/src/LymCsharp.Hydraulics/Pipe.cs",
+        "dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs"
+      ],
+      "isolated": false,
+      "brief": "A method that returns a quantity value in a given unit, used by the hydraulics project",
+      "body": "Add `double Quantity.ValueIn(IUnit target)` to `LymCsharp.Units`: the value of the quantity in `target`, with the same dimension check as `ConvertTo`.\n\nUse it in `Pipe.From` in `LymCsharp.Hydraulics`, which today reads `ConvertTo(...).Value` three times.",
+      "status": "draft",
+      "created": "2026-12-25T18:33:12Z",
+      "revised": "2026-12-25T18:33:12Z"
+    },
+    {
+      "id": 1,
+      "handle": "T2",
+      "slug": "rename-pipe-flow-result",
+      "title": "Rename PipeFlowResult to PipeFlowSolution",
+      "kind": "task",
+      "labels": [
+        "enhancement"
+      ],
+      "issues": [],
+      "depends_on": [],
+      "touches": [
+        "dotnet/src/LymCsharp.Hydraulics/PipeFlow.cs",
+        "dotnet/src/LymCsharp.Reporting/ResultFormatter.cs",
+        "dotnet/tests/LymCsharp.Hydraulics.Tests/ResultFormatterTests.cs"
+      ],
+      "isolated": false,
+      "brief": "Rename the public type across the projects of the solution",
+      "body": "Rename the public record `PipeFlowResult` to `PipeFlowSolution` everywhere in the solution. No behaviour changes and no alias stays.",
+      "status": "draft",
+      "created": "2026-12-25T18:33:12Z",
+      "revised": "2026-12-25T18:33:12Z"
+    },
+    {
+      "id": 2,
+      "handle": "T3",
+      "slug": "slow-units-test-project",
+      "title": "Move the slow units test into its own test project",
+      "kind": "task",
+      "labels": [
+        "enhancement"
+      ],
+      "issues": [],
+      "depends_on": [],
+      "touches": [
+        "dotnet/tests/LymCsharp.Units.SlowTests",
+        "dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs",
+        "dotnet/LymCsharp.sln"
+      ],
+      "isolated": false,
+      "brief": "A new NUnit project holds the slow round-trip test",
+      "body": "Add the test project `dotnet/tests/LymCsharp.Units.SlowTests` to `LymCsharp.sln`, with the same NUnit package references and versions as the other test projects.\n\nMove `EveryUnitRoundTripsAcrossManyValues` from `UnitRegistryTests.cs` into it, keeping its `Slow` category.",
+      "status": "draft",
+      "created": "2026-12-25T18:33:12Z",
+      "revised": "2026-12-25T18:33:12Z"
+    },
+    {
+      "id": 3,
+      "handle": "T4",
+      "slug": "add-cubic-metre-per-hour",
+      "title": "Add the flow unit m3/h",
+      "kind": "task",
+      "labels": [
+        "enhancement"
+      ],
+      "issues": [],
+      "depends_on": [],
+      "touches": [
+        "dotnet/src/LymCsharp.Units/UnitCatalog.cs",
+        "dotnet/tests/LymCsharp.Units.Tests"
+      ],
+      "isolated": false,
+      "brief": "Pipe flow is often quoted in cubic metres per hour",
+      "body": "Add `CubicMetrePerHour`, symbol `m3/h`, to `UnitCatalog` so that `UnitRegistry` finds it.",
+      "status": "draft",
+      "created": "2026-12-25T18:33:12Z",
+      "revised": "2026-12-25T18:33:12Z"
+    }
+  ],
   "prime_owner": "neve",
   "machines": {
     "14834fdb4adf6d09b6ec812ed05eb818": {
