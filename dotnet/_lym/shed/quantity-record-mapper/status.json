@@ -1,11 +1,11 @@
 {
-  "current_producer": "Drift-Recheck",
+  "current_producer": "Describe",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Drift-Recheck",
-    "last": "Code-Bouncer → done",
+    "now": "Describe",
+    "last": "Drift-Recheck → done",
     "wait": ""
   },
   "history": [
@@ -138,6 +138,13 @@
       "output": "/home/knatte/Code/lym-csharp-LYMHUB/quantity-record-mapper/dotnet/_lym/reviews/code/round-1-bouncer-ledger.md",
       "at": "2026-12-25T20:09:58Z",
       "started_at": "2026-12-25T20:09:45Z"
+    },
+    {
+      "producer": "Drift-Recheck",
+      "outcome": "done",
+      "output": "",
+      "at": "2026-12-25T20:09:59Z",
+      "started_at": "2026-12-25T20:09:59Z"
     }
   ],
   "product": {
