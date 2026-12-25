@@ -1,1 +1,58 @@
-{}
+{
+  "files": [
+    {
+      "path": "README.md",
+      "key": "3fd0f71d14a2b279a48e768b6642efb90ac640e340f1f1ebdf957bd4e9d71b59",
+      "range_key": "30c95a8679b15bf13800e88fe34f2bfb665e0365f2ac611237c502bc740a7809",
+      "ruling": "none",
+      "reason": "The diff adds two lines of documentation on package versions and lock files, and touches no test.",
+      "strand": "030cfdf6606a75714904892cc09bcae6",
+      "at": "2026-12-25T20:03:26Z"
+    },
+    {
+      "path": "dotnet/Directory.Build.props",
+      "key": "45aaf36005caff3cbc6b2009b4e2839e623ea5d5128e00882bf308511eae0591",
+      "range_key": "30c95a8679b15bf13800e88fe34f2bfb665e0365f2ac611237c502bc740a7809",
+      "ruling": "none",
+      "reason": "The diff adds only the RestorePackagesWithLockFile property, which holds no assertion, tolerance or limit.",
+      "strand": "030cfdf6606a75714904892cc09bcae6",
+      "at": "2026-12-25T20:03:26Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Hydraulics.Tests/LymCsharp.Hydraulics.Tests.csproj",
+      "key": "39b3df1ab692d4ce7c933d05f5fcafdd01d623e2ee1b26c3b7f8ce1b39bf1180",
+      "range_key": "30c95a8679b15bf13800e88fe34f2bfb665e0365f2ac611237c502bc740a7809",
+      "ruling": "none",
+      "reason": "The diff only drops the Version attribute from three package references; IsTestProject and the references stay, and no assertion, tolerance or limit changes.",
+      "strand": "030cfdf6606a75714904892cc09bcae6",
+      "at": "2026-12-25T20:03:26Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Regression.Tests/LymCsharp.Regression.Tests.csproj",
+      "key": "f6346797cc8aa91a0f08999639374b8e57556c9e8cb9db7eae138fa6f7aab339",
+      "range_key": "30c95a8679b15bf13800e88fe34f2bfb665e0365f2ac611237c502bc740a7809",
+      "ruling": "none",
+      "reason": "The diff only drops the Version attribute from three package references; IsTestProject and the references stay, and no assertion, tolerance or limit changes.",
+      "strand": "030cfdf6606a75714904892cc09bcae6",
+      "at": "2026-12-25T20:03:26Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Units.SlowTests/LymCsharp.Units.SlowTests.csproj",
+      "key": "1a79598f12f1dccf0d3e6b84ab023a05d32f83cdd4d4fb70237e4076cd791e55",
+      "range_key": "30c95a8679b15bf13800e88fe34f2bfb665e0365f2ac611237c502bc740a7809",
+      "ruling": "none",
+      "reason": "The diff only drops the Version attribute from three package references; IsTestProject and the references stay, and no assertion, tolerance or limit changes.",
+      "strand": "030cfdf6606a75714904892cc09bcae6",
+      "at": "2026-12-25T20:03:26Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Units.Tests/LymCsharp.Units.Tests.csproj",
+      "key": "25ae1e58e1b3fe9b50d95431fbfcf77516ff50fbce25a46c5ba4817d2a6fc5bb",
+      "range_key": "30c95a8679b15bf13800e88fe34f2bfb665e0365f2ac611237c502bc740a7809",
+      "ruling": "none",
+      "reason": "The diff only drops the Version attribute from three package references; IsTestProject and the references stay, and no assertion, tolerance or limit changes.",
+      "strand": "030cfdf6606a75714904892cc09bcae6",
+      "at": "2026-12-25T20:03:26Z"
+    }
+  ]
+}
