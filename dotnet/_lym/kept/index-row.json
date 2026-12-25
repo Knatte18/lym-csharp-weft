@@ -1,0 +1,19 @@
+{
+  "slug": "quantity-value-in",
+  "handle": "T1",
+  "title": "Add Quantity.ValueIn and use it in Pipe.From",
+  "recipe": "darn",
+  "parent_branch": "main",
+  "landing_commit": "85ec39cf239144cf1e0a2c2e691981831e557c9a",
+  "landing_time": "2026-12-25T18:39:06Z",
+  "drift_verdict": "passed",
+  "kept_records": [
+    "_lym/discussion/decision-record.md",
+    "_lym/reviews",
+    "_lym/landing",
+    "_lym/drift",
+    "_lym/kept/asks",
+    "_lym/kept/landing.json",
+    "_lym/kept/index-row.json"
+  ]
+}
