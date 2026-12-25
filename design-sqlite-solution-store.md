@@ -1,6 +1,6 @@
 # Store pipe flow results in SQLite
 
-`sqlite-solution-store` · Task · enhancement · running · Drift-Recheck
+`sqlite-solution-store` · Task · enhancement · running · Describe
 
 Pipe flow results can be printed but not kept. Add a small store that saves them in an SQLite database.
 
