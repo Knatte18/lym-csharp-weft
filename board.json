@@ -2,30 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "id": 0,
-      "handle": "T1",
-      "slug": "quantity-value-in",
-      "title": "Add Quantity.ValueIn and use it in Pipe.From",
-      "kind": "task",
-      "labels": [
-        "enhancement"
-      ],
-      "issues": [],
-      "depends_on": [],
-      "touches": [
-        "dotnet/src/LymCsharp.Units/Quantity.cs",
-        "dotnet/src/LymCsharp.Hydraulics/Pipe.cs",
-        "dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs"
-      ],
-      "isolated": false,
-      "brief": "A method that returns a quantity value in a given unit, used by the hydraulics project",
-      "body": "Add `double Quantity.ValueIn(IUnit target)` to `LymCsharp.Units`: the value of the quantity in `target`, with the same dimension check as `ConvertTo`.\n\nUse it in `Pipe.From` in `LymCsharp.Hydraulics`, which today reads `ConvertTo(...).Value` three times.",
-      "status": "done",
-      "created": "2026-12-25T18:33:12Z",
-      "revised": "2026-12-25T18:33:12Z",
-      "released": "2026-12-25T18:33:20Z"
-    },
-    {
       "id": 1,
       "handle": "T2",
       "slug": "rename-pipe-flow-result",
