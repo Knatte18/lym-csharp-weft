@@ -1,6 +1,6 @@
 # Move the slow units test into its own test project
 
-`slow-units-test-project` · Task · enhancement · starting · Seed-IDE
+`slow-units-test-project` · Task · enhancement · starting · Open-IDE
 
 Add the test project `dotnet/tests/LymCsharp.Units.SlowTests` to `LymCsharp.sln`, with the same NUnit package references and versions as the other test projects.
 
