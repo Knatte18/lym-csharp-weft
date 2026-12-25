@@ -1,12 +1,12 @@
 {
   "current_producer": "Finalize",
-  "state": "running",
-  "error": "",
+  "state": "blocked",
+  "error": "the task worktree could not be put back on its branch from the chain commit 9212a55693fe785aeef7ab05cb32c79980454ca7: fabricengine: /home/knatte/Code/lym-csharp-LYMHUB/central-package-versions has uncommitted changes, so nothing is checked out: dotnet/src/LymCsharp.Hydraulics/packages.lock.json, dotnet/src/LymCsharp.Regression/packages.lock.json, dotnet/src/LymCsharp.Reporting/packages.lock.json, dotnet/tests/LymCsharp.Hydraulics.Tests/packages.lock.json, dotnet/tests/LymCsharp.Regression.Tests/packages.lock.json; dirty paths: \"dotnet/src/LymCsharp.Hydraulics/packages.lock.json\", \"dotnet/src/LymCsharp.Regression/packages.lock.json\", \"dotnet/src/LymCsharp.Reporting/packages.lock.json\", \"dotnet/tests/LymCsharp.Hydraulics.Tests/packages.lock.json\", \"dotnet/tests/LymCsharp.Regression.Tests/packages.lock.json\"; way forward: clean them in the task worktree, then `lym loom resume`",
   "pause_requested": false,
   "activity": {
     "now": "Finalize",
-    "last": "PR-Review → done",
-    "wait": ""
+    "last": "Finalize → stuck",
+    "wait": "the task worktree could not be put back on its branch from the chain commit 9212a55693fe785aeef7ab05cb32c79980454ca7: fabricengine: /home/knatte/Code/lym-csharp-LYMHUB/central-package-versions has uncommitted changes, so nothing is checked out: dotnet/src/LymCsharp.Hydraulics/packages.lock.json, dotnet/src/LymCsharp.Regression/packages.lock.json, dotnet/src/LymCsharp.Reporting/packages.lock.json, dotnet/tests/LymCsharp.Hydraulics.Tests/packages.lock.json, dotnet/tests/LymCsharp.Regression.Tests/packages.lock.json; dirty paths: \"dotnet/src/LymCsharp.Hydraulics/packages.lock.json\", \"dotnet/src/LymCsharp.Regression/packages.lock.json\", \"dotnet/src/LymCsharp.Reporting/packages.lock.json\", \"dotnet/tests/LymCsharp.Hydraulics.Tests/packages.lock.json\", \"dotnet/tests/LymCsharp.Regression.Tests/packages.lock.json\"; way forward: clean them in the task worktree, then `lym loom resume`"
   },
   "history": [
     {
@@ -207,6 +207,14 @@
       "output": "",
       "at": "2026-12-25T20:12:25Z",
       "started_at": "2026-12-25T20:12:25Z"
+    },
+    {
+      "producer": "Finalize",
+      "outcome": "stuck",
+      "output": "",
+      "at": "2026-12-25T20:14:02Z",
+      "started_at": "2026-12-25T20:12:26Z",
+      "budget_exempt": true
     }
   ],
   "product": {
