@@ -289,3 +289,4 @@
 {"time":"2026-12-25T19:58:03.718041087Z","id":"7c43167aef22ee4a","machine":"neve","actor":"cs:DOBBY","slug":"bounded-friction-cache","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-25T19:58:03.978102053Z","id":"5d6808cf145831f9","machine":"neve","actor":"cs:DOBBY","slug":"sqlite-solution-store","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-25T19:58:04.287165642Z","id":"30d2b58a602cb96e","machine":"neve","actor":"cs:DOBBY","slug":"quantity-record-mapper","kind":"run-start","what":"started the run's first pass","why":""}
+{"time":"2026-12-25T19:58:04.482288759Z","id":"e3a18760e8f2bd81","machine":"neve","actor":"cs:DOBBY","slug":"central-package-versions","kind":"run-start","what":"started the run's first pass","why":""}
