@@ -31,7 +31,7 @@ Owner `neve`
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add Quantity.ValueIn and use it in Pipe.From**<br>• A method that returns a quantity value in a given unit, used by the hydraulics project | [`quantity-value-in`](design-quantity-value-in.md) | darn | starting · Seed-Child | neve |  | 0m<br>0m |  |
+| T1 | **Add Quantity.ValueIn and use it in Pipe.From**<br>• A method that returns a quantity value in a given unit, used by the hydraulics project | [`quantity-value-in`](design-quantity-value-in.md) | darn | starting · Open-Window | neve |  | 0m<br>0m |  |
 
 ### Ready (3)
 
