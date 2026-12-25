@@ -1,6 +1,6 @@
 # Bound the friction factor cache
 
-`bounded-friction-cache` · Task · enhancement · starting · Open-IDE
+`bounded-friction-cache` · Task · enhancement · running · Preflight
 
 `CachedFrictionModel` keeps every factor it has computed and never evicts one, so a long sweep over many flows grows without bound.
 
