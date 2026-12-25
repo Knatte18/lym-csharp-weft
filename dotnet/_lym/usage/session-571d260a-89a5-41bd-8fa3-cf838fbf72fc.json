@@ -1,0 +1,14 @@
+{
+  "session_id": "571d260a-89a5-41bd-8fa3-cf838fbf72fc",
+  "row": "Drift-Verify",
+  "role": "drift-judge",
+  "model": "claude-opus-5-6",
+  "engine": "claude",
+  "input_tokens": 26,
+  "cache_write_tokens": 21313,
+  "cache_read_tokens": 235618,
+  "output_tokens": 2287,
+  "cost_usd": 0.1995326,
+  "started": "2026-12-25T18:36:53Z",
+  "ended": "2026-12-25T18:37:43Z"
+}
