@@ -5,6 +5,7 @@ It is rendered from `_lym/events/hub-events.jsonl` on every change of the record
 
 ## central-package-versions
 
+- 12-25 20:14 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-25 20:11 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-25 20:03 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-25 19:58 run-start by cs:DOBBY: started the run's first pass
