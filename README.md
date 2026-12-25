@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-25 18:33 UTC; every age below is as of then.
+Rendered 2026-12-25 18:34 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -31,7 +31,7 @@ Owner `neve`
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Add Quantity.ValueIn and use it in Pipe.From**<br>• A method that returns a quantity value in a given unit, used by the hydraulics project | [`quantity-value-in`](design-quantity-value-in.md) | darn | Drift-Await | neve |  | 0m<br>0m |  |
+| T1 | **Add Quantity.ValueIn and use it in Pipe.From**<br>• A method that returns a quantity value in a given unit, used by the hydraulics project | [`quantity-value-in`](design-quantity-value-in.md) | darn | Drift-Expect | neve |  | 0m<br>0m |  |
 
 ### Ready (3)
 
