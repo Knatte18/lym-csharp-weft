@@ -15,7 +15,7 @@
      There are no {{if}}/{{range}} conditionals in this file:
      a required marker inside a conditional branch would render silently blank when present-but-empty
      (see internal/stencil/stencil.go).
-lym-stencil: sha256=35039e92c60d6bb9c9bbb3b45ec69acd8f9c0cc40f408ee0b228cc1def40939e build=87eb9563362cc73a3dba6f3a49bb749524ea0b28 time=2026-12-14T19:38:05Z -->
+lym-stencil: sha256=0a7f5d90b6780a0a8dd675a058e04e46cd6a58cc1803ad6ca0690b558b798970 build=eee484f0cee9919263916c1ef68ac8ad15643c42 time=2026-12-24T12:35:41Z -->
 
 ## Cluster rules
 
@@ -59,6 +59,5 @@ a section without that heading has none of them.
 - In an incremental round, raise a new finding only at `BLOCKING`, and only on a changed hunk.
   Locate a regression a fix caused in an untouched file at the changed line that causes it, and name the broken site in its `summary`.
   A card that an added entry marked as amending the plan names may be located whether or not the changes file lists it.
-  A finding raising the plan executor's halt reason, when the section above quotes one, carries `origin: webster` and may sit outside the changed files.
 - In a hardener round, raise each fault you drove at the severity it has and at the site that fixes it, whether or not the changes file lists it,
   and move a carried finding to any file.

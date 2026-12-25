@@ -4,7 +4,7 @@
      It is a marker VALUE, never a template: its only markers are the ones ReadRubric fills.
      ReadRubric fills gate_tiers from the hub's gate.yaml tiers and gate lists, or with none.
      internal/stencil's StripLeadingComment removes this leading comment before either consumer sees it.
-lym-stencil: sha256=35507607fdbfb64ecac732bafe4bab2e8ec3c6df24f54e9c1369e485f06147b0 build=ee855466727454189d0bdca911ba1ac9c4546f6d time=2026-12-19T15:38:25Z -->
+lym-stencil: sha256=ef09f4fb07abe860eb306bb9d59941bef824c3c105ef76fb09748452177c316d build=eee484f0cee9919263916c1ef68ac8ad15643c42 time=2026-12-24T12:35:41Z -->
 
 # Plan-Review rubric
 
@@ -14,7 +14,7 @@ they are out of scope, and a finding raised against one is never legitimate.
 
 The format contract, and the Card model it implements, are both `{{.specs_dir}}/loom/loom-plan-spec.md`, and `{{.specs_dir}}/loom/loom-plan-checks-spec.md` lists the contract's validation checks.
 This rubric points at them and restates neither.
-The mechanical checks over that contract are already enforced by this round's own gate over this round's own output — every check but `plan-unapproved` and `delete-target-gone` — while `plan-unapproved` is enforced at no row at all, resting on the review segment's own approve seam failing loudly if ever wired nil, and `delete-target-gone` fires only at Webster's dispatch, after this round.
+The mechanical checks over that contract are already enforced by this round's own gate over this round's own output — every check but `plan-unapproved` and `delete-target-gone` — while `plan-unapproved` is enforced at no row at all, resting on the review segment's own approve seam failing loudly if ever wired nil, and `delete-target-gone` fires only at Weaver's dispatch, after this round.
 
 `Plan-Review` is the LLM producer, not the mechanical one — over-flagging is a judgment failure mode a mechanical producer, which has only checks and never judgment, cannot exhibit.
 Sitting behind a mechanical gate over this round's own output makes this gate's over-flagging surface larger than that of a gate with no validator ahead of it, not smaller.
@@ -25,9 +25,9 @@ It appears in neither the artifact list nor the answer key, and it must not be r
 
 ## Write surface
 
-{{.webster_record}}
+{{.run_record}}
 
-`none` means webster has begun no batch, and no card is frozen.
+`none` means Weaver has begun no batch, and no card is frozen.
 Otherwise a done card is frozen: a fix never edits its file.
 `00-overview.md` outside its Card Index is frozen too, since it carries the plan's integration verify: a fix edits only its Card Index, and the gate refuses any other edit to it.
 On a run with no recorded overview frame and no baseline copy to take it from, the gate refuses every edit to `00-overview.md`, so a card-set change there needs a fresh run.
@@ -40,7 +40,7 @@ Do not flag any of the following as a finding:
 
 - **Anything this round's own gate already checks.**
   Every check ID `{{.specs_dir}}/loom/loom-plan-checks-spec.md` lists is enforced deterministically by this round's own gate over this round's own output, except `plan-unapproved`, which is enforced at no row at all, resting on the review segment's own approve seam failing loudly if ever wired nil, and `delete-target-gone`.
-  `delete-target-gone` fires only at Webster's dispatch, after this round, so no plan this round reviews can carry it.
+  `delete-target-gone` fires only at Weaver's dispatch, after this round, so no plan this round reviews can carry it.
   Re-deriving any of them here is duplicated work whose only possible outcome is disagreement with the gate.
 - **A missing `Produces` field, or an incomplete `Uses` list read as a dependency list.**
   Dependency edges are derived from a card's `Uses` intersected against every other card's target list, and declared by its `**After:**` field.
@@ -167,7 +167,7 @@ The rule narrows only which fix shapes a reviewer proposes; no defect becomes un
 Before writing a finding whose `fix` adds, drops, moves or pairs targets, or changes a verify command, the agent writing the review file checks the fixes against the plan gate with `lym loom validate-plan --overlay`, which checks proposed plan file contents in memory and writes no file.
 `lym loom validate-plan --help` shows the stdin format; this rubric does not restate it.
 It first runs `validate-plan --overlay` with `{}` as a baseline, never the flag-less run, so that no run writes a file.
-It then runs it once with every such fix applied together, with its shell command's timeout raised to cover a type load, and proposes no fix whose run reports a blocking finding the baseline does not.
+It then runs it once with every such fix applied together, with its shell command's timeout at 10 minutes to cover a wait for a gate slot and a type load, and proposes no fix whose run reports a blocking finding the baseline does not.
 When the combined run reports a new blocking finding, it re-runs with each fix overlaid alone.
 A fix whose solo run reports a new blocking finding is withheld, and its defect is reported with the constraining check named, as above for a defect with no admissible fix.
 A new blocking finding of the combined run that no solo run reproduces is a joint conflict: the fixes that finding names by card are withheld, and their defects are reported together the same way.

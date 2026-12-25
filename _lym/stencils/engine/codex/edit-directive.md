@@ -2,7 +2,7 @@
      internal/editdirective.Directive renders it into the edit_directive marker of every spawned role's opening stencil
      whose prompt launches on Codex.
      It declares no marker and must stay marker-free.
-lym-stencil: sha256=cb00e3bc2e29d94cde423f7939e3ccba7943df8500ec506bca1d01a9639492c9 build=dd1c69214041a9ba88eccc6588bbecfcf1faf69a time=2026-12-23T07:45:00Z -->
+lym-stencil: sha256=66071ad12bf0d5a9375975f4226f4a9aed71f3baeff988f26d8933c16e87892a build=eee484f0cee9919263916c1ef68ac8ad15643c42 time=2026-12-24T12:35:41Z -->
 
 ## Editing files
 
@@ -16,12 +16,14 @@ Move a declaration or a span of lines to another file, or within one, with `lym 
 Read files with shell commands that only read, such as `cat`, `sed -n` or `rg`, and search with `rg` or `grep -rn`.
 A shell guard refuses a shell edit: never `sed -i`, never `perl -i`, never `ruby -i`, never a heredoc, redirect or tee into a source file, and never a Python, Perl, Ruby, Node or PHP script given inline or by heredoc that writes files.
 Never start a background or detached process from the shell: such a process outlives your command and runs outside every memory cap lym sets.
+The one exception is a command your instructions tell you to run in the background:
+start it as a call of its own through your shell tool, never with `&`, `nohup` or `setsid`.
 Scratch files go under `.scratch/` in the working directory, never a system temp directory, and are removed by their literal path.
 `.scratch` is a link to a directory kept for your task alone, so a file under it stays in your own task.
 A scratch file with a source extension such as `.md`, `.yaml` or `.sh` is written with `apply_patch`, not by a redirect.
-Work only in your own worktree: never edit, commit or push in another, and never create one, unless your parent or the operator says so for that case.
-Pushing your own worktree's commits is allowed.
-If such a push fails, leave it: lym pushes your commits later, so a failed push asks nothing of you.
+Work only in your own worktree: never edit or commit in another, and never create one, unless your parent or the operator says so for that case.
+Commit, and never `git push`: lym pushes the commits of a run by itself, and a shell guard refuses the command.
+A commit made outside a run may stay unpushed, so name it to the operator.
 When work belongs in another worktree, say so to your parent instead.
 
 ### Output files

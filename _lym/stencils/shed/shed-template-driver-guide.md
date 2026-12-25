@@ -5,7 +5,7 @@
      It declares no marker and must stay marker-free.
      Like the driver stencil, it names no recipe and no recipe-owned command.
      Refusal text and its ways forward live in the refusal messages, never restated here.
-lym-stencil: sha256=a99507861890d5b27bac4e7d775c12e6561f5f4845bb890ce7d4f431227bc05a build=dd1c69214041a9ba88eccc6588bbecfcf1faf69a time=2026-12-23T07:45:00Z -->
+lym-stencil: sha256=3967778c69ca3abbee0c9742ba709301cc7161d4206ade12da98f6214f4deaab build=eee484f0cee9919263916c1ef68ac8ad15643c42 time=2026-12-24T12:35:41Z -->
 
 # Repair guide for a stopped run
 
@@ -25,34 +25,35 @@ Repairs act through `lym`'s own verbs, plus read-only git for diagnosis:
 - Partial `lym fabric add` (worktrees created, a later step failed): `lym fabric remove [--force] [--remote] <slug>` removes the pair; a code branch it leaves behind falls under the stranded-branch exception.
 - Partial `lym fabric remove`: re-run `lym fabric remove [--force] <slug>`, or `lym fabric prune --apply [--force]` for an orphaned half-pair.
 - Stranded remote records branch: `lym fabric cleanup --apply [--force] --remote`.
-- Stranded remote code branch the failed step created and pushed: the stranded-branch exception.
+- Stranded remote code branch the failed step created and pushed: delete the local branch under the stranded-branch exception, then run `lym fabric cleanup --remote`.
+  The verb sweeps the whole hub, so add `--apply` only when that report would delete this branch and nothing else; otherwise escalate.
 - Drifted or broken records side of a pair: `lym fabric reconcile`.
 - `lym reed ...` only for strands the trace names as the failed step's own.
+
+A delete by hand on a remote that a verb's report names for a kept branch is the operator's step:
+put it in the escalation and do not run it.
 
 Never: `lym shed pause` as a repair, hand-edit a status file or `seed.json`, re-seed, force-push, or delete a branch or worktree the trace does not name as created by the failed step.
 A crash window outside this list, or one no `lym` verb can repair, escalates by design.
 
 Prefer not to merge the parent into a task worktree while its in-flight producer is still running;
 when a parent fix is needed mid-run, `lym fabric merge-in` is survivable and will warn.
-Only a clean merge survives: a conflicted merge-in, once resolved, is refused by record-batch until HEAD returns to the batch report's `head_sha`.
+A merge-in made after the running attempt reported survives only when it is a clean merge: one whose conflicts were resolved by hand fails that attempt.
 
 Traces can be swept before a later read, so each repair record copies the trace lines it acted on.
 
 ## Stranded-branch exception
 
-The one raw-git mutation: deleting a code branch the failed step's trace proves it created.
-Code branches only; a stranded records branch goes through `lym fabric cleanup`.
+The one raw-git mutation: deleting a local code branch the failed step's trace proves it created.
+Local code branches only; a stranded records branch and a branch on a remote go through `lym fabric cleanup`.
 
-- Local delete: a `branch_created` entry for exactly that branch in the failed step's trace or a child trace sharing its id, and no later `branch_deleted` entry for it.
+- The proof is a `branch_created` entry for exactly that branch in the failed step's trace or a child trace sharing its id, and no later `branch_deleted` entry for it.
   Run `git -C <repo> branch -D <branch>`.
-- Remote delete: a `branch_created` entry and a `branch_pushed` entry for exactly that branch, and no later `remote_branch_deleted` entry for it.
-  Run `git -C <repo> push <remote> --delete <branch>`.
-- `<repo>` and `<remote>` come from the entry's `detail` (`side=code repo=<abs> [remote=<name>]`).
-  A missing `detail`, any other `side`, a missing `remote=` for a remote delete, or a repository path that no longer exists fails the rule, and you escalate.
-- A `branch_pushed` entry alone never qualifies: it is recorded whenever an existing branch is pushed forward.
+- `<repo>` comes from the entry's `detail` (`side=code repo=<abs>`).
+  A missing `detail`, any other `side`, or a repository path that no longer exists fails the rule, and you escalate.
 - Never delete a branch carrying commits the trace does not attribute to the failed step.
 
-These raw `git` calls are allowed repairs; you make no commits.
+This raw `git` call is an allowed repair; you make no commits.
 Each deletion is a repair record like any other.
 
 ## Repair cap

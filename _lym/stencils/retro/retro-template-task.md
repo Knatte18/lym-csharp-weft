@@ -1,4 +1,4 @@
-<!-- lym-stencil: sha256=89c98f10be0113ee8234aa148ae73e260e1dd30ce00258ffbafd33200c388b43 build=3e7c123d1d1c5e5246772e0a8c96bc57d81df7c6 time=2026-12-03T15:33:24Z -->
+<!-- lym-stencil: sha256=76385a8995d6d0c167f660e9ebae6d9fe1cde653c027de72a3460449b97ec1da build=eee484f0cee9919263916c1ef68ac8ad15643c42 time=2026-12-24T12:35:41Z -->
 
 ## Goal
 
@@ -22,10 +22,8 @@ Run each of these once from the repository root, before you read anything else:
   Its header names each table and column.
 - `tools/tokencount/tokencount.sh -out {{.report_dir}}/tokencount.md {{.run_slugs}}`
   writes each run's cost per segment and part.
-- `tools/forkaudit/forkaudit.sh --runs {{.run_list}} --out {{.report_dir}}/forkaudit.md --work .scratch/forkaudit`
-  writes what the Webster implementer forks read; a run with no Webster fork matches none.
 
-Keep every file they write beside the report, and remove `.scratch/forkaudit` after.
+Keep every file they write beside the report.
 When a script fails, say so in the report with its error, and work from the figures the others gave.
 
 ## 2. The reading
@@ -34,8 +32,11 @@ Read what the figures point at, and nothing they do not.
 Read at most {{.read_cap}} moments in all.
 A moment is one span of at most 30 turns of one session's transcript,
 or one stencil, heddle passage or section of `CLAUDE.local.md` that a span showed an agent acting on.
-A session's transcript is `<session>.jsonl` under the run's directory in `~/.claude/projects`,
-and a fork's lies under `<session>/subagents/`; read a span with `jq`, never the whole file.
+A session's transcript is `<session>.jsonl` under the run's directory in `~/.claude/projects`
+or in a numbered account's `~/.claude-account<n>/projects`, and one run's sessions can be split over several of them;
+a fork's lies under `<session>/subagents/`.
+When several accounts hold a copy of one transcript, read the most recently written, which is the one `figures.md` counts.
+Read a span with `jq`, never the whole file.
 
 Answer each question for the runs, with the moment that shows the answer:
 
@@ -57,7 +58,7 @@ Route each proposal by the fault it fixes:
 - A new prompt sentence is the last resort: propose one only when no check, rubric line or deletion fits, and say why.
 
 Each proposal names the file it changes, the route, and the moment it traces to:
-the run's slug, the session's first eight characters and the turn.
+the run's slug, the session as `figures.md` names it and the turn.
 
 ## 4. The report
 
