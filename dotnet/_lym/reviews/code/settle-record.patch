@@ -1,0 +1,55 @@
+diff --git a/dotnet/src/LymCsharp.Units/UnitCatalog.cs b/dotnet/src/LymCsharp.Units/UnitCatalog.cs
+index 8c94104..a2afc0b 100644
+--- a/dotnet/src/LymCsharp.Units/UnitCatalog.cs
++++ b/dotnet/src/LymCsharp.Units/UnitCatalog.cs
+@@ -14,6 +14,7 @@ public static class UnitCatalog
+     public static readonly IUnit Inch = new LinearUnit("in", Dimension.Length, 0.0254);
+ 
+     public static readonly IUnit CubicMetrePerSecond = new LinearUnit("m3/s", Dimension.Flow, 1.0);
++    public static readonly IUnit CubicMetrePerHour = new LinearUnit("m3/h", Dimension.Flow, 1.0 / 3600.0);
+     public static readonly IUnit LitrePerSecond = new LinearUnit("l/s", Dimension.Flow, 0.001);
+     public static readonly IUnit LitrePerMinute = new LinearUnit("l/min", Dimension.Flow, 0.001 / 60.0);
+ 
+@@ -21,6 +22,6 @@ public static class UnitCatalog
+     [
+         Pascal, Kilopascal, Bar, Psi,
+         Metre, Millimetre, Foot, Inch,
+-        CubicMetrePerSecond, LitrePerSecond, LitrePerMinute,
++        CubicMetrePerSecond, CubicMetrePerHour, LitrePerSecond, LitrePerMinute,
+     ];
+ }
+diff --git a/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs b/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
+index 6381f0e..d88a48d 100644
+--- a/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
++++ b/dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs
+@@ -39,12 +39,13 @@ public class QuantityTests
+         Assert.That(result.Value, Is.EqualTo(0.254).Within(1e-12));
+     }
+ 
+-    [Test]
+-    public void LitrePerMinuteToLitrePerSecond()
++    [TestCase(60.0, "l/min", 1.0)]
++    [TestCase(36.0, "m3/h", 10.0)]
++    public void FlowToLitrePerSecond(double value, string symbol, double expectedLitresPerSecond)
+     {
+-        var result = new Quantity(60.0, UnitCatalog.LitrePerMinute).ConvertTo(UnitCatalog.LitrePerSecond);
++        var result = new Quantity(value, UnitRegistry.Find(symbol)).ConvertTo(UnitCatalog.LitrePerSecond);
+ 
+-        Assert.That(result.Value, Is.EqualTo(1.0).Within(1e-9));
++        Assert.That(result.Value, Is.EqualTo(expectedLitresPerSecond).Within(1e-9));
+     }
+ 
+     [Test]
+diff --git a/dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs b/dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs
+index b0e912c..5eb75dc 100644
+--- a/dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs
++++ b/dotnet/tests/LymCsharp.Units.Tests/UnitRegistryTests.cs
+@@ -28,7 +28,7 @@ public class UnitRegistryTests
+ 
+     [TestCase(Dimension.Pressure, 4)]
+     [TestCase(Dimension.Length, 4)]
+-    [TestCase(Dimension.Flow, 3)]
++    [TestCase(Dimension.Flow, 4)]
+     public void ListsUnitsPerDimension(Dimension dimension, int expectedCount)
+     {
+         Assert.That(UnitRegistry.For(dimension).Count(), Is.EqualTo(expectedCount));
