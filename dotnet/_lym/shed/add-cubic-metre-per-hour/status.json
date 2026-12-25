@@ -1,11 +1,11 @@
 {
-  "current_producer": "Darn-Write",
+  "current_producer": "Drift-Verify",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Darn-Write",
-    "last": "Drift-Expect → done",
+    "now": "Drift-Verify",
+    "last": "Darn-Write → done",
     "wait": ""
   },
   "history": [
@@ -43,6 +43,46 @@
       "output": "/home/knatte/Code/lym-csharp-LYMHUB/add-cubic-metre-per-hour/dotnet/_lym/drift/expected.yaml",
       "at": "2026-12-25T18:35:31Z",
       "started_at": "2026-12-25T18:35:16Z"
+    },
+    {
+      "producer": "Darn-Write",
+      "outcome": "done",
+      "output": "/home/knatte/Code/lym-csharp-LYMHUB/add-cubic-metre-per-hour/dotnet/_lym/landing/summary.md",
+      "at": "2026-12-25T18:36:34Z",
+      "started_at": "2026-12-25T18:35:31Z",
+      "gate_attempts": 0,
+      "gate_spans": [
+        {
+          "gate": "clean",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:11.074325397Z",
+          "end": "2026-12-25T18:36:11.076690228Z"
+        },
+        {
+          "gate": "verify",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:11.118533863Z",
+          "end": "2026-12-25T18:36:30.295951514Z"
+        },
+        {
+          "gate": "red-first",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:30.333231247Z",
+          "end": "2026-12-25T18:36:30.33401385Z"
+        },
+        {
+          "gate": "drift",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:30.377105228Z",
+          "end": "2026-12-25T18:36:32.573434978Z"
+        },
+        {
+          "gate": "description",
+          "kind": "gate",
+          "start": "2026-12-25T18:36:32.612556985Z",
+          "end": "2026-12-25T18:36:32.613033876Z"
+        }
+      ]
     }
   ],
   "product": {
