@@ -1,0 +1,19 @@
+{
+  "slug": "scrub-sentence-end",
+  "handle": "T2",
+  "title": "Scrubber leaves a number that ends a sentence unrounded",
+  "recipe": "darn",
+  "parent_branch": "main",
+  "landing_commit": "ff0ed4f39e019eb2d46c1a2876eae5ec2741bf86",
+  "landing_time": "2026-12-25T18:31:52Z",
+  "drift_verdict": "passed",
+  "kept_records": [
+    "_lym/discussion/decision-record.md",
+    "_lym/reviews",
+    "_lym/landing",
+    "_lym/drift",
+    "_lym/kept/asks",
+    "_lym/kept/landing.json",
+    "_lym/kept/index-row.json"
+  ]
+}
