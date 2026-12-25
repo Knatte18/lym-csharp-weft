@@ -1,0 +1,20 @@
+{
+  "slug": "central-package-versions",
+  "handle": "T5",
+  "title": "Manage package versions centrally, with lock files",
+  "recipe": "darn",
+  "parent_branch": "main",
+  "landing_commit": "0e611b661775de9cd52f48d3a15e4a8166a0aa51",
+  "landing_time": "2026-12-25T20:17:56Z",
+  "drift_verdict": "passed",
+  "kept_records": [
+    "_lym/discussion/decision-record.md",
+    "_lym/reviews",
+    "_lym/landing",
+    "_lym/drift",
+    "_lym/kept/asks",
+    "_lym/kept/landing-fixer",
+    "_lym/kept/landing.json",
+    "_lym/kept/index-row.json"
+  ]
+}
