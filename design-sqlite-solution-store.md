@@ -1,6 +1,6 @@
 # Store pipe flow results in SQLite
 
-`sqlite-solution-store` · Task · enhancement · starting · Open-IDE
+`sqlite-solution-store` · Task · enhancement · running · Preflight
 
 Pipe flow results can be printed but not kept. Add a small store that saves them in an SQLite database.
 
