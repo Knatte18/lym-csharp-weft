@@ -1,0 +1,17 @@
+{
+  "asks": [
+    {
+      "number": 1,
+      "round": 1,
+      "seed": "drift-judge judge-9f6b1a9ac4662827",
+      "tag": "[drift-judge request]",
+      "digest": "69a84b90766720e8d740f652eac2f43546a6acf264d72954c04803ae92c0607d",
+      "state": "done",
+      "strand": "cs:orch",
+      "asked_at": "2026-12-25T21:01:20.528623692+01:00",
+      "deadline": "2026-12-25T21:31:20.528623692+01:00",
+      "report": "/home/knatte/Code/lym-csharp-LYMHUB/bounded-friction-cache/dotnet/.lym/parent-review/ask-1.report.yaml",
+      "answered_at": "2026-12-25T21:01:53.493188643+01:00"
+    }
+  ]
+}
