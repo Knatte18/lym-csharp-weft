@@ -1,7 +1,11 @@
 # Hub digest
 
-The important events of the 24 hours up to 2026-12-25T18:33:20Z UTC, newest first, grouped by entry.
+The important events of the 24 hours up to 2026-12-25T18:33:21Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
+
+## rename-pipe-flow-result
+
+- 12-25 18:33 run-start by cs:DOBBY: started the run's first pass
 
 ## quantity-value-in
 
