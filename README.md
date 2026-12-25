@@ -1,6 +1,6 @@
 # Board
 
-Rendered 2026-12-25 19:54 UTC; every age below is as of then.
+Rendered 2026-12-25 19:57 UTC; every age below is as of then.
 Prime owner: `neve`.
 
 ## Settings
@@ -9,12 +9,12 @@ As read on `neve`.
 
 | Beam | Autonomy | Triage cadence | Triage types | PR setting | Window | Max runs | Account | Tasks' account | Hub max runs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P0 | _halts_ (default) · [table](AUTONOMY.md) | _batch_ (default) | _bug_ (default) | **off** | _off_ (machine) | _3_ (default) | _auto_ (default) | _auto_ (default) | `8` |
+| P0 | _halts_ (default) · [table](AUTONOMY.md) | _batch_ (default) | _bug_ (default) | **off** | _off_ (machine) | **4** | _auto_ (default) | _auto_ (default) | `8` |
 
 | Hub setting | Value |
 | --- | --- |
 | Gate slots | `2` |
-| Farm | _auto_ (default) |
+| Farm | **farm** |
 | Intake | every `60` min, triage wait `24` h; on the operator's word |
 | Default recipe | `darn` |
 | Default profiles | arras `solid`, darn `light`, motif `solid`, raddle `light`, tapestry `solid` |
