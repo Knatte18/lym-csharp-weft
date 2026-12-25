@@ -1,6 +1,6 @@
 # Manage package versions centrally, with lock files
 
-`central-package-versions` · Task · enhancement · running · Drift-Await
+`central-package-versions` · Task · enhancement · running · Drift-Expect
 
 Every test project names its package versions itself, and nothing pins the versions a restore resolves.
 
