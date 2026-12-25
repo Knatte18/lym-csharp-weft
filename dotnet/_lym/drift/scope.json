@@ -12,7 +12,7 @@
     "^\\s*(?P\u003ckey\u003e[^=:]+?)\\s*:\\s*(?P\u003cvalue\u003e.*?)\\s*$"
   ],
   "expect_session": {
-    "open": true,
+    "open": false,
     "opened_at": "2026-12-25T19:58:52Z"
   }
 }
