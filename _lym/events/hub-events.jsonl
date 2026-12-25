@@ -280,3 +280,4 @@
 {"time":"2026-12-25T18:39:59.530963831Z","id":"9ee7201b8a99d6e0","machine":"neve","actor":"operator","handle":"T1","slug":"quantity-value-in","kind":"board-write","what":"removed T1 quantity-value-in","why":""}
 {"time":"2026-12-25T18:40:59.574475057Z","id":"77227e434eb9dff7","machine":"neve","actor":"operator","handle":"T2","slug":"rename-pipe-flow-result","kind":"board-write","what":"removed T2 rename-pipe-flow-result","why":""}
 {"time":"2026-12-25T18:41:02.777554955Z","id":"79c45560a32e4bb6","machine":"neve","actor":"operator","handle":"T4","slug":"add-cubic-metre-per-hour","kind":"board-write","what":"removed T4 add-cubic-metre-per-hour","why":""}
+{"time":"2026-12-25T18:44:49.70472136Z","id":"9b056428dfd5ea24","machine":"neve","actor":"ly:csharp-run-trial:darn","kind":"config-change","what":"beam.max_runs 4 → absent in the default layer","why":"restore after the trial"}
