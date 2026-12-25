@@ -10,9 +10,8 @@ Autonomy _halts_ (default) · Triage cadence _batch_ (default) · Triage types _
 Tasks are grouped by dependency layer and notes by type.
 An entry waits only on the open entries it names under After, so the entries in one layer can run in parallel.
 
-## Running (2)
+## Running (1)
 
 | # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | **Bound the friction factor cache**<br>• CachedFrictionModel keeps at most 4096 factors, in a MemoryCache | [`bounded-friction-cache`](design-bounded-friction-cache.md) | darn | landing · Finalize | neve | `A [1]` | 17m<br>17m |  |
 | T5 | **Manage package versions centrally, with lock files**<br>• Directory.Packages.props, packages.lock.json and NUnit 4.6.1 | [`central-package-versions`](design-central-package-versions.md) | darn | landing · Finalize | neve | `A [1]` | 17m<br>17m |  |
