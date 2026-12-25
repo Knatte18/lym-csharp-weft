@@ -1,1 +1,31 @@
-{}
+{
+  "files": [
+    {
+      "path": "dotnet/src/LymCsharp.Hydraulics/Pipe.cs",
+      "key": "5fa935e4c943fe558764af0793acac118e5bd50adf0824bafdd06cda3c22918a",
+      "range_key": "982d860f5f3bdf919e2be4217a8dc1929e4193a03fa94ec1de696d8012d522a3",
+      "ruling": "none",
+      "reason": "Production code, no test: `Pipe.From` reads `ValueIn(UnitCatalog.Metre)` in place of `ConvertTo(UnitCatalog.Metre).Value` three times and gains a doc comment. The diff holds no assertion, tolerance or limit of a test.",
+      "strand": "1b51aceb6868da5b8f964a61e759ae33",
+      "at": "2026-12-25T18:36:03Z"
+    },
+    {
+      "path": "dotnet/src/LymCsharp.Units/Quantity.cs",
+      "key": "7afe96670fa4063ebb93557186eadcdd1ea4751636863b3732b83b4f85017f94",
+      "range_key": "982d860f5f3bdf919e2be4217a8dc1929e4193a03fa94ec1de696d8012d522a3",
+      "ruling": "none",
+      "reason": "Production code, no test: the diff only adds `Quantity.ValueIn`, which returns `ConvertTo(target).Value`. It changes no existing line and holds no assertion, tolerance or limit of a test.",
+      "strand": "1b51aceb6868da5b8f964a61e759ae33",
+      "at": "2026-12-25T18:36:03Z"
+    },
+    {
+      "path": "dotnet/tests/LymCsharp.Units.Tests/QuantityTests.cs",
+      "key": "f2ac095fd1c6904bbbe3b8a83a1f0a83ebe17740b8696a5a09c6c0d4acbb6b73",
+      "range_key": "982d860f5f3bdf919e2be4217a8dc1929e4193a03fa94ec1de696d8012d522a3",
+      "ruling": "none",
+      "reason": "`BarToKilopascal` keeps its `ConvertTo` check with the same expected value and the same 1e-9 tolerance, and the test of the bar to metre mismatch keeps its `Assert.Throws\u003cInvalidOperationException\u003e` on `ConvertTo`. Both move into `Assert.Multiple`, which still fails the test when either check fails, and each gains an equally strict check on `ValueIn`.",
+      "strand": "1b51aceb6868da5b8f964a61e759ae33",
+      "at": "2026-12-25T18:36:03Z"
+    }
+  ]
+}
