@@ -272,3 +272,4 @@
 {"time":"2026-12-25T18:33:21.156506745Z","id":"569305801256f472","machine":"neve","actor":"cs:DOBBY","slug":"rename-pipe-flow-result","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-25T18:33:21.269525189Z","id":"a9ebd3c16989eac4","machine":"neve","actor":"cs:DOBBY","slug":"slow-units-test-project","kind":"run-start","what":"started the run's first pass","why":""}
 {"time":"2026-12-25T18:33:21.381418734Z","id":"0b7b386419309477","machine":"neve","actor":"cs:DOBBY","slug":"add-cubic-metre-per-hour","kind":"run-start","what":"started the run's first pass","why":""}
+{"time":"2026-12-25T18:33:53.181771248Z","id":"827fe595beb16efb","machine":"neve","actor":"cs:RELAY","kind":"settle","what":"mailed cs:orch the notice item with its info instruction","why":"the info verdict of the item's kind","class":"lym-settle"}
