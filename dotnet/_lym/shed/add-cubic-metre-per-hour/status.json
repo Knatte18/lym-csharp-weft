@@ -1,11 +1,11 @@
 {
-  "current_producer": "Drift-Recheck",
+  "current_producer": "Describe",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Drift-Recheck",
-    "last": "Code-Bouncer → done",
+    "now": "Describe",
+    "last": "Drift-Recheck → done",
     "wait": ""
   },
   "history": [
@@ -138,6 +138,13 @@
       "output": "/home/knatte/Code/lym-csharp-LYMHUB/add-cubic-metre-per-hour/dotnet/_lym/reviews/code/round-1-bouncer-ledger.md",
       "at": "2026-12-25T18:39:37Z",
       "started_at": "2026-12-25T18:39:24Z"
+    },
+    {
+      "producer": "Drift-Recheck",
+      "outcome": "done",
+      "output": "",
+      "at": "2026-12-25T18:39:38Z",
+      "started_at": "2026-12-25T18:39:38Z"
     }
   ],
   "product": {
