@@ -1,0 +1,66 @@
+diff --git a/dotnet/src/LymCsharp.Hydraulics/PipeFlow.cs b/dotnet/src/LymCsharp.Hydraulics/PipeFlow.cs
+index 8e48944..b76144e 100644
+--- a/dotnet/src/LymCsharp.Hydraulics/PipeFlow.cs
++++ b/dotnet/src/LymCsharp.Hydraulics/PipeFlow.cs
+@@ -3,7 +3,7 @@ using LymCsharp.Units;
+ namespace LymCsharp.Hydraulics;
+ 
+ /// <summary>Result of a pipe flow calculation.</summary>
+-public sealed record PipeFlowResult(
++public sealed record PipeFlowSolution(
+     double VelocityMetresPerSecond,
+     double Reynolds,
+     FlowRegime Regime,
+@@ -40,7 +40,7 @@ public sealed class PipeFlowCalculator(IFrictionModel friction)
+         return fluid.DensityKgPerCubicMetre * velocity * pipe.DiameterMetres / fluid.ViscosityPascalSeconds;
+     }
+ 
+-    public PipeFlowResult Calculate(Pipe pipe, Fluid fluid, Quantity flow)
++    public PipeFlowSolution Calculate(Pipe pipe, Fluid fluid, Quantity flow)
+     {
+         var velocity = MeanVelocityMetresPerSecond(pipe, flow);
+         var reynolds = Reynolds(pipe, fluid, flow);
+@@ -48,7 +48,7 @@ public sealed class PipeFlowCalculator(IFrictionModel friction)
+         var drop = f * (pipe.LengthMetres / pipe.DiameterMetres)
+                    * fluid.DensityKgPerCubicMetre * velocity * velocity / 2.0;
+ 
+-        return new PipeFlowResult(velocity, reynolds, Classify(reynolds), f, drop);
++        return new PipeFlowSolution(velocity, reynolds, Classify(reynolds), f, drop);
+     }
+ 
+     private static double MeanVelocityMetresPerSecond(Pipe pipe, Quantity flow)
+diff --git a/dotnet/src/LymCsharp.Reporting/ResultFormatter.cs b/dotnet/src/LymCsharp.Reporting/ResultFormatter.cs
+index 3ac0cce..51fefed 100644
+--- a/dotnet/src/LymCsharp.Reporting/ResultFormatter.cs
++++ b/dotnet/src/LymCsharp.Reporting/ResultFormatter.cs
+@@ -15,7 +15,7 @@ public static class ResultFormatter
+     /// A transitional flow's line ends with the note " (transitional: friction factor uncertain)",
+     /// because no friction model is reliable between laminar and turbulent flow.
+     /// </summary>
+-    public static string Format(PipeFlowResult result, IUnit pressureUnit)
++    public static string Format(PipeFlowSolution result, IUnit pressureUnit)
+     {
+         var drop = new Quantity(result.PressureDropPascals, UnitCatalog.Pascal).ConvertTo(pressureUnit);
+         var line = $"{result.Regime} flow, v = {FormatToSignificantDigits(result.VelocityMetresPerSecond)} m/s, "
+diff --git a/dotnet/tests/LymCsharp.Hydraulics.Tests/ResultFormatterTests.cs b/dotnet/tests/LymCsharp.Hydraulics.Tests/ResultFormatterTests.cs
+index 9bc2b67..c1af75e 100644
+--- a/dotnet/tests/LymCsharp.Hydraulics.Tests/ResultFormatterTests.cs
++++ b/dotnet/tests/LymCsharp.Hydraulics.Tests/ResultFormatterTests.cs
+@@ -20,7 +20,7 @@ public class ResultFormatterTests
+         "Laminar flow, v = 0.00000000000001235 m/s, Re = 1, dP = 0.00001235 Pa")]
+     [TestCase(1.5, 50_000, FlowRegime.Turbulent, -123_456, "Pa",
+         "Turbulent flow, v = 1.5 m/s, Re = 50000, dP = -123500 Pa")]
+-    [TestCase(0.0, 0.0,FlowRegime.Laminar, 0.0, "Pa",
++    [TestCase(0.0, 0.0, FlowRegime.Laminar, 0.0, "Pa",
+         "Laminar flow, v = 0 m/s, Re = 0, dP = 0 Pa")]
+     [TestCase(0.05, 3000, FlowRegime.Transitional, 689.475729, "psi",
+         "Transitional flow, v = 0.05 m/s, Re = 3000, dP = 0.1 psi (transitional: friction factor uncertain)")]
+@@ -28,7 +28,7 @@ public class ResultFormatterTests
+         double velocity, double reynolds, FlowRegime regime, double pressureDropPascals, string pressureSymbol,
+         string expected)
+     {
+-        var result = new PipeFlowResult(velocity, reynolds, regime, 0.02, pressureDropPascals);
++        var result = new PipeFlowSolution(velocity, reynolds, regime, 0.02, pressureDropPascals);
+ 
+         var text = ResultFormatter.Format(result, UnitRegistry.Find(pressureSymbol));
+ 
