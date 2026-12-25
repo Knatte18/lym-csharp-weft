@@ -1,7 +1,13 @@
 # Hub digest
 
-The important events of the 24 hours up to 2026-12-25T20:03:03Z UTC, newest first, grouped by entry.
+The important events of the 24 hours up to 2026-12-25T20:10:33Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
+
+## bounded-friction-cache
+
+- 12-25 20:10 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
+- 12-25 20:01 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
+- 12-25 19:58 run-start by cs:DOBBY: started the run's first pass
 
 ## quantity-record-mapper
 
@@ -14,11 +20,6 @@ It is rendered from `_lym/events/hub-events.jsonl` on every change of the record
 - 12-25 19:58 run-start by cs:DOBBY: started the run's first pass
 
 ## sqlite-solution-store
-
-- 12-25 20:01 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
-- 12-25 19:58 run-start by cs:DOBBY: started the run's first pass
-
-## bounded-friction-cache
 
 - 12-25 20:01 settle by cs:RELAY: mailed cs:orch the run-post item with its orch instruction, because the orch verdict of the item's kind
 - 12-25 19:58 run-start by cs:DOBBY: started the run's first pass
