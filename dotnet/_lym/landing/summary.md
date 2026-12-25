@@ -1,17 +1,12 @@
 # Add Quantity.ValueIn and use it in Pipe.From
 
-`Quantity` in `LymCsharp.Units` gains `double ValueIn(IUnit target)`, which returns the value of the quantity in the target unit.
-Callers that need only the number no longer write `ConvertTo(...).Value`.
-`Pipe.From` in `LymCsharp.Hydraulics` uses it for the diameter, the length and the roughness, and its results are unchanged.
+Adds `double Quantity.ValueIn(IUnit target)` to `LymCsharp.Units`.
+It returns the value of the quantity in `target`, for callers that need only the number.
+It goes through `ConvertTo`, so the dimension check is the same.
 
-## Design decisions
+`Pipe.From` in `LymCsharp.Hydraulics` now uses it in place of its three `ConvertTo(...).Value` reads, and gains a doc comment.
 
-- `ValueIn` delegates to `ConvertTo`, so both share one dimension check:
-  a target of another dimension throws the same `InvalidOperationException`.
-- `PipeFlow` still reads `ConvertTo(...).Value` once for the flow.
-  This change covers only `Pipe.From`.
-- The existing tests for bar to kilopascal and for converting across dimensions now also assert `ValueIn`.
-  No new test function is added.
+In `QuantityTests`, `BarToKilopascal` and `ConvertingAcrossDimensionsThrows` now assert `ValueIn` alongside `ConvertTo`.
 
 ## Merge danger
 
