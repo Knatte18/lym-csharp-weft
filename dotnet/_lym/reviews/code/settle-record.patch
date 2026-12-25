@@ -1,0 +1,74 @@
+diff --git a/dotnet/src/LymCsharp.Units/LymCsharp.Units.csproj b/dotnet/src/LymCsharp.Units/LymCsharp.Units.csproj
+index 35e3d84..723cb91 100644
+--- a/dotnet/src/LymCsharp.Units/LymCsharp.Units.csproj
++++ b/dotnet/src/LymCsharp.Units/LymCsharp.Units.csproj
+@@ -1,2 +1,5 @@
+ <Project Sdk="Microsoft.NET.Sdk">
++  <ItemGroup>
++    <PackageReference Include="Riok.Mapperly" Version="4.3.1" PrivateAssets="all" ExcludeAssets="runtime" />
++  </ItemGroup>
+ </Project>
+diff --git a/dotnet/src/LymCsharp.Units/QuantityMapper.cs b/dotnet/src/LymCsharp.Units/QuantityMapper.cs
+new file mode 100644
+index 0000000..16431f0
+--- /dev/null
++++ b/dotnet/src/LymCsharp.Units/QuantityMapper.cs
+@@ -0,0 +1,13 @@
++// QuantityMapper.cs maps quantities to their flat records.
++
++using Riok.Mapperly.Abstractions;
++
++namespace LymCsharp.Units;
++
++/// <summary>Maps quantities to flat records, with method bodies generated at build time.</summary>
++[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
++public static partial class QuantityMapper
++{
++    /// <summary>Returns the quantity's value, in the unit it already has, with that unit's symbol.</summary>
++    public static partial QuantityRecord ToRecord(this Quantity quantity);
++}
+diff --git a/dotnet/src/LymCsharp.Units/QuantityRecord.cs b/dotnet/src/LymCsharp.Units/QuantityRecord.cs
+new file mode 100644
+index 0000000..1afd2e7
+--- /dev/null
++++ b/dotnet/src/LymCsharp.Units/QuantityRecord.cs
+@@ -0,0 +1,6 @@
++// QuantityRecord.cs defines the flat, serialisable form of a quantity.
++
++namespace LymCsharp.Units;
++
++/// <summary>A quantity as plain data: its value and the symbol of the unit the value is in.</summary>
++public sealed record QuantityRecord(double Value, string UnitSymbol);
+diff --git a/dotnet/tests/LymCsharp.Units.Tests/QuantityMapperTests.cs b/dotnet/tests/LymCsharp.Units.Tests/QuantityMapperTests.cs
+new file mode 100644
+index 0000000..e38ae87
+--- /dev/null
++++ b/dotnet/tests/LymCsharp.Units.Tests/QuantityMapperTests.cs
+@@ -0,0 +1,27 @@
++// QuantityMapperTests.cs tests the generated mapping from quantities to flat records.
++
++using LymCsharp.Units;
++
++namespace LymCsharp.Units.Tests;
++
++public class QuantityMapperTests
++{
++    private static IEnumerable<TestCaseData> QuantitiesOfDifferentUnits()
++    {
++        yield return new TestCaseData(new Quantity(1.5, UnitCatalog.Bar), 1.5, "bar");
++        yield return new TestCaseData(new Quantity(-20.0, UnitCatalog.Millimetre), -20.0, "mm");
++        yield return new TestCaseData(new Quantity(7.2, UnitCatalog.LitrePerMinute), 7.2, "l/min");
++    }
++
++    [TestCaseSource(nameof(QuantitiesOfDifferentUnits))]
++    public void ToRecordKeepsTheValueAndTheUnitsSymbol(Quantity quantity, double expectedValue, string expectedSymbol)
++    {
++        var record = quantity.ToRecord();
++
++        Assert.Multiple(() =>
++        {
++            Assert.That(record.Value, Is.EqualTo(expectedValue));
++            Assert.That(record.UnitSymbol, Is.EqualTo(expectedSymbol));
++        });
++    }
++}
