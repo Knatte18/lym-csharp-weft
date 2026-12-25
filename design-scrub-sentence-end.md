@@ -1,6 +1,6 @@
 # Scrubber leaves a number that ends a sentence unrounded
 
-`scrub-sentence-end` · Task · bug · running · PR-Review
+`scrub-sentence-end` · Task · bug · landing · Finalize
 
 `OutputScrubber.Scrub` rewrites every free-standing number to 10 significant digits, but it leaves a number that is followed by a sentence-ending full stop as it was, so `drop is 0.123456789012345.` is compared unrounded.
 
