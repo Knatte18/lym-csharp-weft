@@ -10,6 +10,7 @@ It is rendered from `_lym/events/hub-events.jsonl` on every change of the record
 
 ## Events with no entry
 
+- 12-25 18:33 settle by cs:RELAY: mailed cs:orch the notice item with its info instruction, because the info verdict of the item's kind
 - 12-25 18:32 board-write by operator: removed T1 cs-quantity-is-negative; removed T2 scrub-sentence-end
 - 12-25 18:26 settle by cs:RELAY: mailed cs:orch the notice item with its info instruction, because the info verdict of the item's kind
 
