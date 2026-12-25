@@ -1,6 +1,6 @@
 # Add Quantity.ValueIn and use it in Pipe.From
 
-`quantity-value-in` · Task · enhancement · running · Preflight
+`quantity-value-in` · Task · enhancement · running · Record-Write
 
 Add `double Quantity.ValueIn(IUnit target)` to `LymCsharp.Units`: the value of the quantity in `target`, with the same dimension check as `ConvertTo`.
 
