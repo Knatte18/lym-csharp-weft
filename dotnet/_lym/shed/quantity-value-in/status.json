@@ -1,11 +1,11 @@
 {
-  "current_producer": "Code-Burler-Review",
+  "current_producer": "Code-Burler-Fix",
   "state": "running",
   "error": "",
   "pause_requested": false,
   "activity": {
-    "now": "Code-Burler-Review",
-    "last": "Code-Bouncer → bounced to Code-Burler-Review",
+    "now": "Code-Burler-Fix",
+    "last": "Code-Burler-Review → bounced to Code-Burler-Fix",
     "wait": ""
   },
   "history": [
@@ -98,6 +98,30 @@
       "at": "2026-12-25T18:36:18Z",
       "started_at": "2026-12-25T18:36:03Z",
       "routed_to": "Code-Burler-Review"
+    },
+    {
+      "producer": "Code-Burler-Review",
+      "outcome": "stuck",
+      "output": "/home/knatte/Code/lym-csharp-LYMHUB/quantity-value-in/dotnet/_lym/reviews/code/round-1-review.md",
+      "at": "2026-12-25T18:37:55Z",
+      "started_at": "2026-12-25T18:36:18Z",
+      "gate_attempts": 0,
+      "gate_spans": [
+        {
+          "gate": "review",
+          "kind": "gate",
+          "start": "2026-12-25T18:37:54.660434676Z",
+          "end": "2026-12-25T18:37:54.660577533Z"
+        },
+        {
+          "gate": "round",
+          "kind": "gate",
+          "start": "2026-12-25T18:37:54.705771582Z",
+          "end": "2026-12-25T18:37:54.70583468Z"
+        }
+      ],
+      "budget_exempt": true,
+      "routed_to": "Code-Burler-Fix"
     }
   ],
   "product": {
