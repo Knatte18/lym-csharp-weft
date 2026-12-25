@@ -1,6 +1,6 @@
 # Manage package versions centrally, with lock files
 
-`central-package-versions` · Task · enhancement · starting · Open-Window
+`central-package-versions` · Task · enhancement · starting · Seed-IDE
 
 Every test project names its package versions itself, and nothing pins the versions a restore resolves.
 
