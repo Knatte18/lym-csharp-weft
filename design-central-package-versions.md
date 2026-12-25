@@ -1,6 +1,6 @@
 # Manage package versions centrally, with lock files
 
-`central-package-versions` · Task · enhancement · running · Code-Burler-Review
+`central-package-versions` · Task · enhancement · running · Code-Burler-Fix
 
 Every test project names its package versions itself, and nothing pins the versions a restore resolves.
 
