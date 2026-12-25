@@ -27,8 +27,8 @@ An entry waits only on the open entries it names under After, so the entries in 
 
 Owner `neve`
 
-### Ready (1)
+### Running (1)
 
-| # | Task | Slug | Recipe | After | Queue | Account | Age<br>Revised | Labels |
+| # | Task | Slug | Recipe | At | Owner | Account | Age<br>Revised | Labels |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T2 | **Scrubber leaves a number that ends a sentence unrounded**<br>• OutputScrubber skips a number followed by a sentence-ending full stop | [`scrub-sentence-end`](design-scrub-sentence-end.md) | darn |  | 1 |  | 0m<br>0m |  |
+| T2 | **Scrubber leaves a number that ends a sentence unrounded**<br>• OutputScrubber skips a number followed by a sentence-ending full stop | [`scrub-sentence-end`](design-scrub-sentence-end.md) | darn | starting · Worktree-Create | neve |  | 0m<br>0m |  |
