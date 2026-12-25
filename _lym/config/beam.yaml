@@ -1,3 +1,1 @@
 pull_request: off
-gate_host: farm
-max_runs: 4
