@@ -1,0 +1,681 @@
+diff --git a/README.md b/README.md
+index 0625d83..3b0cf45 100644
+--- a/README.md
++++ b/README.md
+@@ -10,6 +10,8 @@ It exercises the C# path end to end: plans in C# glyphs, code written in C#, and
+ 
+ The .NET solution lives in `dotnet/`, the hub's anchor, so LoomYard's anchor in a subdirectory is exercised as well.
+ Build and test there with `dotnet build` and `dotnet test`; slow tests carry `[Category("Slow")]`.
++Package versions stand in `dotnet/Directory.Packages.props`, never in a project file.
++After a change to a package or a project reference, run `dotnet restore` and commit the `packages.lock.json` files it changes.
+ 
+ ## Regression harness
+ 
+diff --git a/dotnet/Directory.Build.props b/dotnet/Directory.Build.props
+index c36806d..a4dadac 100644
+--- a/dotnet/Directory.Build.props
++++ b/dotnet/Directory.Build.props
+@@ -4,5 +4,6 @@
+     <Nullable>enable</Nullable>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <LangVersion>latest</LangVersion>
++    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+   </PropertyGroup>
+ </Project>
+diff --git a/dotnet/Directory.Packages.props b/dotnet/Directory.Packages.props
+new file mode 100644
+index 0000000..988bc38
+--- /dev/null
++++ b/dotnet/Directory.Packages.props
+@@ -0,0 +1,10 @@
++<Project>
++  <PropertyGroup>
++    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
++  </PropertyGroup>
++  <ItemGroup>
++    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
++    <PackageVersion Include="NUnit" Version="4.6.1" />
++    <PackageVersion Include="NUnit3TestAdapter" Version="5.0.0" />
++  </ItemGroup>
++</Project>
+diff --git a/dotnet/src/LymCsharp.Hydraulics/packages.lock.json b/dotnet/src/LymCsharp.Hydraulics/packages.lock.json
+new file mode 100644
+index 0000000..21b1d45
+--- /dev/null
++++ b/dotnet/src/LymCsharp.Hydraulics/packages.lock.json
+@@ -0,0 +1,10 @@
++{
++  "version": 2,
++  "dependencies": {
++    "net10.0": {
++      "lymcsharp.units": {
++        "type": "Project"
++      }
++    }
++  }
++}
+\ No newline at end of file
+diff --git a/dotnet/src/LymCsharp.Regression/packages.lock.json b/dotnet/src/LymCsharp.Regression/packages.lock.json
+new file mode 100644
+index 0000000..62be6f9
+--- /dev/null
++++ b/dotnet/src/LymCsharp.Regression/packages.lock.json
+@@ -0,0 +1,23 @@
++{
++  "version": 2,
++  "dependencies": {
++    "net10.0": {
++      "lymcsharp.hydraulics": {
++        "type": "Project",
++        "dependencies": {
++          "LymCsharp.Units": "[1.0.0, )"
++        }
++      },
++      "lymcsharp.reporting": {
++        "type": "Project",
++        "dependencies": {
++          "LymCsharp.Hydraulics": "[1.0.0, )",
++          "LymCsharp.Units": "[1.0.0, )"
++        }
++      },
++      "lymcsharp.units": {
++        "type": "Project"
++      }
++    }
++  }
++}
+\ No newline at end of file
+diff --git a/dotnet/src/LymCsharp.Reporting/packages.lock.json b/dotnet/src/LymCsharp.Reporting/packages.lock.json
+new file mode 100644
+index 0000000..3f98aca
+--- /dev/null
++++ b/dotnet/src/LymCsharp.Reporting/packages.lock.json
+@@ -0,0 +1,16 @@
++{
++  "version": 2,
++  "dependencies": {
++    "net10.0": {
++      "lymcsharp.hydraulics": {
++        "type": "Project",
++        "dependencies": {
++          "LymCsharp.Units": "[1.0.0, )"
++        }
++      },
++      "lymcsharp.units": {
++        "type": "Project"
++      }
++    }
++  }
++}
+\ No newline at end of file
+diff --git a/dotnet/src/LymCsharp.Units/packages.lock.json b/dotnet/src/LymCsharp.Units/packages.lock.json
+new file mode 100644
+index 0000000..6afd678
+--- /dev/null
++++ b/dotnet/src/LymCsharp.Units/packages.lock.json
+@@ -0,0 +1,6 @@
++{
++  "version": 2,
++  "dependencies": {
++    "net10.0": {}
++  }
++}
+\ No newline at end of file
+diff --git a/dotnet/tests/LymCsharp.Hydraulics.Tests/LymCsharp.Hydraulics.Tests.csproj b/dotnet/tests/LymCsharp.Hydraulics.Tests/LymCsharp.Hydraulics.Tests.csproj
+index fc9639d..b96dbd9 100644
+--- a/dotnet/tests/LymCsharp.Hydraulics.Tests/LymCsharp.Hydraulics.Tests.csproj
++++ b/dotnet/tests/LymCsharp.Hydraulics.Tests/LymCsharp.Hydraulics.Tests.csproj
+@@ -4,9 +4,9 @@
+     <IsTestProject>true</IsTestProject>
+   </PropertyGroup>
+   <ItemGroup>
+-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+-    <PackageReference Include="NUnit" Version="4.3.2" />
+-    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
++    <PackageReference Include="Microsoft.NET.Test.Sdk" />
++    <PackageReference Include="NUnit" />
++    <PackageReference Include="NUnit3TestAdapter" />
+   </ItemGroup>
+   <ItemGroup>
+     <Using Include="NUnit.Framework" />
+diff --git a/dotnet/tests/LymCsharp.Hydraulics.Tests/packages.lock.json b/dotnet/tests/LymCsharp.Hydraulics.Tests/packages.lock.json
+new file mode 100644
+index 0000000..aae4825
+--- /dev/null
++++ b/dotnet/tests/LymCsharp.Hydraulics.Tests/packages.lock.json
+@@ -0,0 +1,120 @@
++{
++  "version": 2,
++  "dependencies": {
++    "net10.0": {
++      "Microsoft.NET.Test.Sdk": {
++        "type": "Direct",
++        "requested": "[17.14.1, )",
++        "resolved": "17.14.1",
++        "contentHash": "HJKqKOE+vshXra2aEHpi2TlxYX7Z9VFYkr+E5rwEvHC8eIXiyO+K9kNm8vmNom3e2rA56WqxU+/N9NJlLGXsJQ==",
++        "dependencies": {
++          "Microsoft.CodeCoverage": "17.14.1",
++          "Microsoft.TestPlatform.TestHost": "17.14.1"
++        }
++      },
++      "NUnit": {
++        "type": "Direct",
++        "requested": "[4.6.1, )",
++        "resolved": "4.6.1",
++        "contentHash": "xS4+YaBFUv1r8bcAbjitSfYaRZGfMwUiMdiaRziBXZpKgVxKDSHhjUn0mV5mObHGZRZq6eNa+WFWr3g8grj66A=="
++      },
++      "NUnit3TestAdapter": {
++        "type": "Direct",
++        "requested": "[5.0.0, )",
++        "resolved": "5.0.0",
++        "contentHash": "sy4cLoUAdE6TDM4wNX5gmNCyhMev5wUz4cA6ZRf/aON9vf9t4xTVGLj/4huhDKcS4dFfmVVcgcP70yC7WC9kKg==",
++        "dependencies": {
++          "Microsoft.Testing.Extensions.VSTestBridge": "1.5.3",
++          "Microsoft.Testing.Platform.MSBuild": "1.5.3"
++        }
++      },
++      "Microsoft.ApplicationInsights": {
++        "type": "Transitive",
++        "resolved": "2.22.0",
++        "contentHash": "3AOM9bZtku7RQwHyMEY3tQMrHIgjcfRDa6YQpd/QG2LDGvMydSlL9Di+8LLMt7J2RDdfJ7/2jdYv6yHcMJAnNw=="
++      },
++      "Microsoft.CodeCoverage": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "pmTrhfFIoplzFVbhVwUquT+77CbGH+h4/3mBpdmIlYtBi9nAB+kKI6dN3A/nV4DFi3wLLx/BlHIPK+MkbQ6Tpg=="
++      },
++      "Microsoft.Testing.Extensions.Telemetry": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "U9pGd5DQuX1PfkrdFI+xH34JGgQ2nes5QAwIITTk+MQfLvRITqsZjJeHTjpGWh33D/0q1l7aA8/LQHR7UuCgLQ==",
++        "dependencies": {
++          "Microsoft.ApplicationInsights": "2.22.0",
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Extensions.TrxReport.Abstractions": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "h34zKNpGyni66VH738mRHeXSnf3klSShUdavUWNhSfWICUUi5aXeI0LBvoX/ad93N0+9xBDU3Fyi6WfxrwKQGw==",
++        "dependencies": {
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Extensions.VSTestBridge": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "cJD67YfDT98wEWyazKVD/yPVW6+H1usXeuselCnRes7JZBTIYWtrCchcOzOahnmajT79eDKqt9sta7DXwTDU4Q==",
++        "dependencies": {
++          "Microsoft.ApplicationInsights": "2.22.0",
++          "Microsoft.TestPlatform.ObjectModel": "17.12.0",
++          "Microsoft.Testing.Extensions.Telemetry": "1.5.3",
++          "Microsoft.Testing.Extensions.TrxReport.Abstractions": "1.5.3",
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Platform": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "WqJydnJ99dEKtquR9HwINz104ehWJKTXbQQrydGatlLRw14bmsx0pa8+E6KUXMYXZAimN0swWlDmcJGjjW4TIg=="
++      },
++      "Microsoft.Testing.Platform.MSBuild": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "bOtpRMSPeT5YLQo+NNY8EtdNTphAUcmALjW4ABU7P0rb6yR2XAZau3TzNieLmR3lRuwudguWzzBhgcLRXwZh0A==",
++        "dependencies": {
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.TestPlatform.ObjectModel": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "xTP1W6Mi6SWmuxd3a+jj9G9UoC850WGwZUps1Wah9r1ZxgXhdJfj1QqDLJkFjHDCvN42qDL2Ps5KjQYWUU0zcQ=="
++      },
++      "Microsoft.TestPlatform.TestHost": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "d78LPzGKkJwsJXAQwsbJJ7LE7D1wB+rAyhHHAaODF+RDSQ0NgMjDFkSA1Djw18VrxO76GlKAjRUhl+H8NL8Z+Q==",
++        "dependencies": {
++          "Microsoft.TestPlatform.ObjectModel": "17.14.1",
++          "Newtonsoft.Json": "13.0.3"
++        }
++      },
++      "Newtonsoft.Json": {
++        "type": "Transitive",
++        "resolved": "13.0.3",
++        "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
++      },
++      "lymcsharp.hydraulics": {
++        "type": "Project",
++        "dependencies": {
++          "LymCsharp.Units": "[1.0.0, )"
++        }
++      },
++      "lymcsharp.reporting": {
++        "type": "Project",
++        "dependencies": {
++          "LymCsharp.Hydraulics": "[1.0.0, )",
++          "LymCsharp.Units": "[1.0.0, )"
++        }
++      },
++      "lymcsharp.units": {
++        "type": "Project"
++      }
++    }
++  }
++}
+\ No newline at end of file
+diff --git a/dotnet/tests/LymCsharp.Regression.Tests/LymCsharp.Regression.Tests.csproj b/dotnet/tests/LymCsharp.Regression.Tests/LymCsharp.Regression.Tests.csproj
+index 635d7ae..cb10374 100644
+--- a/dotnet/tests/LymCsharp.Regression.Tests/LymCsharp.Regression.Tests.csproj
++++ b/dotnet/tests/LymCsharp.Regression.Tests/LymCsharp.Regression.Tests.csproj
+@@ -4,9 +4,9 @@
+     <IsTestProject>true</IsTestProject>
+   </PropertyGroup>
+   <ItemGroup>
+-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+-    <PackageReference Include="NUnit" Version="4.3.2" />
+-    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
++    <PackageReference Include="Microsoft.NET.Test.Sdk" />
++    <PackageReference Include="NUnit" />
++    <PackageReference Include="NUnit3TestAdapter" />
+   </ItemGroup>
+   <ItemGroup>
+     <Using Include="NUnit.Framework" />
+diff --git a/dotnet/tests/LymCsharp.Regression.Tests/packages.lock.json b/dotnet/tests/LymCsharp.Regression.Tests/packages.lock.json
+new file mode 100644
+index 0000000..b93c0d6
+--- /dev/null
++++ b/dotnet/tests/LymCsharp.Regression.Tests/packages.lock.json
+@@ -0,0 +1,128 @@
++{
++  "version": 2,
++  "dependencies": {
++    "net10.0": {
++      "Microsoft.NET.Test.Sdk": {
++        "type": "Direct",
++        "requested": "[17.14.1, )",
++        "resolved": "17.14.1",
++        "contentHash": "HJKqKOE+vshXra2aEHpi2TlxYX7Z9VFYkr+E5rwEvHC8eIXiyO+K9kNm8vmNom3e2rA56WqxU+/N9NJlLGXsJQ==",
++        "dependencies": {
++          "Microsoft.CodeCoverage": "17.14.1",
++          "Microsoft.TestPlatform.TestHost": "17.14.1"
++        }
++      },
++      "NUnit": {
++        "type": "Direct",
++        "requested": "[4.6.1, )",
++        "resolved": "4.6.1",
++        "contentHash": "xS4+YaBFUv1r8bcAbjitSfYaRZGfMwUiMdiaRziBXZpKgVxKDSHhjUn0mV5mObHGZRZq6eNa+WFWr3g8grj66A=="
++      },
++      "NUnit3TestAdapter": {
++        "type": "Direct",
++        "requested": "[5.0.0, )",
++        "resolved": "5.0.0",
++        "contentHash": "sy4cLoUAdE6TDM4wNX5gmNCyhMev5wUz4cA6ZRf/aON9vf9t4xTVGLj/4huhDKcS4dFfmVVcgcP70yC7WC9kKg==",
++        "dependencies": {
++          "Microsoft.Testing.Extensions.VSTestBridge": "1.5.3",
++          "Microsoft.Testing.Platform.MSBuild": "1.5.3"
++        }
++      },
++      "Microsoft.ApplicationInsights": {
++        "type": "Transitive",
++        "resolved": "2.22.0",
++        "contentHash": "3AOM9bZtku7RQwHyMEY3tQMrHIgjcfRDa6YQpd/QG2LDGvMydSlL9Di+8LLMt7J2RDdfJ7/2jdYv6yHcMJAnNw=="
++      },
++      "Microsoft.CodeCoverage": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "pmTrhfFIoplzFVbhVwUquT+77CbGH+h4/3mBpdmIlYtBi9nAB+kKI6dN3A/nV4DFi3wLLx/BlHIPK+MkbQ6Tpg=="
++      },
++      "Microsoft.Testing.Extensions.Telemetry": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "U9pGd5DQuX1PfkrdFI+xH34JGgQ2nes5QAwIITTk+MQfLvRITqsZjJeHTjpGWh33D/0q1l7aA8/LQHR7UuCgLQ==",
++        "dependencies": {
++          "Microsoft.ApplicationInsights": "2.22.0",
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Extensions.TrxReport.Abstractions": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "h34zKNpGyni66VH738mRHeXSnf3klSShUdavUWNhSfWICUUi5aXeI0LBvoX/ad93N0+9xBDU3Fyi6WfxrwKQGw==",
++        "dependencies": {
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Extensions.VSTestBridge": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "cJD67YfDT98wEWyazKVD/yPVW6+H1usXeuselCnRes7JZBTIYWtrCchcOzOahnmajT79eDKqt9sta7DXwTDU4Q==",
++        "dependencies": {
++          "Microsoft.ApplicationInsights": "2.22.0",
++          "Microsoft.TestPlatform.ObjectModel": "17.12.0",
++          "Microsoft.Testing.Extensions.Telemetry": "1.5.3",
++          "Microsoft.Testing.Extensions.TrxReport.Abstractions": "1.5.3",
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Platform": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "WqJydnJ99dEKtquR9HwINz104ehWJKTXbQQrydGatlLRw14bmsx0pa8+E6KUXMYXZAimN0swWlDmcJGjjW4TIg=="
++      },
++      "Microsoft.Testing.Platform.MSBuild": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "bOtpRMSPeT5YLQo+NNY8EtdNTphAUcmALjW4ABU7P0rb6yR2XAZau3TzNieLmR3lRuwudguWzzBhgcLRXwZh0A==",
++        "dependencies": {
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.TestPlatform.ObjectModel": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "xTP1W6Mi6SWmuxd3a+jj9G9UoC850WGwZUps1Wah9r1ZxgXhdJfj1QqDLJkFjHDCvN42qDL2Ps5KjQYWUU0zcQ=="
++      },
++      "Microsoft.TestPlatform.TestHost": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "d78LPzGKkJwsJXAQwsbJJ7LE7D1wB+rAyhHHAaODF+RDSQ0NgMjDFkSA1Djw18VrxO76GlKAjRUhl+H8NL8Z+Q==",
++        "dependencies": {
++          "Microsoft.TestPlatform.ObjectModel": "17.14.1",
++          "Newtonsoft.Json": "13.0.3"
++        }
++      },
++      "Newtonsoft.Json": {
++        "type": "Transitive",
++        "resolved": "13.0.3",
++        "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
++      },
++      "lymcsharp.hydraulics": {
++        "type": "Project",
++        "dependencies": {
++          "LymCsharp.Units": "[1.0.0, )"
++        }
++      },
++      "lymcsharp.regression": {
++        "type": "Project",
++        "dependencies": {
++          "LymCsharp.Hydraulics": "[1.0.0, )",
++          "LymCsharp.Reporting": "[1.0.0, )",
++          "LymCsharp.Units": "[1.0.0, )"
++        }
++      },
++      "lymcsharp.reporting": {
++        "type": "Project",
++        "dependencies": {
++          "LymCsharp.Hydraulics": "[1.0.0, )",
++          "LymCsharp.Units": "[1.0.0, )"
++        }
++      },
++      "lymcsharp.units": {
++        "type": "Project"
++      }
++    }
++  }
++}
+\ No newline at end of file
+diff --git a/dotnet/tests/LymCsharp.Units.SlowTests/LymCsharp.Units.SlowTests.csproj b/dotnet/tests/LymCsharp.Units.SlowTests/LymCsharp.Units.SlowTests.csproj
+index 4fc3e73..c52f67c 100644
+--- a/dotnet/tests/LymCsharp.Units.SlowTests/LymCsharp.Units.SlowTests.csproj
++++ b/dotnet/tests/LymCsharp.Units.SlowTests/LymCsharp.Units.SlowTests.csproj
+@@ -4,9 +4,9 @@
+     <IsTestProject>true</IsTestProject>
+   </PropertyGroup>
+   <ItemGroup>
+-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+-    <PackageReference Include="NUnit" Version="4.3.2" />
+-    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
++    <PackageReference Include="Microsoft.NET.Test.Sdk" />
++    <PackageReference Include="NUnit" />
++    <PackageReference Include="NUnit3TestAdapter" />
+   </ItemGroup>
+   <ItemGroup>
+     <Using Include="NUnit.Framework" />
+diff --git a/dotnet/tests/LymCsharp.Units.SlowTests/packages.lock.json b/dotnet/tests/LymCsharp.Units.SlowTests/packages.lock.json
+new file mode 100644
+index 0000000..816c8d9
+--- /dev/null
++++ b/dotnet/tests/LymCsharp.Units.SlowTests/packages.lock.json
+@@ -0,0 +1,107 @@
++{
++  "version": 2,
++  "dependencies": {
++    "net10.0": {
++      "Microsoft.NET.Test.Sdk": {
++        "type": "Direct",
++        "requested": "[17.14.1, )",
++        "resolved": "17.14.1",
++        "contentHash": "HJKqKOE+vshXra2aEHpi2TlxYX7Z9VFYkr+E5rwEvHC8eIXiyO+K9kNm8vmNom3e2rA56WqxU+/N9NJlLGXsJQ==",
++        "dependencies": {
++          "Microsoft.CodeCoverage": "17.14.1",
++          "Microsoft.TestPlatform.TestHost": "17.14.1"
++        }
++      },
++      "NUnit": {
++        "type": "Direct",
++        "requested": "[4.6.1, )",
++        "resolved": "4.6.1",
++        "contentHash": "xS4+YaBFUv1r8bcAbjitSfYaRZGfMwUiMdiaRziBXZpKgVxKDSHhjUn0mV5mObHGZRZq6eNa+WFWr3g8grj66A=="
++      },
++      "NUnit3TestAdapter": {
++        "type": "Direct",
++        "requested": "[5.0.0, )",
++        "resolved": "5.0.0",
++        "contentHash": "sy4cLoUAdE6TDM4wNX5gmNCyhMev5wUz4cA6ZRf/aON9vf9t4xTVGLj/4huhDKcS4dFfmVVcgcP70yC7WC9kKg==",
++        "dependencies": {
++          "Microsoft.Testing.Extensions.VSTestBridge": "1.5.3",
++          "Microsoft.Testing.Platform.MSBuild": "1.5.3"
++        }
++      },
++      "Microsoft.ApplicationInsights": {
++        "type": "Transitive",
++        "resolved": "2.22.0",
++        "contentHash": "3AOM9bZtku7RQwHyMEY3tQMrHIgjcfRDa6YQpd/QG2LDGvMydSlL9Di+8LLMt7J2RDdfJ7/2jdYv6yHcMJAnNw=="
++      },
++      "Microsoft.CodeCoverage": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "pmTrhfFIoplzFVbhVwUquT+77CbGH+h4/3mBpdmIlYtBi9nAB+kKI6dN3A/nV4DFi3wLLx/BlHIPK+MkbQ6Tpg=="
++      },
++      "Microsoft.Testing.Extensions.Telemetry": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "U9pGd5DQuX1PfkrdFI+xH34JGgQ2nes5QAwIITTk+MQfLvRITqsZjJeHTjpGWh33D/0q1l7aA8/LQHR7UuCgLQ==",
++        "dependencies": {
++          "Microsoft.ApplicationInsights": "2.22.0",
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Extensions.TrxReport.Abstractions": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "h34zKNpGyni66VH738mRHeXSnf3klSShUdavUWNhSfWICUUi5aXeI0LBvoX/ad93N0+9xBDU3Fyi6WfxrwKQGw==",
++        "dependencies": {
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Extensions.VSTestBridge": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "cJD67YfDT98wEWyazKVD/yPVW6+H1usXeuselCnRes7JZBTIYWtrCchcOzOahnmajT79eDKqt9sta7DXwTDU4Q==",
++        "dependencies": {
++          "Microsoft.ApplicationInsights": "2.22.0",
++          "Microsoft.TestPlatform.ObjectModel": "17.12.0",
++          "Microsoft.Testing.Extensions.Telemetry": "1.5.3",
++          "Microsoft.Testing.Extensions.TrxReport.Abstractions": "1.5.3",
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Platform": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "WqJydnJ99dEKtquR9HwINz104ehWJKTXbQQrydGatlLRw14bmsx0pa8+E6KUXMYXZAimN0swWlDmcJGjjW4TIg=="
++      },
++      "Microsoft.Testing.Platform.MSBuild": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "bOtpRMSPeT5YLQo+NNY8EtdNTphAUcmALjW4ABU7P0rb6yR2XAZau3TzNieLmR3lRuwudguWzzBhgcLRXwZh0A==",
++        "dependencies": {
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.TestPlatform.ObjectModel": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "xTP1W6Mi6SWmuxd3a+jj9G9UoC850WGwZUps1Wah9r1ZxgXhdJfj1QqDLJkFjHDCvN42qDL2Ps5KjQYWUU0zcQ=="
++      },
++      "Microsoft.TestPlatform.TestHost": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "d78LPzGKkJwsJXAQwsbJJ7LE7D1wB+rAyhHHAaODF+RDSQ0NgMjDFkSA1Djw18VrxO76GlKAjRUhl+H8NL8Z+Q==",
++        "dependencies": {
++          "Microsoft.TestPlatform.ObjectModel": "17.14.1",
++          "Newtonsoft.Json": "13.0.3"
++        }
++      },
++      "Newtonsoft.Json": {
++        "type": "Transitive",
++        "resolved": "13.0.3",
++        "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
++      },
++      "lymcsharp.units": {
++        "type": "Project"
++      }
++    }
++  }
++}
+\ No newline at end of file
+diff --git a/dotnet/tests/LymCsharp.Units.Tests/LymCsharp.Units.Tests.csproj b/dotnet/tests/LymCsharp.Units.Tests/LymCsharp.Units.Tests.csproj
+index 4fc3e73..c52f67c 100644
+--- a/dotnet/tests/LymCsharp.Units.Tests/LymCsharp.Units.Tests.csproj
++++ b/dotnet/tests/LymCsharp.Units.Tests/LymCsharp.Units.Tests.csproj
+@@ -4,9 +4,9 @@
+     <IsTestProject>true</IsTestProject>
+   </PropertyGroup>
+   <ItemGroup>
+-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+-    <PackageReference Include="NUnit" Version="4.3.2" />
+-    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
++    <PackageReference Include="Microsoft.NET.Test.Sdk" />
++    <PackageReference Include="NUnit" />
++    <PackageReference Include="NUnit3TestAdapter" />
+   </ItemGroup>
+   <ItemGroup>
+     <Using Include="NUnit.Framework" />
+diff --git a/dotnet/tests/LymCsharp.Units.Tests/packages.lock.json b/dotnet/tests/LymCsharp.Units.Tests/packages.lock.json
+new file mode 100644
+index 0000000..816c8d9
+--- /dev/null
++++ b/dotnet/tests/LymCsharp.Units.Tests/packages.lock.json
+@@ -0,0 +1,107 @@
++{
++  "version": 2,
++  "dependencies": {
++    "net10.0": {
++      "Microsoft.NET.Test.Sdk": {
++        "type": "Direct",
++        "requested": "[17.14.1, )",
++        "resolved": "17.14.1",
++        "contentHash": "HJKqKOE+vshXra2aEHpi2TlxYX7Z9VFYkr+E5rwEvHC8eIXiyO+K9kNm8vmNom3e2rA56WqxU+/N9NJlLGXsJQ==",
++        "dependencies": {
++          "Microsoft.CodeCoverage": "17.14.1",
++          "Microsoft.TestPlatform.TestHost": "17.14.1"
++        }
++      },
++      "NUnit": {
++        "type": "Direct",
++        "requested": "[4.6.1, )",
++        "resolved": "4.6.1",
++        "contentHash": "xS4+YaBFUv1r8bcAbjitSfYaRZGfMwUiMdiaRziBXZpKgVxKDSHhjUn0mV5mObHGZRZq6eNa+WFWr3g8grj66A=="
++      },
++      "NUnit3TestAdapter": {
++        "type": "Direct",
++        "requested": "[5.0.0, )",
++        "resolved": "5.0.0",
++        "contentHash": "sy4cLoUAdE6TDM4wNX5gmNCyhMev5wUz4cA6ZRf/aON9vf9t4xTVGLj/4huhDKcS4dFfmVVcgcP70yC7WC9kKg==",
++        "dependencies": {
++          "Microsoft.Testing.Extensions.VSTestBridge": "1.5.3",
++          "Microsoft.Testing.Platform.MSBuild": "1.5.3"
++        }
++      },
++      "Microsoft.ApplicationInsights": {
++        "type": "Transitive",
++        "resolved": "2.22.0",
++        "contentHash": "3AOM9bZtku7RQwHyMEY3tQMrHIgjcfRDa6YQpd/QG2LDGvMydSlL9Di+8LLMt7J2RDdfJ7/2jdYv6yHcMJAnNw=="
++      },
++      "Microsoft.CodeCoverage": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "pmTrhfFIoplzFVbhVwUquT+77CbGH+h4/3mBpdmIlYtBi9nAB+kKI6dN3A/nV4DFi3wLLx/BlHIPK+MkbQ6Tpg=="
++      },
++      "Microsoft.Testing.Extensions.Telemetry": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "U9pGd5DQuX1PfkrdFI+xH34JGgQ2nes5QAwIITTk+MQfLvRITqsZjJeHTjpGWh33D/0q1l7aA8/LQHR7UuCgLQ==",
++        "dependencies": {
++          "Microsoft.ApplicationInsights": "2.22.0",
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Extensions.TrxReport.Abstractions": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "h34zKNpGyni66VH738mRHeXSnf3klSShUdavUWNhSfWICUUi5aXeI0LBvoX/ad93N0+9xBDU3Fyi6WfxrwKQGw==",
++        "dependencies": {
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Extensions.VSTestBridge": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "cJD67YfDT98wEWyazKVD/yPVW6+H1usXeuselCnRes7JZBTIYWtrCchcOzOahnmajT79eDKqt9sta7DXwTDU4Q==",
++        "dependencies": {
++          "Microsoft.ApplicationInsights": "2.22.0",
++          "Microsoft.TestPlatform.ObjectModel": "17.12.0",
++          "Microsoft.Testing.Extensions.Telemetry": "1.5.3",
++          "Microsoft.Testing.Extensions.TrxReport.Abstractions": "1.5.3",
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.Testing.Platform": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "WqJydnJ99dEKtquR9HwINz104ehWJKTXbQQrydGatlLRw14bmsx0pa8+E6KUXMYXZAimN0swWlDmcJGjjW4TIg=="
++      },
++      "Microsoft.Testing.Platform.MSBuild": {
++        "type": "Transitive",
++        "resolved": "1.5.3",
++        "contentHash": "bOtpRMSPeT5YLQo+NNY8EtdNTphAUcmALjW4ABU7P0rb6yR2XAZau3TzNieLmR3lRuwudguWzzBhgcLRXwZh0A==",
++        "dependencies": {
++          "Microsoft.Testing.Platform": "1.5.3"
++        }
++      },
++      "Microsoft.TestPlatform.ObjectModel": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "xTP1W6Mi6SWmuxd3a+jj9G9UoC850WGwZUps1Wah9r1ZxgXhdJfj1QqDLJkFjHDCvN42qDL2Ps5KjQYWUU0zcQ=="
++      },
++      "Microsoft.TestPlatform.TestHost": {
++        "type": "Transitive",
++        "resolved": "17.14.1",
++        "contentHash": "d78LPzGKkJwsJXAQwsbJJ7LE7D1wB+rAyhHHAaODF+RDSQ0NgMjDFkSA1Djw18VrxO76GlKAjRUhl+H8NL8Z+Q==",
++        "dependencies": {
++          "Microsoft.TestPlatform.ObjectModel": "17.14.1",
++          "Newtonsoft.Json": "13.0.3"
++        }
++      },
++      "Newtonsoft.Json": {
++        "type": "Transitive",
++        "resolved": "13.0.3",
++        "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
++      },
++      "lymcsharp.units": {
++        "type": "Project"
++      }
++    }
++  }
++}
+\ No newline at end of file
