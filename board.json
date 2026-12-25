@@ -67,7 +67,7 @@
       "isolated": false,
       "brief": "A new NUnit project holds the slow round-trip test",
       "body": "Add the test project `dotnet/tests/LymCsharp.Units.SlowTests` to `LymCsharp.sln`, with the same NUnit package references and versions as the other test projects.\n\nMove `EveryUnitRoundTripsAcrossManyValues` from `UnitRegistryTests.cs` into it, keeping its `Slow` category.",
-      "status": "starting · Open-Window",
+      "status": "starting · Seed-IDE",
       "created": "2026-12-25T18:33:12Z",
       "revised": "2026-12-25T18:33:12Z",
       "released": "2026-12-25T18:33:20Z"
