@@ -1,6 +1,6 @@
 # Hub digest
 
-The important events of the 24 hours up to 2026-12-25T20:18:34Z UTC, newest first, grouped by entry.
+The important events of the 24 hours up to 2026-12-26T09:40:28Z UTC, newest first, grouped by entry.
 It is rendered from `_lym/events/hub-events.jsonl` on every change of the record and is overwritten.
 
 ## T2 sqlite-solution-store
@@ -60,6 +60,7 @@ It is rendered from `_lym/events/hub-events.jsonl` on every change of the record
 
 ## Events with no entry
 
+- 12-26 09:40 settle by cs:RELAY: mailed cs:orch the notice item with its info instruction, because the info verdict of the item's kind
 - 12-25 20:18 board-write by operator: removed T1 bounded-friction-cache; removed T5 central-package-versions
 - 12-25 20:15 settle by cs:RELAY: mailed cs:orch the notice item with its info instruction, because the info verdict of the item's kind
 - 12-25 20:14 board-write by operator: removed T3 slow-units-test-project; removed T4 quantity-record-mapper
